@@ -9,7 +9,7 @@ Runs every day at about 6 AM Central (America/Chicago, so it follows daylight sa
 - Never replace a figure with an older one. If a source fails, leave the old figure alone and list the failure in your report.
 - If sources disagree, use the primary one and explain in `note`. If a number moved more than 25% in a day, find a second source or leave it out.
 - Separate what a company claims from what a record shows. "Registered" is not "operating". A planned date is not a done event.
-- Write in your own words. Do not copy article text or X post text.
+- Write in your own words. Do not copy article text or X post text. The one exception is the short `quote` in `promises.json`: one sentence, with a link to where it was said.
 - Do not bypass a login, a block or a CAPTCHA. Record the source as unavailable and carry on.
 - Say nothing about private individuals beyond what a filing or major outlet reports and the topic needs.
 
