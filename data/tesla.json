@@ -7,6 +7,10 @@
    "storage_gwh": 9.6,
    "revenue_m": 22496,
    "net_income_m": 1172,
+   "fsd_subs_m": 0.95,
+   "connectors": 70228,
+   "operating_income_m": 923,
+   "free_cash_flow_m": 146,
    "src": "tsla-q2-deck"
   },
   {
@@ -16,6 +20,10 @@
    "storage_gwh": 12.5,
    "revenue_m": 28095,
    "net_income_m": 1373,
+   "fsd_subs_m": 1.04,
+   "connectors": 73817,
+   "operating_income_m": 1624,
+   "free_cash_flow_m": 3990,
    "src": "tsla-q2-deck"
   },
   {
@@ -25,6 +33,10 @@
    "storage_gwh": 14.2,
    "revenue_m": 24901,
    "net_income_m": 840,
+   "fsd_subs_m": 1.1,
+   "connectors": 77682,
+   "operating_income_m": 1409,
+   "free_cash_flow_m": 1420,
    "src": "tsla-q2-deck"
   },
   {
@@ -34,6 +46,10 @@
    "storage_gwh": 8.8,
    "revenue_m": 22387,
    "net_income_m": 477,
+   "fsd_subs_m": 1.28,
+   "connectors": 79918,
+   "operating_income_m": 941,
+   "free_cash_flow_m": 1444,
    "src": "tsla-q2-deck"
   },
   {
@@ -43,6 +59,10 @@
    "storage_gwh": 13.5,
    "revenue_m": 28236,
    "net_income_m": 1114,
+   "fsd_subs_m": 1.48,
+   "connectors": 82357,
+   "operating_income_m": 398,
+   "free_cash_flow_m": -1092,
    "src": "tsla-q2-deck"
   },
   {
@@ -52,6 +72,10 @@
    "storage_gwh": 13.7,
    "revenue_m": 28050,
    "net_income_m": 787,
+   "fsd_subs_m": 1.74,
+   "connectors": 84465,
+   "operating_income_m": 718,
+   "free_cash_flow_m": 1530,
    "src": "electrek-q3"
   }
  ],
@@ -123,42 +147,48 @@
    "status": "ramping",
    "text": "In production at Giga Texas. Carrying riders in Austin, Dallas and Miami.",
    "as_of": "2026-12-17",
-   "src": "tc-crash"
+   "src": "tc-crash",
+   "photo": "cybercab-front"
   },
   {
    "name": "FSD (Supervised)",
    "status": "live",
    "text": "More than 75% of new North American deliveries include it. Approved in nine EU countries.",
    "as_of": "2026-09-30",
-   "src": "tsla-q3-deck"
+   "src": "tsla-q3-deck",
+   "photo": "model-y"
   },
   {
    "name": "Tesla Semi",
    "status": "ramping",
    "text": "Volume production has begun on the Nevada line, with installed capacity of 25,000 a year.",
    "as_of": "2026-09-30",
-   "src": "tsla-q3-deck"
+   "src": "tsla-q3-deck",
+   "photo": "semi"
   },
   {
    "name": "Optimus",
    "status": "ramping",
    "text": "Production started in Fremont, listed as early ramp. A Texas line is under construction.",
    "as_of": "2026-09-30",
-   "src": "tsla-q3-deck"
+   "src": "tsla-q3-deck",
+   "photo": "optimus"
   },
   {
    "name": "Megafactory Texas",
    "status": "ramping",
    "text": "Megapack production has begun. Listed capacity is 50 GWh a year.",
    "as_of": "2026-09-30",
-   "src": "tsla-q3-deck"
+   "src": "tsla-q3-deck",
+   "photo": null
   },
   {
    "name": "Next-generation Roadster",
    "status": "planned",
    "text": "Unveiled October 15, 2026. Still listed as design development, with no production site named.",
    "as_of": "2026-09-30",
-   "src": "tsla-q3-deck"
+   "src": "tsla-q3-deck",
+   "photo": "roadster"
   }
  ]
 }

@@ -1,9 +1,9 @@
-// Checks data/*.json against DATA-FORMAT.md. Run: node tools/validate.mjs
+// Checks data/ and img/photos.json against DATA-FORMAT.md. Run: node tools/validate.mjs
 import { readFileSync } from 'node:fs';
 const dir = new URL('../data/', import.meta.url), bad = [], D = {};
 const err = (w, m) => bad.push(`${w}: ${m}`);
-for (const f of ['meta', 'sources', 'updates', 'stocks', 'tesla', 'spacex', 'robotaxi', 'launches', 'filings', 'companies']) {
-  try { D[f] = JSON.parse(readFileSync(new URL(f + '.json', dir), 'utf8')); } catch (e) { err(f, e.message); }
+for (const f of ['meta', 'sources', 'updates', 'stocks', 'tesla', 'spacex', 'robotaxi', 'launches', 'filings', 'companies', 'starship_fleet', 'falcon_fleet', 'launch_sites', 'launch_history', 'robotaxi_coverage', '../img/photos.json']) {
+  try { D[f.replace(/^.*\/|\.\w+$/g, '')] = JSON.parse(readFileSync(new URL(/\.\w+$/.test(f) ? f : f + '.json', dir), 'utf8')); } catch (e) { err(f, e.message); }
 }
 if (!bad.length) {
   const today = new Date(Date.now() + 864e5).toISOString().slice(0, 10);
@@ -43,6 +43,25 @@ if (!bad.length) {
   D.filings.forEach((f, i) => { const w = `filings[${i}]`; oneOf(w, f.company, ['Tesla', 'SpaceX']); past(w, f.filed); text(w, f, ['form', 'title']); f.url?.startsWith('https://www.sec.gov/') || err(w, 'url must be on sec.gov'); });
   sorted('filings', D.filings.map(f => f.filed), -1); uniq('filings', D.filings.map(f => f.url));
   D.companies.forEach(c => { text('company', c, ['name', 'what', 'status']); past(c.name, c.as_of); src(c.name, c.src); });
+}
+if (!bad.length) checkMore();
+function checkMore() {
+  const src = (w, id) => D.sources[id] || err(w, `unknown source "${id}"`), today = new Date(Date.now() + 864e5).toISOString().slice(0, 10);
+  const past = (w, d) => /^\d{4}-\d\d-\d\d$/.test(d) && !isNaN(new Date(d)) ? d > today && err(w, `date in the future: ${d}`) : err(w, `bad date "${d}"`);
+  const oneOf = (w, v, l) => l.includes(v) || err(w, `"${v}" is not one of ${l.join(', ')}`), uniq = (w, a) => new Set(a).size === a.length || err(w, 'has duplicates');
+  const spot = (w, o) => o.lon > -180 && o.lon < 180 && o.lat > -90 && o.lat < 90 || err(w, 'needs lon and lat');
+  const F = D.starship_fleet; past('starship_fleet', F.as_of); uniq('starship_fleet', F.vehicles.map(v => v.id));
+  F.vehicles.forEach(v => { oneOf(v.id, v.kind, ['ship', 'booster']); oneOf(v.id, v.stage, ['building', 'stacked', 'testing', 'recovered', 'expended']); past(v.id, v.as_of); src(v.id, v.src); v.note?.trim() || err(v.id, 'note is empty'); /^https:\/\//.test(v.url) || err(v.id, 'url must be https'); });
+  const B = D.falcon_fleet; past('falcon_fleet', B.as_of); src('falcon_fleet', B.src); uniq('falcon_fleet', B.boosters.map(b => b.id));
+  B.boosters.forEach(b => { b.flights >= b.landings && b.landings >= 0 || err(b.id, 'landings cannot exceed flights'); if (b.last_flight) past(b.id, b.last_flight); });
+  D.launch_sites.forEach(s => { spot(s.id, s); oneOf(s.id, s.status, ['active', 'idle', 'construction']); past(s.id, s.as_of); src(s.id, s.src); });
+  const H = D.launch_history, pads = D.launch_sites.map(s => s.id); past('launch_history', H.as_of); src('launch_history', H.src);
+  H.rows.forEach((r, i) => { const w = `launch_history.rows[${i}]`; past(w, r[0]); oneOf(w, r[1], ['Falcon 9', 'Falcon Heavy', 'Starship']); oneOf(w, r[2], pads); oneOf(w, r[3], ['success', 'failure', 'partial']); r[4] || err(w, 'mission is empty'); if (i && H.rows[i - 1][0] > r[0]) err(w, 'must be oldest first'); });
+  const n = H.rows.filter(r => r[0].startsWith(D.launches.counts.year)).length; if (n !== D.launches.counts.total) err('launch_history', `has ${n} launches for ${D.launches.counts.year}, but launches.json counts ${D.launches.counts.total}`);
+  D.robotaxi.cities.forEach(c => spot('city ' + c.name, c));
+  D.robotaxi_coverage.features.forEach(f => { const p = f.properties, w = 'coverage ' + p.city; D.robotaxi.cities.some(c => c.name === p.city) || err(w, 'no such city in robotaxi.json'); oneOf(w, p.shape, ['outline', 'circle', 'earlier']); past(w, p.as_of); src(w, p.src); oneOf(w, f.geometry.type, p.shape === 'circle' ? ['Point'] : ['Polygon', 'MultiPolygon']); if (p.shape !== 'earlier' && !(p.area_sq_mi > 0)) err(w, 'area_sq_mi must be above zero'); });
+  uniq('coverage', D.robotaxi_coverage.features.filter(f => f.properties.shape !== 'earlier').map(f => f.properties.city));
+  for (const [k, p] of Object.entries(D.photos)) ['file', 'alt', 'credit', 'license', 'url'].forEach(x => p[x] || err('photo ' + k, `${x} is empty`));
 }
 if (bad.length) { console.error(bad.join('\n')); console.error(`\n${bad.length} problem(s). Do not publish.`); process.exit(1); }
 console.log('All data files are valid.');

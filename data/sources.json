@@ -81,7 +81,7 @@
  },
  "ll2": {
   "name": "Launch Library 2",
-  "url": "https://thespacedevs.com/llapi",
+  "url": "https://ll.thespacedevs.com/2.3.0/launches/previous/?search=SpaceX",
   "kind": "tracker"
  },
  "teslamag": {
@@ -188,5 +188,35 @@
   "name": "Tesla 8-K",
   "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026077532/tsla-20261207.htm",
   "kind": "primary"
+ },
+ "starshipdesk": {
+  "name": "Starship Desk",
+  "url": "https://starshipdesk.com/vehicles/",
+  "kind": "tracker"
+ },
+ "wiki-slc6": {
+  "name": "Wikipedia: Vandenberg SLC-6",
+  "url": "https://en.wikipedia.org/wiki/Vandenberg_Space_Launch_Complex_6",
+  "kind": "reference"
+ },
+ "wiki-slc37": {
+  "name": "Wikipedia: Cape Canaveral SLC-37",
+  "url": "https://en.wikipedia.org/wiki/Cape_Canaveral_Space_Launch_Complex_37",
+  "kind": "reference"
+ },
+ "starlust-f16": {
+  "name": "Starlust: Flight 16 double catch",
+  "url": "https://starlust.org/spacex-starship-flight-16-the-holy-grail-of-rocketry-is-finally-achieved/",
+  "kind": "press"
+ },
+ "rt-areas": {
+  "name": "Robotaxi Tracker service areas",
+  "url": "https://github.com/Robotaxi-Tracker/robotaxi-service-areas",
+  "kind": "tracker"
+ },
+ "ewouth-areas": {
+  "name": "EwoutH robotaxi_stats",
+  "url": "https://github.com/EwoutH/robotaxi_stats",
+  "kind": "tracker"
  }
 }

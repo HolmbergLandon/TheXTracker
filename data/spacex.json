@@ -8,6 +8,7 @@
    "revenue_m": 4071,
    "net_income_m": -1008,
    "launches": 46,
+   "starlink_subs_m": 6.0,
    "src": "spcx-q2"
   },
   {
@@ -18,6 +19,7 @@
    "revenue_m": 5576,
    "net_income_m": -1050,
    "launches": 44,
+   "starlink_subs_m": 7.2,
    "src": "spcx-q3"
   },
   {
@@ -28,6 +30,7 @@
    "revenue_m": null,
    "net_income_m": null,
    "launches": null,
+   "starlink_subs_m": null,
    "src": null
   },
   {
@@ -38,6 +41,7 @@
    "revenue_m": 4694,
    "net_income_m": -4276,
    "launches": 40,
+   "starlink_subs_m": 10.3,
    "src": "spcx-q2"
   },
   {
@@ -48,6 +52,7 @@
    "revenue_m": 7814,
    "net_income_m": -541,
    "launches": 38,
+   "starlink_subs_m": 12.0,
    "src": "spcx-q2"
   },
   {
@@ -58,6 +63,7 @@
    "revenue_m": 14575,
    "net_income_m": 4404,
    "launches": 35,
+   "starlink_subs_m": 13.6,
    "src": "spcx-fin"
   }
  ],
@@ -129,28 +135,32 @@
    "status": "testing",
    "text": "Carrying Starlink V3 satellites to orbit. Flight 16 was the first to recover both stages.",
    "as_of": "2026-12-22",
-   "src": "teslarati-16"
+   "src": "teslarati-16",
+   "photo": "liftoff"
   },
   {
    "name": "Starship from Florida",
    "status": "planned",
    "text": "A booster is at pad 39A. SpaceX still needs an FAA vehicle operator licence. Expected early 2027.",
    "as_of": "2026-12-22",
-   "src": "ti-florida"
+   "src": "ti-florida",
+   "photo": "b24"
   },
   {
    "name": "Starlink V3 satellites",
    "status": "ramping",
    "text": "24 deployed on Flight 16. They fly only on Starship so far.",
    "as_of": "2026-12-21",
-   "src": "teslarati-16"
+   "src": "teslarati-16",
+   "photo": "orbit"
   },
   {
    "name": "Starlink broadband",
    "status": "live",
    "text": "Available in about 160 countries and territories.",
    "as_of": "2026-10-31",
-   "src": "starlink-wiki"
+   "src": "starlink-wiki",
+   "photo": "streak"
   }
  ],
  "starship": [

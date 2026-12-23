@@ -1,0 +1,102 @@
+{
+ "catch": {
+  "file": "img/catch.webp",
+  "w": 1900,
+  "h": 2131,
+  "alt": "Super Heavy caught by the Starbase tower on Flight 5, October 13, 2024",
+  "credit": "Steve Jurvetson",
+  "license": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Starship_Booster_Landing_on_Mechzilla_(54064036815).jpg"
+ },
+ "approach": {
+  "file": "img/approach.webp",
+  "w": 1400,
+  "h": 1948,
+  "alt": "Super Heavy returning to the tower on Flight 5, October 13, 2024",
+  "credit": "Steve Jurvetson",
+  "license": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Starship_Booster_Return_on_Final_Approach_(54063904149).jpg"
+ },
+ "liftoff": {
+  "file": "img/liftoff.webp",
+  "w": 1400,
+  "h": 2100,
+  "alt": "Starship lifting off on Flight 11, October 13, 2025",
+  "credit": "Shujianyang",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Starship_lifted_off_from_Starbase_during_flight_test_11.jpg"
+ },
+ "b24": {
+  "file": "img/b24.webp",
+  "w": 1800,
+  "h": 1200,
+  "alt": "Booster 24 rolling to pad 39A, December 17, 2026",
+  "credit": "NASA/John Kraus",
+  "license": "NASA media",
+  "url": "https://images.nasa.gov/details/NHQ20261217_admin_0002"
+ },
+ "b24-mono": {
+  "file": "img/b24-mono.webp",
+  "w": 1900,
+  "h": 1267,
+  "alt": "Booster 24 at Kennedy Space Center, December 17, 2026",
+  "credit": "NASA/John Kraus",
+  "license": "NASA media",
+  "url": "https://images.nasa.gov/details/NHQ20261217_admin_0004"
+ },
+ "streak": {
+  "file": "img/streak.webp",
+  "w": 1900,
+  "h": 1267,
+  "alt": "Falcon 9 launching Firefly Blue Ghost Mission 1, January 15, 2025",
+  "credit": "NASA/Frank Michaux",
+  "license": "NASA media",
+  "url": "https://images.nasa.gov/details/KSC-20250115-PH-FMX02_0001"
+ },
+ "falcon-landing": {
+  "file": "img/falcon-landing.webp",
+  "w": 1600,
+  "h": 1067,
+  "alt": "A Falcon 9 booster landing after the Crew-9 launch, September 28, 2024",
+  "credit": "NASA/Kim Shiflett",
+  "license": "NASA media",
+  "url": "https://images.nasa.gov/details/KSC-20240928-PH-KLS03_0159"
+ },
+ "orbit": {
+  "file": "img/orbit.webp",
+  "w": 1900,
+  "h": 1267,
+  "alt": "Starship Flight 6 seen from the International Space Station, November 19, 2024",
+  "credit": "NASA/Don Pettit",
+  "license": "NASA media",
+  "url": "https://images.nasa.gov/details/iss072e220043"
+ },
+ "cybercab-front": {
+  "file": "img/cybercab-front.webp",
+  "w": 1500,
+  "h": 1272,
+  "alt": "Cybercab at its unveiling, October 10, 2024",
+  "credit": "Steve Jurvetson",
+  "license": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Front_of_the_Tesla_Cybercab.jpg"
+ },
+ "ship-bay": {
+  "file": "img/ship-bay.webp",
+  "w": 1700,
+  "h": 1133,
+  "alt": "Ship 39 inside Megabay 2 at Starbase, January 12, 2026",
+  "credit": "U.S. Navy/Alexander Kubitza",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Ship_39_in_Megabay_2,_Boca_Chica_TX.jpg"
+ },
+ "cybercab": {
+  "file": "img/cybercab.webp",
+  "w": 1600,
+  "h": 532,
+  "alt": "Gold Tesla Cybercab, side view",
+  "credit": "9yz",
+  "license": "CC BY 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Tesla_Cybercab_-_San_Francisco_-_June_2026.jpg",
+  "changes": "Background removed and side window darkened"
+ }
+}

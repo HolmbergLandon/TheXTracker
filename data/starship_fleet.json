@@ -1,0 +1,232 @@
+{
+ "stages": [
+  "building",
+  "stacked",
+  "testing",
+  "recovered",
+  "expended"
+ ],
+ "vehicles": [
+  {
+   "id": "B23",
+   "kind": "booster",
+   "stage": "recovered",
+   "note": "Caught December 21 on Flight 16. Musk says it will fly again.",
+   "location": "Mega Bay 1, Starbase",
+   "as_of": "2026-12-22",
+   "flights": 1,
+   "src": "starshipdesk",
+   "url": "https://starshipdesk.com/v/B23/"
+  },
+  {
+   "id": "S43",
+   "kind": "ship",
+   "stage": "recovered",
+   "note": "Caught December 22 after reaching orbit on Flight 16.",
+   "location": "Starbase (exact spot not confirmed)",
+   "as_of": "2026-12-22",
+   "flights": 1,
+   "src": "starlust-f16",
+   "url": "https://starshipdesk.com/v/S43/"
+  },
+  {
+   "id": "S42",
+   "kind": "ship",
+   "stage": "recovered",
+   "note": "First ship caught, on Flight 15. Reports conflict on whether it will fly again or go on display.",
+   "location": "Gigabay, Starbase",
+   "as_of": "2026-12-20",
+   "flights": 1,
+   "src": "starshipdesk",
+   "url": "https://starshipdesk.com/v/S42/"
+  },
+  {
+   "id": "S40",
+   "kind": "ship",
+   "stage": "recovered",
+   "note": "Splashed down on Flight 13, then recovered for study.",
+   "location": "Gigabay, Starbase",
+   "as_of": "2026-12-16",
+   "flights": 1,
+   "src": "starshipdesk",
+   "url": "https://starshipdesk.com/v/S40/"
+  },
+  {
+   "id": "B24",
+   "kind": "booster",
+   "stage": "testing",
+   "note": "Tank-tested at pad 39A on December 18. Engines go in next, then a static fire planned for January.",
+   "location": "Gigabay, Florida",
+   "as_of": "2026-12-20",
+   "flights": 0,
+   "src": "starshipdesk",
+   "url": "https://starshipdesk.com/v/B24/"
+  },
+  {
+   "id": "S44",
+   "kind": "ship",
+   "stage": "testing",
+   "note": "Passed cryogenic tests in November. Engine installation reported.",
+   "location": "Mega Bay 2, Starbase",
+   "as_of": "2026-12-17",
+   "flights": 0,
+   "src": "starshipdesk",
+   "url": "https://starshipdesk.com/v/S44/"
+  },
+  {
+   "id": "S45",
+   "kind": "ship",
+   "stage": "testing",
+   "note": "Cryogenic test recorded December 14. No static fire yet.",
+   "location": "Mega Bay 2, Starbase",
+   "as_of": "2026-12-17",
+   "flights": 0,
+   "src": "starshipdesk",
+   "url": "https://starshipdesk.com/v/S45/"
+  },
+  {
+   "id": "S46",
+   "kind": "ship",
+   "stage": "stacked",
+   "note": "Stacking finished December 8. No tests recorded yet.",
+   "location": "Mega Bay 2, Starbase",
+   "as_of": "2026-12-13",
+   "flights": 0,
+   "src": "starshipdesk",
+   "url": "https://starshipdesk.com/v/S46/"
+  },
+  {
+   "id": "B25",
+   "kind": "booster",
+   "stage": "stacked",
+   "note": "Stacking finished December 4. No tests recorded yet.",
+   "location": "Mega Bay 1, Starbase",
+   "as_of": "2026-12-04",
+   "flights": 0,
+   "src": "starshipdesk",
+   "url": "https://starshipdesk.com/v/B25/"
+  },
+  {
+   "id": "S47",
+   "kind": "ship",
+   "stage": "building",
+   "note": "Sections being joined.",
+   "location": "Mega Bay 2, Starbase",
+   "as_of": "2026-12-20",
+   "flights": 0,
+   "src": "starshipdesk",
+   "url": "https://starshipdesk.com/v/S47/"
+  },
+  {
+   "id": "B26",
+   "kind": "booster",
+   "stage": "building",
+   "note": "Stacking under way.",
+   "location": "Mega Bay 1, Starbase",
+   "as_of": "2026-12-18",
+   "flights": 0,
+   "src": "starshipdesk",
+   "url": "https://starshipdesk.com/v/B26/"
+  },
+  {
+   "id": "S48",
+   "kind": "ship",
+   "stage": "building",
+   "note": "Parts seen. Last sighting is old.",
+   "location": "Starfactory, Starbase",
+   "as_of": "2026-04-11",
+   "flights": 0,
+   "src": "starshipdesk",
+   "url": "https://starshipdesk.com/v/S48/"
+  },
+  {
+   "id": "S49",
+   "kind": "ship",
+   "stage": "building",
+   "note": "Parts seen. Last sighting is old.",
+   "location": "Starfactory, Starbase",
+   "as_of": "2025-08-25",
+   "flights": 0,
+   "src": "starshipdesk",
+   "url": "https://starshipdesk.com/v/S49/"
+  },
+  {
+   "id": "S50",
+   "kind": "ship",
+   "stage": "building",
+   "note": "Parts seen.",
+   "location": "Starfactory, Starbase",
+   "as_of": "2026-10-23",
+   "flights": 0,
+   "src": "starshipdesk",
+   "url": "https://starshipdesk.com/v/S50/"
+  },
+  {
+   "id": "S51",
+   "kind": "ship",
+   "stage": "building",
+   "note": "Parts seen.",
+   "location": "Starfactory, Starbase",
+   "as_of": "2026-10-23",
+   "flights": 0,
+   "src": "starshipdesk",
+   "url": "https://starshipdesk.com/v/S51/"
+  },
+  {
+   "id": "S52",
+   "kind": "ship",
+   "stage": "building",
+   "note": "Parts seen.",
+   "location": "Starfactory, Starbase",
+   "as_of": "2026-10-23",
+   "flights": 0,
+   "src": "starshipdesk",
+   "url": "https://starshipdesk.com/v/S52/"
+  },
+  {
+   "id": "B22",
+   "kind": "booster",
+   "stage": "expended",
+   "note": "Splashed down in the Gulf on Flight 15.",
+   "location": null,
+   "as_of": "2026-11-14",
+   "flights": 1,
+   "src": "starshipdesk",
+   "url": "https://starshipdesk.com/v/B22/"
+  },
+  {
+   "id": "B21",
+   "kind": "booster",
+   "stage": "expended",
+   "note": "Splashed down in the Gulf on Flight 14.",
+   "location": null,
+   "as_of": "2026-09-28",
+   "flights": 1,
+   "src": "starshipdesk",
+   "url": "https://starshipdesk.com/v/B21/"
+  },
+  {
+   "id": "S41",
+   "kind": "ship",
+   "stage": "expended",
+   "note": "Splashed down in the Pacific on Flight 14.",
+   "location": null,
+   "as_of": "2026-09-28",
+   "flights": 1,
+   "src": "starshipdesk",
+   "url": "https://starshipdesk.com/v/S41/"
+  },
+  {
+   "id": "S39",
+   "kind": "ship",
+   "stage": "expended",
+   "note": "Splashed down in the Indian Ocean on Flight 12.",
+   "location": null,
+   "as_of": "2026-05-22",
+   "flights": 1,
+   "src": "starshipdesk",
+   "url": "https://starshipdesk.com/v/S39/"
+  }
+ ],
+ "as_of": "2026-12-22"
+}

@@ -1,0 +1,102 @@
+[
+ {
+  "id": "slc-4e",
+  "name": "SLC-4E",
+  "site": "Vandenberg Space Force Base, California",
+  "lat": 34.632,
+  "lon": -120.611,
+  "vehicles": [
+   "Falcon 9"
+  ],
+  "status": "active",
+  "note": null,
+  "as_of": "2026-12-22",
+  "src": "ll2"
+ },
+ {
+  "id": "slc-40",
+  "name": "SLC-40",
+  "site": "Cape Canaveral, Florida",
+  "lat": 28.56194,
+  "lon": -80.57736,
+  "vehicles": [
+   "Falcon 9"
+  ],
+  "status": "active",
+  "note": null,
+  "as_of": "2026-12-22",
+  "src": "ll2"
+ },
+ {
+  "id": "starbase-2",
+  "name": "Starbase Pad 2",
+  "site": "Starbase, Texas",
+  "lat": 25.99677,
+  "lon": -97.15799,
+  "vehicles": [
+   "Starship"
+  ],
+  "status": "active",
+  "note": null,
+  "as_of": "2026-12-22",
+  "src": "ll2"
+ },
+ {
+  "id": "lc-39a",
+  "name": "LC-39A",
+  "site": "Kennedy Space Center, Florida",
+  "lat": 28.60823,
+  "lon": -80.60428,
+  "vehicles": [
+   "Falcon Heavy",
+   "Starship"
+  ],
+  "status": "active",
+  "note": "Falcon Heavy flies here now. A Starship pad at the same site had its first booster tank test December 18.",
+  "as_of": "2026-12-22",
+  "src": "ll2"
+ },
+ {
+  "id": "starbase-1",
+  "name": "Starbase Pad 1",
+  "site": "Starbase, Texas",
+  "lat": 25.9962,
+  "lon": -97.15442,
+  "vehicles": [
+   "Starship"
+  ],
+  "status": "idle",
+  "note": "No launches in 2026.",
+  "as_of": "2026-12-22",
+  "src": "ll2"
+ },
+ {
+  "id": "slc-6",
+  "name": "SLC-6",
+  "site": "Vandenberg Space Force Base, California",
+  "lat": 34.5815,
+  "lon": -120.6262,
+  "vehicles": [
+   "Falcon 9",
+   "Falcon Heavy"
+  ],
+  "status": "construction",
+  "note": "Being rebuilt for SpaceX. First launch expected in 2027.",
+  "as_of": "2026-10-26",
+  "src": "wiki-slc6"
+ },
+ {
+  "id": "slc-37",
+  "name": "SLC-37",
+  "site": "Cape Canaveral, Florida",
+  "lat": 28.53199,
+  "lon": -80.56682,
+  "vehicles": [
+   "Starship"
+  ],
+  "status": "construction",
+  "note": "Two Starship pads being built. The Air Force approved Starship use in November 2025; the FAA airspace review is still needed before launches.",
+  "as_of": "2026-09-04",
+  "src": "wiki-slc37"
+ }
+]

@@ -2,7 +2,10 @@
 
 A static site covering Tesla, SpaceX and Elon Musk's other companies.
 
-- `index.html`, `style.css`, `app.js`: the site. No build step.
+- `index.html`, `style.css`, `js/`: the site. No build step.
+- `img/`: photos, with credits and licenses in `img/photos.json`.
+- `map/`: base map, made from Natural Earth (public domain).
+- `vendor/`: MapLibre GL JS and the Geist typeface, with their licenses.
 - `data/*.json`: everything that changes. See `DATA-FORMAT.md`.
 - `tools/validate.mjs`: checks the data files. Run `node tools/validate.mjs` before committing.
 

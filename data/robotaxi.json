@@ -11,7 +11,9 @@
    ],
    "note": "Service area about 690 sq mi. Some faster roads and parts of Round Rock are limited since the December 15 crash.",
    "as_of": "2026-12-21",
-   "src": "rr23"
+   "src": "rr23",
+   "lon": -97.743,
+   "lat": 30.267
   },
   {
    "name": "Dallas",
@@ -24,7 +26,9 @@
    ],
    "note": "Cybercabs joined November 19.",
    "as_of": "2026-12-13",
-   "src": "tn-guide"
+   "src": "tn-guide",
+   "lon": -96.797,
+   "lat": 32.777
   },
   {
    "name": "Houston",
@@ -36,7 +40,9 @@
    ],
    "note": null,
    "as_of": "2026-12-13",
-   "src": "rt-wiki"
+   "src": "rt-wiki",
+   "lon": -95.37,
+   "lat": 29.76
   },
   {
    "name": "Miami",
@@ -49,7 +55,9 @@
    ],
    "note": "Cybercabs joined December 10. Cybercab rides are a flat $5.",
    "as_of": "2026-12-13",
-   "src": "tn-guide"
+   "src": "tn-guide",
+   "lon": -80.192,
+   "lat": 25.774
   },
   {
    "name": "Orlando",
@@ -61,7 +69,9 @@
    ],
    "note": null,
    "as_of": "2026-12-13",
-   "src": "rt-wiki"
+   "src": "rt-wiki",
+   "lon": -81.379,
+   "lat": 28.538
   },
   {
    "name": "Tampa",
@@ -73,7 +83,9 @@
    ],
    "note": null,
    "as_of": "2026-12-13",
-   "src": "rt-wiki"
+   "src": "rt-wiki",
+   "lon": -82.457,
+   "lat": 27.951
   },
   {
    "name": "San Antonio",
@@ -85,7 +97,9 @@
    ],
    "note": "Our source does not say if a monitor rides along.",
    "as_of": "2026-12-13",
-   "src": "tn-guide"
+   "src": "tn-guide",
+   "lon": -98.494,
+   "lat": 29.424
   },
   {
    "name": "Fort Worth",
@@ -97,7 +111,9 @@
    ],
    "note": "Our source gives no start date or driver status.",
    "as_of": "2026-12-13",
-   "src": "tn-guide"
+   "src": "tn-guide",
+   "lon": -97.331,
+   "lat": 32.755
   },
   {
    "name": "San Francisco Bay Area",
@@ -109,7 +125,9 @@
    ],
    "note": "Tesla has applied to test without a driver.",
    "as_of": "2026-12-21",
-   "src": "rr23"
+   "src": "rr23",
+   "lon": -122.27,
+   "lat": 37.6
   },
   {
    "name": "Las Vegas",
@@ -119,7 +137,9 @@
    "vehicles": [],
    "note": null,
    "as_of": "2026-12-15",
-   "src": "rr23"
+   "src": "rr23",
+   "lon": -115.14,
+   "lat": 36.17
   },
   {
    "name": "Phoenix",
@@ -129,7 +149,9 @@
    "vehicles": [],
    "note": null,
    "as_of": "2026-12-15",
-   "src": "rr23"
+   "src": "rr23",
+   "lon": -112.074,
+   "lat": 33.448
   },
   {
    "name": "Jacksonville",
@@ -139,7 +161,9 @@
    "vehicles": [],
    "note": null,
    "as_of": "2026-12-15",
-   "src": "rr23"
+   "src": "rr23",
+   "lon": -81.656,
+   "lat": 30.332
   }
  ],
  "fleet_history": [

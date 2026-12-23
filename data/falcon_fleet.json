@@ -1,0 +1,168 @@
+{
+ "as_of": "2026-12-22",
+ "src": "ll2",
+ "boosters": [
+  {
+   "id": "B1067",
+   "flights": 37,
+   "landings": 37,
+   "last_flight": "2026-08-25"
+  },
+  {
+   "id": "B1063",
+   "flights": 36,
+   "landings": 36,
+   "last_flight": "2026-10-23"
+  },
+  {
+   "id": "B1071",
+   "flights": 35,
+   "landings": 35,
+   "last_flight": "2026-07-11"
+  },
+  {
+   "id": "B1077",
+   "flights": 30,
+   "landings": 30,
+   "last_flight": "2026-08-05"
+  },
+  {
+   "id": "B1078",
+   "flights": 30,
+   "landings": 30,
+   "last_flight": "2026-08-21"
+  },
+  {
+   "id": "B1080",
+   "flights": 30,
+   "landings": 30,
+   "last_flight": "2026-12-19"
+  },
+  {
+   "id": "B1081",
+   "flights": 29,
+   "landings": 29,
+   "last_flight": "2026-11-24"
+  },
+  {
+   "id": "B1082",
+   "flights": 27,
+   "landings": 27,
+   "last_flight": "2026-11-30"
+  },
+  {
+   "id": "B1075",
+   "flights": 22,
+   "landings": 22,
+   "last_flight": "2026-04-29"
+  },
+  {
+   "id": "B1088",
+   "flights": 21,
+   "landings": 21,
+   "last_flight": "2026-12-05"
+  },
+  {
+   "id": "B1085",
+   "flights": 19,
+   "landings": 19,
+   "last_flight": "2026-10-20"
+  },
+  {
+   "id": "B1093",
+   "flights": 19,
+   "landings": 19,
+   "last_flight": "2026-12-17"
+  },
+  {
+   "id": "B1083",
+   "flights": 16,
+   "landings": 16,
+   "last_flight": "2025-12-11"
+  },
+  {
+   "id": "B1090",
+   "flights": 15,
+   "landings": 15,
+   "last_flight": "2026-12-04"
+  },
+  {
+   "id": "B1097",
+   "flights": 15,
+   "landings": 15,
+   "last_flight": "2026-12-11"
+  },
+  {
+   "id": "B1100",
+   "flights": 11,
+   "landings": 11,
+   "last_flight": "2026-11-21"
+  },
+  {
+   "id": "B1092",
+   "flights": 10,
+   "landings": 10,
+   "last_flight": "2026-02-24"
+  },
+  {
+   "id": "B1095",
+   "flights": 9,
+   "landings": 9,
+   "last_flight": "2026-12-07"
+  },
+  {
+   "id": "B1096",
+   "flights": 9,
+   "landings": 9,
+   "last_flight": "2026-11-29"
+  },
+  {
+   "id": "B1103",
+   "flights": 8,
+   "landings": 8,
+   "last_flight": "2026-12-14"
+  },
+  {
+   "id": "B1094",
+   "flights": 7,
+   "landings": 7,
+   "last_flight": "2026-04-11"
+  },
+  {
+   "id": "B1072",
+   "flights": 4,
+   "landings": 4,
+   "last_flight": "2026-10-02"
+  },
+  {
+   "id": "B1091",
+   "flights": 3,
+   "landings": 3,
+   "last_flight": "2025-11-02"
+  },
+  {
+   "id": "B1101",
+   "flights": 3,
+   "landings": 3,
+   "last_flight": "2026-10-01"
+  },
+  {
+   "id": "B1104",
+   "flights": 2,
+   "landings": 2,
+   "last_flight": "2026-10-02"
+  },
+  {
+   "id": "B1099",
+   "flights": 0,
+   "landings": 0,
+   "last_flight": null
+  },
+  {
+   "id": "B1102",
+   "flights": 0,
+   "landings": 0,
+   "last_flight": null
+  }
+ ]
+}
