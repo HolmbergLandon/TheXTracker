@@ -16,7 +16,8 @@
    "as_of": "2026-12-22",
    "flights": 1,
    "src": "starshipdesk",
-   "url": "https://starshipdesk.com/v/B23/"
+   "url": "https://starshipdesk.com/v/B23/",
+   "post_url": "https://x.com/SpaceX/status/2135169835537469642"
   },
   {
    "id": "S43",
@@ -27,7 +28,8 @@
    "as_of": "2026-12-23",
    "flights": 1,
    "src": "starshipdesk",
-   "url": "https://starshipdesk.com/v/S43/"
+   "url": "https://starshipdesk.com/v/S43/",
+   "post_url": "https://x.com/SpaceX/status/2129052493070123304"
   },
   {
    "id": "S42",
@@ -38,7 +40,8 @@
    "as_of": "2026-12-20",
    "flights": 1,
    "src": "starshipdesk",
-   "url": "https://starshipdesk.com/v/S42/"
+   "url": "https://starshipdesk.com/v/S42/",
+   "post_url": "https://x.com/SpaceX/status/2123809508187078839"
   },
   {
    "id": "S40",
@@ -49,7 +52,8 @@
    "as_of": "2026-12-16",
    "flights": 1,
    "src": "starshipdesk",
-   "url": "https://starshipdesk.com/v/S40/"
+   "url": "https://starshipdesk.com/v/S40/",
+   "post_url": "https://x.com/SpaceX/status/2110126570233094527"
   },
   {
    "id": "B24",
@@ -60,7 +64,8 @@
    "as_of": "2026-12-20",
    "flights": 0,
    "src": "starshipdesk",
-   "url": "https://starshipdesk.com/v/B24/"
+   "url": "https://starshipdesk.com/v/B24/",
+   "post_url": "https://x.com/SpaceX/status/2129243969599254697"
   },
   {
    "id": "S44",
@@ -71,7 +76,8 @@
    "as_of": "2026-12-17",
    "flights": 0,
    "src": "starshipdesk",
-   "url": "https://starshipdesk.com/v/S44/"
+   "url": "https://starshipdesk.com/v/S44/",
+   "post_url": "https://x.com/LabPadre/status/2123475444376773003"
   },
   {
    "id": "S45",
@@ -82,7 +88,8 @@
    "as_of": "2026-12-17",
    "flights": 0,
    "src": "starshipdesk",
-   "url": "https://starshipdesk.com/v/S45/"
+   "url": "https://starshipdesk.com/v/S45/",
+   "post_url": "https://x.com/FelixSchlang/status/2133492905222312160"
   },
   {
    "id": "S46",
@@ -93,7 +100,8 @@
    "as_of": "2026-12-13",
    "flights": 0,
    "src": "starshipdesk",
-   "url": "https://starshipdesk.com/v/S46/"
+   "url": "https://starshipdesk.com/v/S46/",
+   "post_url": "https://x.com/RGVaerialphotos/status/2125802021290996169"
   },
   {
    "id": "B25",
@@ -104,7 +112,8 @@
    "as_of": "2026-12-23",
    "flights": 0,
    "src": "starshipdesk",
-   "url": "https://starshipdesk.com/v/B25/"
+   "url": "https://starshipdesk.com/v/B25/",
+   "post_url": "https://x.com/RGVaerialphotos/status/2118525336300429666"
   },
   {
    "id": "S47",
@@ -115,7 +124,8 @@
    "as_of": "2026-12-20",
    "flights": 0,
    "src": "starshipdesk",
-   "url": "https://starshipdesk.com/v/S47/"
+   "url": "https://starshipdesk.com/v/S47/",
+   "post_url": "https://x.com/VickiCocks15/status/2134629507516534829"
   },
   {
    "id": "B26",
@@ -192,7 +202,8 @@
    "as_of": "2026-11-14",
    "flights": 1,
    "src": "starshipdesk",
-   "url": "https://starshipdesk.com/v/B22/"
+   "url": "https://starshipdesk.com/v/B22/",
+   "post_url": "https://x.com/SpaceX/status/2121439746740170859"
   },
   {
    "id": "B21",
@@ -203,7 +214,8 @@
    "as_of": "2026-09-28",
    "flights": 1,
    "src": "starshipdesk",
-   "url": "https://starshipdesk.com/v/B21/"
+   "url": "https://starshipdesk.com/v/B21/",
+   "post_url": "https://x.com/SpaceX/status/2092372845544321445"
   },
   {
    "id": "S41",
@@ -214,7 +226,8 @@
    "as_of": "2026-09-28",
    "flights": 1,
    "src": "starshipdesk",
-   "url": "https://starshipdesk.com/v/S41/"
+   "url": "https://starshipdesk.com/v/S41/",
+   "post_url": "https://x.com/SpaceX/status/2102781027085320290"
   },
   {
    "id": "S39",
@@ -225,7 +238,8 @@
    "as_of": "2026-05-22",
    "flights": 1,
    "src": "starshipdesk",
-   "url": "https://starshipdesk.com/v/S39/"
+   "url": "https://starshipdesk.com/v/S39/",
+   "post_url": "https://x.com/SpaceX/status/2030476026157961717"
   }
  ],
  "as_of": "2026-12-23"

@@ -54,7 +54,7 @@ function checkMore() {
   const oneOf = (w, v, l) => l.includes(v) || err(w, `"${v}" is not one of ${l.join(', ')}`), uniq = (w, a) => new Set(a).size === a.length || err(w, 'has duplicates');
   const spot = (w, o) => o.lon > -180 && o.lon < 180 && o.lat > -90 && o.lat < 90 || err(w, 'needs lon and lat');
   const F = D.starship_fleet; past('starship_fleet', F.as_of); uniq('starship_fleet', F.vehicles.map(v => v.id));
-  F.vehicles.forEach(v => { oneOf(v.id, v.kind, ['ship', 'booster']); oneOf(v.id, v.stage, ['building', 'stacked', 'testing', 'recovered', 'expended']); past(v.id, v.as_of); src(v.id, v.src); v.note?.trim() || err(v.id, 'note is empty'); /^https:\/\//.test(v.url) || err(v.id, 'url must be https'); });
+  F.vehicles.forEach(v => { oneOf(v.id, v.kind, ['ship', 'booster']); oneOf(v.id, v.stage, ['building', 'stacked', 'testing', 'recovered', 'expended']); past(v.id, v.as_of); src(v.id, v.src); v.note?.trim() || err(v.id, 'note is empty'); /^https:\/\//.test(v.url) || err(v.id, 'url must be https'); if (v.post_url && !/^https:\/\/x\.com\/\w+\/status\/\d+$/.test(v.post_url)) err(v.id, 'post_url must look like https://x.com/name/status/123'); });
   const B = D.falcon_fleet; past('falcon_fleet', B.as_of); src('falcon_fleet', B.src); uniq('falcon_fleet', B.boosters.map(b => b.id));
   B.boosters.forEach(b => { b.flights >= b.landings && b.landings >= 0 || err(b.id, 'landings cannot exceed flights'); if (b.last_flight) past(b.id, b.last_flight); });
   D.launch_sites.forEach(s => { spot(s.id, s); oneOf(s.id, s.status, ['active', 'idle', 'construction']); past(s.id, s.as_of); src(s.id, s.src); });
