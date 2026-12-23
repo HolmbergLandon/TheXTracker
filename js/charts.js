@@ -1,6 +1,7 @@
 'use strict';
 // Charts. chart(id, views) registers one or more views; more than one adds buttons to switch between them.
 // view: {tab, title, sub, kind:'bars'|'area'|'lines', series:[{key,name,color}], rows:[{label, ...}], fmt, src, ranges:[[name, days]], vs}
+// group: true on a bars view puts the series side by side instead of stacking them, for numbers that must not be added up.
 // The big number and the legend always show the point under the pointer, or the newest point.
 const charts = {}, COL = { white: '#ededee', gold: '#e3bd72', slate: '#6d829c', dim: '#62626a' };
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -24,8 +25,8 @@ function readout(fig) {
   const c = charts[fig.dataset.fig], v = c.views[c.tab], rows = rowsOf(c); let i = c.hot;
   if (i == null) { i = rows.length - 1; while (i > 0 && totalOf(v, rows[i]) == null) i--; }
   const r = rows[i], n = totalOf(v, r), p = i && v.kind === 'bars' ? totalOf(v, rows[i - 1]) : null, ch = p > 0 && n != null ? (n - p) / p * 100 : null;
-  fig.querySelector('[data-big]').textContent = v.fmt(n);
-  fig.querySelector('[data-when]').innerHTML = `${esc(r.label)}${ch != null && !v.flat ? ` <span class="${ch >= 0 ? 'up' : 'down'}">${ch >= 0 ? '+' : '−'}${Math.abs(ch).toFixed(0)}%</span> on the period before` : ''}`;
+  fig.querySelector('[data-big]').textContent = v.group ? r.label : v.fmt(n);
+  fig.querySelector('[data-when]').innerHTML = v.group ? '' : `${esc(r.label)}${ch != null && !v.flat ? ` <span class="${ch >= 0 ? 'up' : 'down'}">${ch >= 0 ? '+' : '−'}${Math.abs(ch).toFixed(0)}%</span> on the period before` : ''}`;
   fig.querySelector('[data-leg]').innerHTML = v.series.length > 1 ? v.series.map(s => `<span><i style="background:${COL[s.color]}"></i>${esc(s.name)} <b>${v.fmt(r[s.key])}</b></span>`).join('') : '';
 }
 function draw(svg) {
@@ -33,13 +34,27 @@ function draw(svg) {
   const id = svg.dataset.chart, v = c.views[c.tab], rows = rowsOf(c), W = svg.clientWidth, H = svg.clientHeight || 280, T = 26, B = 32, n = rows.length; if (!W || !n) return;
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   const t = (x, y, s, cls = '', a = 'middle') => `<text x="${x}" y="${y}" text-anchor="${a}" class="${cls}">${esc(s)}</text>`, k = 1 - (1 - c.t) ** 3;
-  const bars = v.kind === 'bars', tot = r => v.kind === 'lines' ? Math.max(...v.series.map(s => r[s.key] || 0)) : v.series.reduce((a, s) => a + (r[s.key] || 0), 0);
-  const vals = rows.map(tot), max = Math.max(0, ...vals), min = Math.min(0, ...vals), y = a => T + (max - a) / (max - min || 1) * (H - T - B - (min < 0 ? 22 : 0));
+  const bars = v.kind === 'bars', tot = r => v.kind === 'lines' || v.group ? Math.max(...v.series.map(s => r[s.key] || 0)) : v.series.reduce((a, s) => a + (r[s.key] || 0), 0);
+  const vals = rows.map(tot), low = v.group ? rows.flatMap(r => v.series.map(s => r[s.key] || 0)) : vals, max = Math.max(0, ...vals), min = Math.min(0, ...low), y = a => T + (max - a) / (max - min || 1) * (H - T - B - (min < 0 ? 22 : 0));
   let o = `<defs>${v.series.map((s, i) => `<linearGradient id="${id}g${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${COL[s.color]}" stop-opacity=".42"/><stop offset="1" stop-color="${COL[s.color]}" stop-opacity="0"/></linearGradient>`).join('')}${v.series.map((s, i) => `<linearGradient id="${id}b${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${COL[s.color]}"/><stop offset="1" stop-color="${COL[s.color]}" stop-opacity=".6"/></linearGradient>`).join('')}<linearGradient id="${id}lit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d79c"/><stop offset="1" stop-color="#b98f42"/></linearGradient><clipPath id="${id}c"><rect x="-10" y="-20" width="${(W + 20) * k}" height="${H + 40}"/></clipPath></defs>`;
   if (bars) {
     let li = n - 1; while (li > 0 && totalOf(v, rows[li]) == null) li--;
     const step = W / n, w = Math.min(46, step * .46), lit = c.hot ?? li, one = v.series.length === 1;
-    rows.forEach((r, i) => {
+    if (v.group) {
+      const m = v.series.length, gap = 3, bw = Math.min(40, (step * .72 - gap * (m - 1)) / m), name = r => step < 70 ? r.label.replace(/ 20/, ' ’') : r.label;
+      o += `<line x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="#fff" opacity=".16"/>`;
+      rows.forEach((r, i) => {
+        const cx = step * (i + .5), on = i === lit, left = cx - (bw * m + gap * (m - 1)) / 2;
+        if (c.hot === i) o += `<rect x="${left - 8}" y="4" width="${bw * m + gap * (m - 1) + 16}" height="${H - 6}" rx="8" fill="#fff" opacity=".05"/>`;
+        v.series.forEach((s, j) => {
+          const x = left + j * (bw + gap), a = r[s.key]; if (a == null) { o += t(x + bw / 2, y(0) - 10, 'n/a'); return; }
+          const h = Math.max(2, Math.abs(y(a * k) - y(0)));
+          o += `<rect x="${x}" y="${a < 0 ? y(0) : y(0) - h}" width="${bw}" height="${h}" rx="${Math.min(5, h / 2)}" fill="url(#${id}b${j})" opacity="${on ? 1 : .55}"/>`;
+          if (bw >= 34) o += t(x + bw / 2, a < 0 ? y(0) + h + 18 : y(0) - h - 10, v.fmt(a), on ? 'v' : '');
+        });
+        o += t(cx, H - 6, name(r), on ? 'v' : '');
+      });
+    } else rows.forEach((r, i) => {
       const cx = step * (i + .5), x = cx - w / 2, on = i === lit, none = v.series.every(s => r[s.key] == null); let acc = 0;
       if (c.hot === i) o += `<rect x="${x - 8}" y="4" width="${w + 16}" height="${H - 6}" rx="8" fill="#fff" opacity=".05"/>`;
       v.series.forEach((s, j) => {
