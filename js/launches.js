@@ -10,7 +10,7 @@ const ownDay = l => l.precision === 'time' ? new Date(l.net).toLocaleDateString(
 const launchDate = l => dated(l) ? { iso: ownDay(l) } : { when: l.precision === 'month' ? [new Date(l.net).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long' }), l.net.slice(0, 4)] : [`${quarterOf(l)} ${l.net.slice(0, 4)}`, ''] };
 // A launch known only by month or quarter sorts after the dated ones in that period.
 const sortKey = l => { const d = new Date(l.net), y = d.getUTCFullYear(), m = d.getUTCMonth(); return dated(l) ? +d : l.precision === 'month' ? Date.UTC(y, m + 1, 0) : Date.UTC(y, Math.floor(m / 3) * 3 + 3, 1); };
-const upcoming = () => D.launches.upcoming.filter(l => l.precision !== 'time' || new Date(l.net) > Date.now() - 36e5).sort((a, b) => sortKey(a) - sortKey(b));
+const upcoming = () => D.launches.upcoming.filter(l => l.precision !== 'time' || new Date(l.net) > Date.now() - 36 * 36e5).sort((a, b) => sortKey(a) - sortKey(b));
 const nextLaunch = () => upcoming().find(l => l.precision === 'time' && new Date(l.net) > Date.now());
 const hm = (d, timeZone) => d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone });
 const zone = (style = 'short', d = new Date()) => new Intl.DateTimeFormat('en-US', { timeZoneName: style }).formatToParts(d).find(p => p.type === 'timeZoneName').value;
@@ -26,7 +26,7 @@ function padOf(l) {
   return D.launch_sites.find(s => s.id === flown?.[2]) || a.find(s => s.status === 'active' && s.vehicles.includes(l.vehicle)) || a.find(s => s.vehicles.includes(l.vehicle)) || a[0];
 }
 const siteLink = l => { const p = padOf(l); return p ? `<a href="#sites-${esc(p.id)}">${esc(l.site)}</a>` : esc(l.site); };
-const launchRow = l => ({ ...launchDate(l), id: l.id, title: esc(l.mission), line: l.note ? esc(l.note) : '', meta: `${clockLine(l)}<span>${esc(l.vehicle)}, ${siteLink(l)}</span>`, status: status(l.status) });
+const launchRow = l => ({ ...launchDate(l), id: l.id, title: esc(l.mission), line: l.note ? esc(l.note) : '', meta: `${clockLine(l)}<span>${esc(l.vehicle)}, ${siteLink(l)}</span>`, status: l.precision === 'time' && new Date(l.net) < Date.now() ? status('tbd', 'Awaiting result') : status(l.status) });
 const flownRow = l => ({ ...launchRow(l), status: l.status === 'success' ? '' : status(l.status) });
 
 const calLink = l => { const z = d => d.toISOString().replace(/[-:]|\.\d+/g, ''), t = new Date(l.net); return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(l.mission + ' launch')}&dates=${z(t)}/${z(new Date(+t + 36e5))}&location=${encodeURIComponent(l.site)}&details=${encodeURIComponent(l.vehicle + '. Launch times often slip.')}`; };
@@ -38,6 +38,7 @@ const clockHtml = l => { const s = Math.max(0, (new Date(l.net) - Date.now()) / 
 const launchesOn = () => { const by = {}; D.launch_history.rows.forEach(r => (by[r[0]] ??= []).push(r)); return by; };
 function calendar(box) {
   const by = launchesOn(), year = UI.year || thisYear(), days = Object.keys(by).filter(d => d.startsWith(year)), wide = box.clientWidth >= 1000;
+  if (!days.length) { box.innerHTML = `<p class="empty">No launches yet in ${year}.</p>`; return; }
   if (!UI.day?.startsWith(year)) UI.day = days.at(-1);
   const on = UI.day, month = UI.month?.startsWith(year) ? UI.month : on.slice(0, 7), n = days.reduce((a, d) => a + by[d].length, 0), at = days.indexOf(on);
   const cell = d => { const a = by[d]; return a ? `<button type="button" class="d x${Math.min(3, a.length)}" data-day="${d}" aria-pressed="${d === on}" aria-label="${day(d)}, ${plural(a.length, 'launch', 'launches')}"><span>${+d.slice(8)}</span></button>` : `<i class="d"><span>${+d.slice(8)}</span></i>`; };

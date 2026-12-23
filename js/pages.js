@@ -54,6 +54,7 @@ const VIEWS = {
       n ? { label: 'Next launch', value: `<span data-left>${left(n)}</span>`, note: esc(n.mission), href: '#launches' } : { label: `Launches in ${thisYear()}`, value: num(D.launches.counts.total), href: '#launches' },
       { label: 'Robotaxis in Texas', value: num(f.total), note: 'registered', href: '#robotaxi' }, stockCell('TSLA'), stockCell('SPCX')] }) +
       section('Robotaxi miles', `<div class="well car"><div class="lead"><b data-miles data-live>${num(milesNow())}</b><span>miles driven autonomously, and counting. ${view.fact}</span>${button('#robotaxi', 'See where it runs')}</div>${car()}${chart('home-miles', [view], { bare: true })}</div>${foot(`${view.note} Sources: ${sourcesOf(view.src)}. ${credit('cybercab')}, background removed.`)}`) +
+      section('To scale', scaleTile(), { note: 'Big numbers, one mark at a time.', side: seg('scale', 'Number', Object.entries(SCALE).map(([k, s]) => [k, s.name])), id: 'scale' }) +
       section('Explore', explore()) +
       `<section class="wrap block"><div class="grid news"><div><div class="head"><h2>What’s new</h2><div class="side">${seg('topic', 'Topic', [['all', 'All'], ...[...new Set(D.updates.map(u => u.topic))].map(t => [t, TOPIC[t][0]])])}</div></div><div class="tile list" id="nout"></div></div><div><div class="head"><h2>Next launches</h2></div><div class="tile list">${rows(upcoming().slice(0, 5).map(l => ({ ...launchRow(l), line: '' })))}${more('#launches', 'Full schedule')}</div>${foot(timeNote())}</div></div></section>` +
       section('Tesla vs SpaceX', matchTile(), { side: more('#stocks', 'Every quarter') }) +
@@ -69,7 +70,7 @@ const VIEWS = {
   },
   spacex() {
     const s = D.spacex, q = s.quarters, v = (...a) => quarterView(...a), c = D.launches.counts;
-    return pageTop({ wide: true, title: 'SpaceX', text: 'Launch, Starlink and AI.', lead: num(c.total), label: `launches in ${c.year}, to ${shortDay(c.as_of)}`, pic: 'approach', cells: [quarterCell(q, 'revenue_m', 'Revenue', usd), quarterCell(q, 'net_income_m', 'Net income', usd), quarterCell(q, 'starlink_subs_m', 'Starlink', x => `${fmt1(x)}M`, 'subscribers, '), stockCell('SPCX')] }) +
+    return pageTop({ wide: true, title: 'SpaceX', text: 'Launch, Starlink and AI.', lead: num(c.total), label: `${c.total === 1 ? 'launch' : 'launches'} in ${c.year}, to ${shortDay(c.as_of)}`, pic: 'approach', cells: [quarterCell(q, 'revenue_m', 'Revenue', usd), quarterCell(q, 'net_income_m', 'Net income', usd), quarterCell(q, 'starlink_subs_m', 'Starlink', x => `${fmt1(x)}M`, 'subscribers, '), stockCell('SPCX')] }) +
       section('Explore', directory(['launches', 'starship', 'falcon', 'sites'])) +
       section('By the quarter', `<div class="grid two">${chart('s-rev', [segmentView(q, [{ key: 'connectivity_m', name: 'Starlink', color: 'blue' }, { key: 'ai_m', name: 'AI', color: 'ink' }, { key: 'space_m', name: 'Space', color: 'mute' }], ['spcx-q2', 'spcx-10q-q3', 'spcx-prospectus'], '2025 includes xAI, bought in February 2026. Q4 2025 is the full year minus the first nine months.')])}${chart('s-net', [v('Net income', 'Net income', 'net_income_m', q, usd, 'blue', 'Q1 2026 is worked out from the six-month total, and Q4 2025 from the full year minus the first nine months.')])}</div>`) +
       section('More measures', chart('s-more', [v('Subscribers', 'Starlink subscribers, millions', 'starlink_subs_m', q, fmt1, 'blue'), v('Launches', 'Launches by quarter', 'launches', q, x => x == null ? 'n/a' : String(x), 'blue')])) +
@@ -83,7 +84,7 @@ const VIEWS = {
     const miles = section('Autonomous miles', chart('miles', [milesView()], { cls: 'tall' }), { id: 'miles' });
     const where = section('Where can I ride?', `<div class="tile split map-split" id="covmap"><div class="mapcol"><div class="map"></div><div class="growth"></div></div><div class="choices">${choice('', 'All areas', `${num(Math.round(Object.values(cov).reduce((a, c) => a + c.area_sq_mi, 0)))} sq mi`, `<span>${on.length} running, ${r.cities.length - on.length} announced</span>`, true)}${by.map(c => choice(c.name, esc(c.name), size(c) ? sqmi(size(c)) : '', status(c.status), false, about(c))).join('')}</div></div><details class="tile compare"><summary>Compare all areas</summary>${seg('cities', 'Status', [['all', 'All', r.cities.length], ['driverless', 'Driverless', driverless().length], ['cab', 'Has Cybercab', r.cities.filter(c => c.vehicles.includes('Cybercab')).length], ['announced', 'Announced', r.cities.length - on.length]])}<div class="list" id="cities"></div></details>` +
       foot(`Cities checked up to ${day(r.cities.map(c => c.as_of).sort().at(-1))}: ${sourcesOf(['tesla-robotaxi', ...r.cities.map(c => c.src)])}. Outlines: <a href="https://github.com/EwoutH/robotaxi_stats">EwoutH/robotaxi_stats</a> and <a href="https://github.com/Robotaxi-Tracker/robotaxi-service-areas">Robotaxi Tracker</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), in effect from ${shortDay(dates[0])} to ${day(dates.at(-1))}. ${Object.values(cov).filter(c => c.exact === false).length} are traced from Tesla’s map images, so edges are approximate. Dates are when Tesla announced an expansion, or when a tracker first saw it.`),
-      { id: 'where', side: `<div class="finder"><input id="findcity" type="search" placeholder="City or state" aria-label="Find your city or state" autocomplete="off"></div><button type="button" class="btn alt" id="grow">Watch it grow</button>`, note: '<span id="found" role="status">Type your city to see if it is covered.</span>' });
+      { id: 'where', side: `<div class="finder"><input id="findcity" type="search" placeholder="City or state" aria-label="Find your city or state" autocomplete="off"></div><button type="button" class="btn alt" id="grow">Watch every city grow</button>`, note: '<span id="found" role="status">Type your city to see if it is covered.</span>' });
     return pageTop({ title: 'Robotaxi', text: `Tesla’s own ride service. ${driverless().length} areas run with nobody at the wheel.`, lead: `<span data-miles data-live>${num(milesNow())}</span>`, label: 'miles driven autonomously', button: button('#robotaxi-where', 'Find your city'), art: car(), cap: `Estimate from ${cite('tesla-robotaxi', usDay(D.robotaxi_miles.read_at))}, ${D.robotaxi_miles.pace ? 'at the pace of the last 24 hours' : 'at Tesla’s stated pace'}. ${credit('cybercab')}, background removed.`, cells: ['minute', 'hour', 'day', 'week', 'month', 'year'].map(per) }) +
       // On a phone the city finder comes first, because that is what people open the page for.
       (innerWidth < 760 ? where + miles : miles + where) +
@@ -152,10 +153,11 @@ function safetyChart() {
 
 /* Page behaviour */
 const WIRE = {
-  home() {
+  home(arg) {
     const now = today(), y = new Date(); y.setDate(y.getDate() - 1); const yest = y.toLocaleDateString('sv-SE');
     const out = document.getElementById('nout'), draw = () => { const t = UI.topic || 'all', a = D.updates.filter(u => t === 'all' || u.topic === t); out.innerHTML = grouped(firstOf(a, 6, 'allNews').map(newsRow), r => r.iso >= now ? 'Today' : r.iso === yest ? 'Yesterday' : 'Earlier', (r, g) => g === 'Earlier' ? r : { ...r, iso: null }) + allButton(a, 6, 'allNews'); wireAll(out, 'allNews', 6, '.t a', draw); };
-    wireSeg('topic', t => { UI.topic = t; draw(); }); guessCard(document.getElementById('guess'));
+    wireSeg('topic', t => { UI.topic = t; draw(); }); guessCard(document.getElementById('guess')); wireScale();
+    if (arg === 'scale') return document.getElementById('scale');
   },
   robotaxi(arg) {
     const root = document.getElementById('covmap'), list = coverageMap(root), cov = coverage(), say = document.getElementById('found'), hint = say.textContent, find = document.getElementById('findcity'); let wait;

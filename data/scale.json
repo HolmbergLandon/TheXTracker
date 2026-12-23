@@ -1,0 +1,15 @@
+{
+ "satellites": {
+  "active": 17316,
+  "starlink": 11177,
+  "as_of": "2026-11-26",
+  "src": "planet4589"
+ },
+ "launches": {
+  "world": 303,
+  "spacex": 140,
+  "china": 96,
+  "as_of": "2026-12-22",
+  "src": "flightatlas"
+ }
+}

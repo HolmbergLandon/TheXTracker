@@ -33,6 +33,7 @@ The site is static HTML/CSS/JS. Everything that changes lives in `data/*.json`; 
 | `robotaxi_coverage.json` | GeoJSON: one current outline per city | when an area changes |
 | `robotaxi_miles.json` | `{miles, read_at, src, pace, pace_from, tesla_pace, history:[[time, miles]]}`. `pace` is measured over the last 24 hours and `tesla_pace` is the one Tesla states; each has `minute, hour, day, week, month, year`. The page uses `pace`, or `tesla_pace` while `pace` is null, to keep the counter moving for up to 36 hours | daily, 6 AM Central |
 | `miles_past.json` | `{note, readings:[[date, miles, src]]}`: counter readings reported before our own began. With the weekly totals in `safety_report.json` before them and `history` in `robotaxi_miles.json` after them, they make the miles graph, which grows by itself with each daily reading | never |
+| `scale.json` | `{satellites:{active, starlink, as_of, src}, launches:{world, spacex, china, as_of, src}}`: working satellites in orbit, and orbital launch attempts worldwide this year. All numbers in one block come from the same source and date. Feeds "To scale" on the home page | weekly |
 | `safety_report.json` | Tesla's safety report: miles by city and week, conditions, and results. City miles must add up to `total` | when Tesla updates it |
 | `tesla_cities.json` | Tesla's own list of available and coming cities. Each available city must be running in `robotaxi.json` | daily |
 

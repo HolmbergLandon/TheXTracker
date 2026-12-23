@@ -58,7 +58,7 @@ function listFirst(root, key) {
     press(id) { list.querySelectorAll('button').forEach(b => { const on = b.dataset.pick === id; b.setAttribute('aria-pressed', on); if (on) list.scrollTop = b.offsetTop - list.offsetTop - 80; }); },
     pick(id) { UI[key] = id; state.press(id); state.go ? state.go(id) : state.want = id; }
   };
-  list.querySelectorAll('button').forEach(b => { b.onclick = () => { state.pick(b.dataset.pick); if (innerWidth < 900) root.querySelector('.map').scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' }); }; });
+  list.querySelectorAll('button').forEach(b => { b.onclick = () => { state.pick(b.dataset.pick); if (innerWidth < 900) root.querySelector('.map').scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' }); }; });
   return state;
 }
 const choice = (id, name, n, sub, on = false, details = []) => `<button type="button" data-pick="${esc(id)}" aria-pressed="${on}"><b>${name}</b><b class="n">${n}</b>${sub}</button>${details.length ? `<dl class="facts">${details.filter(d => d[1]).map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl>` : ''}`;
@@ -73,32 +73,45 @@ const US = [[-124.5, 24.6], [-78.5, 41]], fitPad = () => innerWidth < 760 ? { to
 
 function coverageMap(root) {
   const list = listFirst(root, 'city'), el = root.querySelector('.map'), key = root.querySelector('.growth'), areas = D.robotaxi_coverage.features;
-  let step = null, timer, city = '', grow = () => {};
+  let step = null, timer, city = '', grow = () => {}, size = () => {};
   const watched = c => D.robotaxi.cities.find(x => x.name === c)?.status === 'safety-driver';
-  const label = on => { document.getElementById('grow').textContent = on ? 'Stop' : 'Watch it grow'; };
+  const label = on => { document.getElementById('grow').textContent = on ? 'Stop' : `Watch ${growthOf(city).length ? city.replace('San Francisco ', '') : 'every city'} grow`; };
   const stop = () => { clearInterval(timer); timer = null; label(false); };
   leaving.push(() => clearInterval(timer));
+  // One frame per outline for a city, one per date for the whole country. Both come from the data, so a new city or expansion plays by itself.
+  const frames = () => {
+    if (city) return growthOf(city).map((f, i, g) => { const p = f.properties, extra = i ? p.area_sq_mi - g[i - 1].properties.area_sq_mi : 0; return { date: p.added, area: p.area_sq_mi, text: `<b>${sqmi(p.area_sq_mi)}</b> ${addedOn(p)}${extra > 0 ? `, +${num(Math.round(extra))}` : ''}`, name: `${addedOn(p)}, ${sqmi(p.area_sq_mi)}` }; });
+    const now = {}, all = D.coverage_history.features.map(f => f.properties);
+    return [...new Set(all.map(p => p.added))].sort().map(date => {
+      const said = all.filter(p => p.added === date).map(p => { const old = now[p.city]; now[p.city] = p.area_sq_mi; return `${esc(p.city)} ${old ? 'grows to' : p.date_kind === 'announced' ? 'opens with' : 'first seen at'} ${sqmi(p.area_sq_mi)}`; });
+      const total = Object.values(now).reduce((a, n) => a + n, 0);
+      return { date, sizes: { ...now }, text: `<b>${day(date)}</b> ${said.join(', ')}. <b>${sqmi(total)}</b> in ${plural(Object.keys(now).length, 'area')}`, name: `${day(date)}, ${sqmi(total)}` };
+    });
+  };
+  // Step -1 is the empty map before the first area opened.
   const setStep = i => {
-    const g = growthOf(city); step = i; grow(); if (!g.length) return;
-    const p = g[i].properties, extra = i ? p.area_sq_mi - g[i - 1].properties.area_sq_mi : 0;
-    key.querySelector('[data-now]').innerHTML = `<b>${sqmi(p.area_sq_mi)}</b> ${addedOn(p)}${extra > 0 ? `, +${num(Math.round(extra))}` : ''}`;
+    const g = frames(); step = i; grow(); size(g[i]?.sizes || (city ? null : {})); if (!g.length) return;
+    key.querySelector('[data-now]').innerHTML = i < 0 ? `Before ${day(g[0].date)}: no service` : g[i].text;
     key.querySelectorAll('[data-i]').forEach((b, n) => { b.setAttribute('aria-pressed', n === i); b.classList.toggle('off', n > i); });
   };
-  const play = (from = 0) => { const n = growthOf(city).length; stop(); if (still || n < 2) return setStep(Math.max(0, n - 1)); setStep(from); label(true); timer = setInterval(() => { if (step < n - 1) setStep(step + 1); if (step === n - 1) stop(); }, 900); };
+  const play = (from = -1) => { const n = frames().length; stop(); if (!city) drawSteps(); if (still) return setStep(n - 1); setStep(from); label(true); timer = setInterval(() => { if (step < n - 1) setStep(step + 1); if (step >= n - 1) stop(); }, city ? 900 : 1100); };
+  const drawSteps = () => {
+    const g = frames(), n = g.length;
+    key.innerHTML = `<p>${city ? `<strong>${esc(city)}</strong> ` : ''}<span data-now aria-live="polite"></span></p>${n > 1 ? `<div class="ages" role="group" aria-label="Expansions, oldest first">${g.map((f, i) => `<button type="button" data-i="${i}" style="--c:${shade(i, n, city && watched(city))}" aria-label="${esc(f.name)}"></button>`).join('')}</div><div class="ends"><span>${monthYear(g[0].date)}</span><span>${monthYear(g.at(-1).date)}</span></div>` : ''}`;
+    key.querySelectorAll('[data-i]').forEach(b => { b.onclick = () => { stop(); setStep(+b.dataset.i); }; });
+  };
   const drawKey = () => {
-    stop(); const g = growthOf(city), n = g.length;
+    stop(); size(null); const n = growthOf(city).length;
     if (!city) { key.innerHTML = `<div class="key"><span>Opened first</span><i class="ramp" aria-hidden="true"></i><span>Newest</span></div><div class="key"><i class="sw" style="background:var(--mute)" aria-hidden="true"></i><span>Safety driver on board</span></div>`; return; }
     if (!n) { key.innerHTML = `<p><b>${esc(city)}</b> Announced. No service area yet.</p>`; return; }
-    key.innerHTML = `<p><strong>${esc(city)}</strong> <span data-now aria-live="polite"></span></p>${n > 1 ? `<div class="ages" role="group" aria-label="Expansions, oldest first">${g.map((f, i) => `<button type="button" data-i="${i}" style="--c:${shade(i, n, watched(city))}" aria-label="${addedOn(f.properties)}, ${sqmi(f.properties.area_sq_mi)}"></button>`).join('')}</div><div class="ends"><span>${monthYear(g[0].properties.added)}</span><span>${monthYear(g.at(-1).properties.added)}</span></div>` : ''}`;
-    key.querySelectorAll('[data-i]').forEach(b => { b.onclick = () => { stop(); setStep(+b.dataset.i); }; });
-    setStep(n - 1);
+    drawSteps(); setStep(n - 1);
   };
   drawKey();
-  // The heading button plays the city on screen, or the one with the most steps.
+  // The heading button plays the city on screen, or the whole country when none is picked.
   document.getElementById('grow').onclick = () => {
     if (timer) return stop();
-    if (growthOf(city).length < 2) { const best = areas.map(a => a.properties.city).sort((a, b) => growthOf(b).length - growthOf(a).length)[0]; list.pick(best); label(true); setTimeout(() => city === best && play(), still ? 0 : 1300); } else play();
-    if (innerWidth < 900) el.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' });
+    if (city && !growthOf(city).length) { list.pick(''); setTimeout(() => city || play(), still ? 0 : 1200); } else play();
+    if (innerWidth < 900) el.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
   };
   const ready = async () => {
     const map = await makeMap(el, US); if (!map) return;
@@ -107,12 +120,16 @@ function coverageMap(root) {
     map.addLayer({ id: 'cov', type: 'fill', source: 'cov', layout: { 'fill-sort-key': ['-', ['get', 'i']] }, paint: { 'fill-color': ['get', 'color'], 'fill-opacity': .88, 'fill-antialias': false } }, 'roads');
     map.addLayer({ id: 'seams', type: 'line', source: 'cov', paint: { 'line-color': css('--tile'), 'line-width': 1, 'line-opacity': .7 } });
     map.addLayer({ id: 'edge', type: 'line', source: 'cov', paint: { 'line-color': css('--ink'), 'line-width': 1.25 } });
-    onTheme.push(() => { map.getSource('cov').setData(stages()); map.setPaintProperty('seams', 'line-color', css('--tile')); map.setPaintProperty('edge', 'line-color', css('--ink')); const s = step, on = timer; drawKey(); if (s != null && growthOf(city).length) on ? play(s) : setStep(s); });
+    onTheme.push(() => { map.getSource('cov').setData(stages()); map.setPaintProperty('seams', 'line-color', css('--tile')); map.setPaintProperty('edge', 'line-color', css('--ink')); const s = step, on = timer; drawKey(); if (s != null) { if (!city) drawSteps(); on ? play(s) : setStep(s); } });
     grow = () => {
       const last = ['==', ['get', 'i'], ['-', ['get', 'n'], 1]], here = ['==', ['get', 'city'], city], upTo = city && step != null;
+      if (!city && step != null) { const f = ['<=', ['get', 'added'], frames()[step]?.date || '']; map.setFilter('cov', f); map.setFilter('seams', f); map.setFilter('edge', ['==', ['get', 'i'], -1]); return; }
       const seen = upTo ? ['any', ['!', here], ['<=', ['get', 'i'], step]] : true, edge = upTo ? ['any', ['all', ['!', here], last], ['all', here, ['==', ['get', 'i'], step]]] : last;
       map.setFilter('cov', ['all', seen]); map.setFilter('seams', ['all', seen]); map.setFilter('edge', edge);
     };
+    // While the whole country plays, each dot is as big as its area, and a city is not there before it opens.
+    const dots = {}, most = Math.max(...areas.map(a => a.properties.area_sq_mi));
+    size = now => Object.entries(dots).forEach(([name, [b, usual]]) => { const px = now ? 10 + 30 * Math.sqrt((now[name] || 0) / most) : usual, off = now && !now[name], i = b.firstChild; i.style.width = i.style.height = px + 'px'; b.lastChild.style.setProperty('--gap', `${px / 2 + 6}px`); b.style.opacity = off ? 0 : ''; b.inert = !!off; });
     grow();
     const pick = name => {
       city = name; step = null; drawKey(); grow(); el.querySelectorAll('.town').forEach(t => { t.style.opacity = t.textContent === city ? 0 : ''; });
@@ -123,9 +140,9 @@ function coverageMap(root) {
     };
     [...D.robotaxi.cities].sort((a, b) => (a.status === 'announced') - (b.status === 'announced')).filter(c => c.lat).forEach(c => {
       const small = el.clientWidth < 500, side = small && ['San Francisco Bay Area', 'Phoenix', 'Houston'].includes(c.name) ? 'below' : ['Fort Worth', 'Austin', 'San Antonio', 'Tampa', 'Jacksonville', ...(small ? ['Miami'] : [])].includes(c.name) ? 'left' : 'right', b = spot(map, { name: small ? c.name.replace('San Francisco ', '') : c.name, label: `${c.name}, ${STATUS[c.status][1].toLowerCase()}`, lon: c.lon, lat: c.lat, size: c.status === 'announced' ? 9 : 13, color: c.status === 'announced' ? 'soft' : c.status === 'safety-driver' ? 'mute' : 'blue', side, nudge: { ...(small ? { Jacksonville: -10, Tampa: 2 } : { Houston: 7 }), Dallas: -7, 'Fort Worth': -7, Austin: small ? -10 : -6, 'San Antonio': 10, Orlando: -3, Miami: 4 }[c.name] || 0, max: 7.4, onclick: () => list.pick(c.name) });
-      const vis = () => { b.style.display = map.getZoom() < 7.4 ? '' : 'none'; }; map.on('zoom', vis); vis();
+      const vis = () => { b.style.display = map.getZoom() < 7.4 ? '' : 'none'; }; map.on('zoom', vis); vis(); dots[c.name] = [b, c.status === 'announced' ? 9 : 13];
     });
-    map.tidy();
+    map.tidy(); if (!city && step != null) setStep(step);
     const pop = new maplibregl.Popup({ closeButton: false, closeOnClick: false, className: 'lite', maxWidth: '260px' });
     const tell = e => { const p = e.features[0].properties, box = document.createElement('div'), b = document.createElement('b'); b.textContent = addedOn(p); box.append(b, document.createElement('br'), p.before ? `${p.city} grew from ${num(Math.round(p.before))} to ${sqmi(p.area_sq_mi)}` : `${p.city}’s first area, ${sqmi(p.area_sq_mi)}`); pop.setLngLat(e.lngLat).setDOMContent(box).addTo(map); map.getCanvas().style.cursor = 'pointer'; };
     map.on('mousemove', 'cov', tell); map.on('click', 'cov', tell); map.on('mouseleave', 'cov', () => { pop.remove(); map.getCanvas().style.cursor = ''; });
@@ -191,7 +208,7 @@ async function nearestTo(q, typed) {
   const all = [...places, ...BIG].map(p => [p[0].replace('Ft.  ', 'Fort '), p[1], p[2]]), guess = () => { const n = meant(q, all.map(p => p[0])); return all.find(p => p[0] === n); }, spotOn = all.find(p => plain(p[0]) === q) || (q.length > 3 && all.find(p => plain(p[0]).startsWith(q))) || guess();
   if (!spotOn) return { say: `No match for “${typed}”. Try a bigger city nearby, or a state.` };
   const [name, x, y] = spotOn, inside = D.robotaxi_coverage.features.find(f => inArea(x, y, f.geometry));
-  if (inside) return { city: inside.properties.city, say: `Central ${name} is inside the ${inside.properties.city} area.` };
+  if (inside) return { city: inside.properties.city, say: `Central ${name} is inside the ${inside.properties.city.replace(/ Area$/, '')} area.` };
   const near = D.robotaxi.cities.filter(c => c.status !== 'announced' && c.lat).map(c => [milesApart([x, y], [c.lon, c.lat]), c]).sort((a, b) => a[0] - b[0])[0];
   return { city: near[1].name, say: `${name} is not covered. The nearest open area is ${near[1].name}, about ${num(Math.round(near[0] / 5) * 5 || 5)} miles away.` };
 }

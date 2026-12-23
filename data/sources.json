@@ -293,5 +293,15 @@
   "name": "Robotaxi Stats",
   "url": "https://robotaxistats.com/",
   "kind": "tracker"
+ },
+ "planet4589": {
+  "name": "Jonathan's Space Pages",
+  "url": "https://planet4589.org/stats/active.html",
+  "kind": "tracker"
+ },
+ "flightatlas": {
+  "name": "Flight Atlas",
+  "url": "https://www.flightatlas.org/history/2026/statistics",
+  "kind": "tracker"
  }
 }

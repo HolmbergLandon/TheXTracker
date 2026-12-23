@@ -57,26 +57,26 @@ const promiseDuo = () => `<div class="grid duo">${dueCard()}<div id="guess"></di
 /* Timeline. Coming: a strip of dots by date with the same promises listed below it. Past: every settled one on a single set of years. */
 // Columns: this year, the next two, then everything later and everything undated. A year with nothing in it is left out.
 function promiseGroups(a) {
-  const y = +usDay(Date.now()).slice(0, 4), of = p => !p.target ? 'No date' : +p.target.slice(0, 4) <= y ? String(y) : +p.target.slice(0, 4) <= y + 2 ? p.target.slice(0, 4) : 'Later';
-  return [String(y), String(y + 1), String(y + 2), 'Later', 'No date'].map(name => ({ name, id: 'g-' + slug(name), list: a.filter(p => of(p) === name) })).filter(g => g.list.length);
+  const y = +usDay(Date.now()).slice(0, 4), of = p => !p.target ? 'No date' : isLate(p) ? 'Past due' : +p.target.slice(0, 4) <= y ? String(y) : +p.target.slice(0, 4) <= y + 2 ? p.target.slice(0, 4) : 'Later';
+  return ['Past due', String(y), String(y + 1), String(y + 2), 'Later', 'No date'].map(name => ({ name, id: 'g-' + slug(name), list: a.filter(p => of(p) === name) })).filter(g => g.list.length);
 }
 const HIT = 40, STACK = 4;
 function strip(groups, width) {
   const now = usDay(Date.now()), y = now.slice(0, 4), weigh = g => Math.max(1.5, Math.min(4, g.list.length * .45)), sum = groups.reduce((n, g) => n + weigh(g), 0), t = d => +localDay(d);
   const cols = groups.map(g => {
-    const w = weigh(g) / sum * width, later = g.name === 'Later', year = /^\d/.test(g.name), undated = g.name === 'No date';
+    const w = weigh(g) / sum * width, later = g.name === 'Later', year = /^\d/.test(g.name), undated = g.name === 'No date' || g.name === 'Past due';
     const t0 = later ? t(`${+y + 3}-01-01`) : t(g.name === y ? now : `${g.name}-01-01`), t1 = later ? t(g.list.at(-1).target) : year ? t(`${g.name}-12-31`) : 0, lo = HIT / 2 + 2, hi = w - HIT / 2 - 6;
     const place = d => lo + Math.max(0, Math.min(1, (t(d) - t0) / (t1 - t0 || 1))) * (hi - lo), put = [];
     g.list.forEach((p, i) => {
       let x = undated ? Math.min(lo + i * (HIT + 4), hi) : place(p.target), up = 0; const clash = () => put.some(q => q.up === up && Math.abs(q.x - x) < HIT);
-      while (clash()) if (++up === STACK) { up = 0; x -= HIT; }
+      while (clash()) if (++up === STACK) { up = 0; x += x - HIT < lo ? HIT : -HIT; }
       put.push({ p, x, up });
     });
     const ticks = g.name === String(+y + 1) ? ['04-01', '07-01', '10-01'].map(d => `<u style="left:${place(`${g.name}-${d}`)}px"></u>`).join('') : '';
     return { g, w, put, undated, ticks };
   });
   const tall = Math.max(...cols.flatMap(c => c.put.map(q => q.up))) + 1;
-  return `<div class="strip" style="--tall:${tall * HIT}px"><p class="now">Today</p>${cols.map(c => `<div class="col${c.undated ? ' undated' : ''}" style="flex:0 0 ${c.w}px"><div class="dots">${c.put.map(q => `<button type="button" class="${STATUS[q.p.stage][0]}" data-open="${esc(q.p.id)}" data-tip="${esc(q.p.title)}\n${esc(q.p.target_text)}" aria-label="${esc(q.p.title)}, ${esc(q.p.target_text)}" style="left:${q.x - HIT / 2}px;bottom:${q.up * HIT}px"></button>`).join('')}</div><div class="rule">${c.ticks}</div><p><b>${c.g.name}</b> ${c.g.list.length}</p></div>`).join('')}</div>`;
+  return `<div class="strip" style="--tall:${tall * HIT}px"><p class="now" style="margin-left:${groups[0].name === 'Past due' ? cols[0].w : 0}px">Today</p>${cols.map(c => `<div class="col${c.undated ? ' undated' : ''}" style="flex:0 0 ${c.w}px"><div class="dots">${c.put.map(q => `<button type="button" class="${STATUS[q.p.stage][0]}" data-open="${esc(q.p.id)}" data-tip="${esc(q.p.title)}\n${esc(q.p.target_text)}" aria-label="${esc(q.p.title)}, ${esc(q.p.target_text)}" style="left:${q.x - HIT / 2}px;bottom:${q.up * HIT}px"></button>`).join('')}</div><div class="rule">${c.ticks}</div><p><b>${c.g.name}</b> ${c.g.list.length}</p></div>`).join('')}</div>`;
 }
 const words = p => `${quoted(p)}<p class="src">${p.said_src ? `Said ${day(p.said)}: ${link(p.said_src)}. ` : ''}${p.said_src?.url === p.src.url ? '' : `Status on ${day(p.as_of)}: ${link(p.src)}.`}</p>`;
 function comingRow(p, before) {
