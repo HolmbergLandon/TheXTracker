@@ -1,21 +1,32 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en" data-theme="light"><head><meta charset="utf-8">
 <title>TheXTracker</title>
-<meta name="claude:search" content="Public tracker for Tesla, SpaceX and the other Elon Musk companies. Explore a robotaxi coverage map, a SpaceX launch site map, Starship and Falcon booster status by stage, a guessing game and tracker for Elon Musk predictions and plans, launch calendar, company numbers, stock prices and SEC filings, each with a date and source. Black, photographic design with a gold Cybercab. Also a Musk company dashboard or Starship fleet tracker.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="claude:search" content="Public tracker for Tesla, SpaceX and the other Elon Musk companies. Explore a robotaxi coverage map, a SpaceX launch site map, Starship and Falcon booster status by stage, a guessing game and tracker for Elon Musk predictions and plans, launch calendar, company numbers, stock prices and SEC filings, each with a date and source. Bright, photographic design with a matching dark theme. Also a Musk company dashboard or Starship fleet tracker.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Tesla, SpaceX, robotaxi and launch data in one place, dated and sourced.">
-<meta name="theme-color" content="#000000"><meta name="color-scheme" content="dark">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000'/%3E%3Cpath d='M8 7l16 18M24 7L8 25' stroke='%23fff' stroke-width='3.4'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#EEF0F2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314171A'/%3E%3Cpath d='M8 7l16 18M24 7L8 25' stroke='%23fff' stroke-width='3.4'/%3E%3C/svg%3E">
+<link rel="preload" href="vendor/geist.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name=theme-color]').content='#0F1113'}}catch(e){}</script>
 <link rel="stylesheet" href="style.css">
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header><a class="brand" href="#home">TheXTracker</a>
-<nav aria-label="Sections"><a href="#tesla">Tesla</a><a href="#spacex">SpaceX</a><a href="#robotaxi">Robotaxi</a><a href="#launches">Launches</a><a href="#stocks">Stocks</a><a href="#filings">Filings</a><a href="#promises">Promises</a><a href="#companies">More</a></nav></header>
-<main id="main" tabindex="-1"><p class="band" id="loading">Loading the latest data.</p></main>
-<footer class="band"><p id="stamp"></p>
+<header class="bar"><div class="wrap">
+<a class="brand" href="#home">TheXTracker</a>
+<nav class="groups" aria-label="Sections"><a href="#tesla" data-group="tesla">Tesla</a><a href="#spacex" data-group="spacex">SpaceX</a><a href="#stocks" data-group="money">Money</a><a href="#promises" data-group="promises">Promises</a><a href="#companies" data-group="companies">Companies</a></nav>
+<div class="tools">
+<button type="button" class="find" id="open-search" aria-haspopup="dialog" aria-label="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13 13l4 4"/></svg><span>Search</span><kbd>/</kbd></button>
+<button type="button" class="icon" id="theme" aria-label="Switch to the dark theme"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5a6.5 6.5 0 0 1 0 13z" class="half"/></svg></button>
+</div></div></header>
+<nav class="pages" id="pages" aria-label="Pages in this section" hidden></nav>
+<main id="main" tabindex="-1"><p class="wrap loading">Loading the latest data.</p></main>
+<footer><div class="wrap"><p id="stamp"></p>
 <p>TheXTracker is an independent site. It is not affiliated with or endorsed by Elon Musk, Tesla, SpaceX, NASA or anyone else shown. Figures come from the linked sources and can be wrong or out of date. Nothing here is investment advice.</p>
-<p><a href="#credits">Photo and data credits</a></p></footer>
+<p><a href="#credits">Photo and data credits</a></p></div></footer>
+<nav class="dock" aria-label="Main"><a href="#home" data-group="home">Home</a><a href="#tesla" data-group="tesla">Tesla</a><a href="#spacex" data-group="spacex">SpaceX</a><a href="#stocks" data-group="money">Money</a><button type="button" id="open-menu" aria-haspopup="dialog">Menu</button></nav>
+<dialog id="menu" aria-label="All pages"></dialog>
+<dialog id="search" aria-label="Search"></dialog>
 <div id="tip" role="status" hidden></div>
-<noscript><p class="band">This site needs JavaScript to show its data.</p></noscript>
-<script src="js/core.js"></script><script src="js/charts.js"></script><script src="js/maps.js"></script><script src="js/promises.js"></script><script src="js/pages.js"></script>
+<noscript><p class="wrap">This site needs JavaScript to show its data.</p></noscript>
+<script src="js/core.js"></script><script src="js/charts.js"></script><script src="js/maps.js"></script><script src="js/promises.js"></script><script src="js/launches.js"></script><script src="js/starship.js"></script><script src="js/pages.js"></script><script src="js/search.js"></script><script src="js/app.js"></script>
 </body></html>

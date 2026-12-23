@@ -1,62 +1,157 @@
 'use strict';
-// Shared data and text helpers. Everything from data/ goes through esc() before it reaches the page.
+// Shared data, text helpers and the parts every page is built from.
+// Everything from data/ goes through esc() or safe() before it reaches the page.
 const D = {}, IMG = {}, HOME = {};
 const main = document.getElementById('main'), tip = document.getElementById('tip');
+const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const safe = u => /^https:\/\//.test(u || '') ? esc(u) : '#';
+const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+// What the visitor chose on this page (filters, chart tabs, open lists). app.js keeps one of these per history entry, so Back brings it all back.
+let UI = {};
+// Work to undo when the page changes, and work to redo when the theme changes.
+const leaving = [], onTheme = [];
+
+/* Numbers and dates */
 const num = n => n == null ? 'n/a' : n.toLocaleString('en-US');
 const usd = m => m == null ? 'n/a' : (m < 0 ? '−' : '') + '$' + (Math.abs(m) / 1000).toFixed(1) + 'B';
+const fmtK = v => v == null ? 'n/a' : Math.abs(v) >= 1e6 ? (v / 1e6).toFixed(2) + 'M' : Math.round(v / 1000) + 'K';
+const fmt1 = v => v == null ? 'n/a' : v.toFixed(1);
+const plural = (n, one, many = one + 's') => `${num(n)} ${n === 1 ? one : many}`;
 const localDay = d => { const [y, m, x] = d.slice(0, 10).split('-').map(Number); return new Date(y, m - 1, x); };
-const day = d => localDay(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-const nearDay = d => d.startsWith(D.meta.updated.slice(0, 4)) ? shortDay(d) : day(d);
-const shortDay = d => localDay(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-const cite = (id, asOf) => { const s = D.sources[id]; return `<span class="src">${s ? `<a href="${safe(s.url)}">${esc(s.name)}</a>` : 'Source missing'}${asOf ? `<i>${nearDay(asOf)}</i>` : ''}</span>`; };
-const qName = q => q.replace(/(\d+)-Q(\d)/, 'Q$2 $1');
-const photo = (k, extra = '') => IMG[k] ? `<img src="${esc(IMG[k].file)}" width="${+IMG[k].w}" height="${+IMG[k].h}" alt="${esc(IMG[k].alt)}" ${extra}>` : '';
-const credit = k => IMG[k] ? `${esc(IMG[k].alt)}. Photo: <a href="${safe(IMG[k].url)}">${esc(IMG[k].credit)}</a>, ${esc(IMG[k].license)}` : '';
-
-const PILL = { live: ['on', 'Running'], driverless: ['mid', 'Driverless'], ramping: ['mid', 'Ramping up'], testing: ['mid', 'Testing'], 'safety-driver': ['blue', 'Safety driver'], planned: ['off', 'Planned'], announced: ['off', 'Announced'], delayed: ['bad', 'Delayed'], go: ['on', 'Go'], tbc: ['mid', 'To be confirmed'], tbd: ['off', 'Date not set'], success: ['on', 'Success'], failure: ['bad', 'Failure'], partial: ['bad', 'Partial failure'], caught: ['on', 'Caught'], splashdown: ['mid', 'Splashed down'], lost: ['bad', 'Lost on return'], none: ['off', 'Destroyed in flight'], active: ['mid', 'Active'], idle: ['off', 'Idle'], construction: ['blue', 'Being built'], review: ['blue', 'Awaiting approval'] };
-const pill = s => { const [c, t] = PILL[s] || ['off', s]; return `<span class="pill ${c}">${esc(t)}</span>`; };
-
-const when = l => {
-  const d = new Date(l.net);
-  if (l.precision === 'time') return d.toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
-  if (l.precision === 'day') return day(l.net);
-  if (l.precision === 'month') return d.toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', year: 'numeric' });
-  return `Q${Math.floor(d.getUTCMonth() / 3) + 1} ${d.getUTCFullYear()}`;
-};
-// A launch known only by month or quarter sorts after the dated ones in that period.
-const sortKey = l => { const d = new Date(l.net); return l.precision === 'time' || l.precision === 'day' ? +d : Date.UTC(d.getUTCFullYear(), l.precision === 'month' ? d.getUTCMonth() + 1 : Math.floor(d.getUTCMonth() / 3) * 3 + 3, l.precision === 'month' ? 0 : 1); };
-const upcoming = () => D.launches.upcoming.filter(l => l.precision !== 'time' || new Date(l.net) > Date.now() - 36e5).sort((a, b) => sortKey(a) - sortKey(b));
-const nextLaunch = () => upcoming().find(l => l.precision === 'time' && new Date(l.net) > Date.now());
-const left = l => { const s = Math.max(0, (new Date(l.net) - Date.now()) / 1000 | 0), p = n => String(n).padStart(2, '0'), d = s / 86400 | 0; return `${d ? d + 'd ' : ''}${p(s % 86400 / 3600 | 0)}:${p(s % 3600 / 60 | 0)}:${p(s % 60)}`; };
-
-// Every page is built from the same parts: a photo hero with a strip of figures, then bands with a heading on the left and controls on the right.
-const band = (html, cls = '') => `<section class="band ${cls}">${html}</section>`;
-const head = (t, extra = '', lead = '') => `<div class="head"><div><h2>${t}</h2>${lead ? `<p class="lead">${lead}</p>` : ''}</div>${extra}</div>`;
-const strip = a => `<div class="strip">${a.filter(Boolean).map(([label, value, note = '', href]) => `<${href ? `a href="${href}"` : 'div'}><span>${label}</span><b>${value}</b><small>${note}</small></${href ? 'a' : 'div'}>`).join('')}</div>`;
-const facts = a => strip(a.map(m => [esc(m.label), esc(m.display), `${m.note ? `<i>${esc(m.note)}</i>` : ''}${cite(m.src, m.as_of)}`]));
-const hero = (k, title, text, { extra = '', nums = '', cls = '', cap = credit(k), art = photo(k, 'fetchpriority="high"') } = {}) => `<section class="hero ${cls}">${art}<div class="say"><h1>${title}</h1>${text ? `<p>${text}</p>` : ''}${extra}</div>${nums}<p class="cap">${cap}</p></section>`;
-const car = () => `<div class="car">${photo('cybercab')}${photo('cybercab', 'aria-hidden="true"').replace(/alt="[^"]*"/, 'alt=""')}</div>`;
-// Dated lists: a heading for each month or year, then a small calendar block, so the date never runs into the text.
 const part = (d, o) => localDay(d).toLocaleDateString('en-US', o);
-const dateBlock = (iso, by, open) => open ? '<time class="open"><b>TBD</b><span>day</span></time>' : `<time datetime="${esc(iso)}"><b>${part(iso, { day: 'numeric' })}</b><span>${by === 'month' ? part(iso, { weekday: 'short' }) : part(iso, { month: 'short' })}</span></time>`;
-const dated = (a, by, line, cls = '') => { const group = r => by === 'month' ? part(r.iso, { month: 'long', year: 'numeric' }) : r.iso.slice(0, 4), names = [...new Set(a.map(group))]; return names.map(g => `<section class="when-group"><h3>${g}</h3><ul class="rows ${cls}">${a.filter(r => group(r) === g).map(r => `<li>${dateBlock(r.iso, by, r.open)}${line(r)}</li>`).join('')}</ul></section>`).join(''); };
-const rows = a => dated(a, 'year', r => `<div><h4>${r.title}</h4>${r.text ? `<p>${r.text}</p>` : ''}</div><div class="end">${r.end || ''}</div>`);
-// Sources shared by a whole list go under it once, instead of on every line.
-const sourcesOf = a => { const ids = [...new Set(a.map(x => x.src))].filter(id => D.sources[id]); return ids.map(id => `<a href="${safe(D.sources[id].url)}">${esc(D.sources[id].name)}</a>`).join(', '); };
-const TOPIC = { tesla: 'Tesla', spacex: 'SpaceX', robotaxi: 'Robotaxi', launch: 'Launch', filing: 'Filing', other: 'Other' };
-const rowDay = d => d.startsWith(D.meta.updated.slice(0, 4)) ? shortDay(d) : `${shortDay(d)} <small>${d.slice(0, 4)}</small>`;
-const headline = u => D.sources[u.src] ? `<a href="${safe(D.sources[u.src].url)}">${esc(u.title)}</a>` : esc(u.title);
+const day = d => part(d, { month: 'short', day: 'numeric', year: 'numeric' });
+const shortDay = d => part(d, { month: 'short', day: 'numeric' });
+const monthYear = d => part(d, { month: 'short', year: 'numeric' });
+const nearDay = d => d.startsWith(D.meta.updated.slice(0, 4)) ? shortDay(d) : day(d);
 const usDay = t => new Date(t).toLocaleDateString('sv-SE', { timeZone: 'America/Chicago' });
-const news = a => rows(a.map(u => ({ iso: u.date, title: headline(u), text: esc(u.text), end: `${u.topic ? `<span class="tag">${TOPIC[u.topic]}</span>` : ''}${cite(u.src)}${u.post_url ? ` <a class="src" href="${safe(u.post_url)}">Post</a>` : ''}` })));
-// Tesla's counter, carried forward at the current pace. It stops after 36 hours without a new reading.
+const today = () => new Date().toLocaleDateString('sv-SE');
+const qName = q => q.replace(/(\d+)-Q(\d)/, 'Q$2 $1');
+
+/* Sources and photos */
+const cite = (id, asOf) => { const s = D.sources[id]; return `<span class="src">${s ? `<a href="${safe(s.url)}">${esc(s.name)}</a>` : 'Source missing'}${asOf ? `, ${nearDay(asOf)}` : ''}</span>`; };
+const sourcesOf = ids => [...new Set(ids)].filter(id => D.sources[id]).map(id => `<a href="${safe(D.sources[id].url)}">${esc(D.sources[id].name)}</a>`).join(', ');
+const photo = (k, extra = 'loading="lazy"') => IMG[k] ? `<img class="p-${esc(k)}" src="${esc(IMG[k].file)}" width="${+IMG[k].w}" height="${+IMG[k].h}" alt="${esc(IMG[k].alt)}" ${extra}>` : '';
+const credit = k => IMG[k] ? `${esc(IMG[k].alt)}. Photo: <a href="${safe(IMG[k].url)}">${esc(IMG[k].credit)}</a>, ${esc(IMG[k].license)}` : '';
+const arrow = '<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
+
+/* Status: a dot and a word, always from this list */
+const STATUS = {
+  live: ['good', 'Running'], driverless: ['good', 'Driverless'], active: ['good', 'Active'], go: ['good', 'Go'], success: ['good', 'Success'], caught: ['good', 'Caught'], recovered: ['good', 'Recovered'], 'on-time': ['good', 'On time'],
+  ramping: ['wait', 'Ramping up'], testing: ['wait', 'Testing'], 'safety-driver': ['wait', 'Safety driver'], delayed: ['wait', 'Delayed'], tbc: ['wait', 'To be confirmed'], splashdown: ['wait', 'Splashed down'], review: ['wait', 'Awaiting approval'], late: ['wait', 'Late'],
+  failure: ['bad', 'Failed'], partial: ['bad', 'Partial failure'], lost: ['bad', 'Lost on return'], none: ['bad', 'Destroyed in flight'], missed: ['bad', 'Did not happen'],
+  planned: ['soft', 'Planned'], announced: ['soft', 'Announced'], tbd: ['soft', 'No date yet'], idle: ['soft', 'Idle'], expended: ['soft', 'Expended'],
+  construction: ['blue', 'Being built'], building: ['blue', 'Building'], stacked: ['blue', 'Stacked']
+};
+const status = (s, word) => { const [tone, text] = STATUS[s] || ['soft', s]; return `<span class="status ${tone}">${esc(word || text)}</span>`; };
+
+/* Page header: words on the left, one photo on the right, one row of figures below */
+function pageTop({ title, text = '', lead, label = '', button = '', pic, art, cap, cells = [], leadRow }) {
+  const figure = art || (pic ? photo(pic, 'fetchpriority="high"') : '');
+  return `<section class="wrap top${figure ? '' : ' plain'}"><div class="say"><div><h1>${title}</h1>${text ? `<p class="sub">${text}</p>` : ''}</div>${lead || leadRow || button ? `<div class="lead">${lead ? `<b>${lead}</b><span>${label}</span>` : leadRow || ''}${button}</div>` : ''}</div>` +
+    `${figure ? `<figure class="hero">${art ? figure : `<div class="frame">${figure}</div>`}<figcaption>${cap || credit(pic)}</figcaption></figure>` : ''}${cells.length ? stats(cells) : ''}</section>`;
+}
+const button = (href, text, extra = '') => `<a class="btn" href="${href}" ${extra}>${text}</a>`;
+
+/* Stat row: 3 to 6 cells. A cell with a link shows an arrow. */
+const stats = cells => {
+  const a = cells.filter(Boolean);
+  return `<div class="tile stats n${a.length}">${a.map(c => { const tag = c.href ? 'a' : 'div'; return `<${tag} class="stat" ${c.href ? `href="${c.href}"` : ''}><span class="label">${c.label}${c.href ? arrow : ''}</span><b class="${c.long ? 'long' : ''}">${c.value}</b><small>${c.note || ''}</small></${tag}>`; }).join('')}</div>`;
+};
+const facts = a => stats(a.map(m => ({ label: esc(m.label), value: esc(m.display), note: `${m.note ? `${esc(m.note)}<br>` : ''}${cite(m.src, m.as_of)}` })));
+
+/* Sections and tiles */
+const section = (title, body, { note = '', side = '', id = '' } = {}) => `<section class="wrap block" ${id ? `id="${id}"` : ''}><div class="head"><div><h2>${title}</h2>${note ? `<p>${note}</p>` : ''}</div>${side ? `<div class="side">${side}</div>` : ''}</div>${body}</section>`;
+const tile = (body, cls = '') => `<div class="tile ${cls}">${body}</div>`;
+const tileHead = (title, side = '') => `<div class="tile-head"><h3>${title}</h3>${side}</div>`;
+const more = (href, text) => `<a class="more" href="${href}">${text}${arrow}</a>`;
+const foot = html => `<p class="note">${html}</p>`;
+
+/* List row, the only dated pattern on the site.
+   r: {iso} or {when:[big, small]}, title, line, meta, status, extra, id */
+const dateCell = r => r.when ? `<div class="when"><b>${esc(r.when[0])}</b>${r.when[1] ? `<span>${esc(r.when[1])}</span>` : ''}</div>`
+  : `<time class="when" datetime="${esc(r.iso)}"><b>${shortDay(r.iso)}</b><span>${r.iso.slice(0, 4) === D.meta.updated.slice(0, 4) || r.iso > D.meta.updated ? part(r.iso, { weekday: 'short' }) : r.iso.slice(0, 4)}</span></time>`;
+const row = r => `<li class="row" ${r.id ? `data-id="${esc(r.id)}"` : ''}>${dateCell(r)}<div class="what"><div class="t">${r.title}</div>${r.line ? `<p>${r.line}</p>` : ''}${r.extra || ''}</div><div class="meta">${r.meta || ''}</div><div class="end">${r.status || ''}</div></li>`;
+const rows = (a, empty = 'Nothing listed right now.') => a.length ? `<ul class="rows">${a.map(row).join('')}</ul>` : `<p class="empty">${empty}</p>`;
+const grouped = (a, name) => [...new Set(a.map(name))].map(g => `<h3 class="group">${esc(g)}</h3>${rows(a.filter(r => name(r) === g))}`).join('');
+
+/* Table: the first column is the title, `st` marks the status column. On phones each row becomes a title, its status, then label and value pairs. */
+function table(heads, body, { st = -1, ids = [], cls = '' } = {}) {
+  return `<table class="${cls}"><thead><tr>${heads.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${body.map((r, n) => `<tr ${ids[n] ? `data-id="${esc(ids[n])}"` : ''}>${r.map((c, i) => `<td class="${i ? i === st ? 'st' : c ? '' : 'none' : 'name'}" data-l="${heads[i]}">${i && i !== st ? `<span>${c}</span>` : c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+}
+
+/* Photo card, progress steps and directory tile */
+const STEPS = ['planned', 'testing', 'ramping', 'live'];
+const steps = (at, total = 4, label = '') => `<div class="steps" role="img" aria-label="${esc(label || `Step ${at + 1} of ${total}`)}">${[...Array(total)].map((_, i) => `<i class="${i <= at ? 'on' : ''}"></i>`).join('')}</div>`;
+const card = c => `<article class="tile card" ${c.id ? `data-id="${esc(c.id)}"` : ''}>${c.pic ? `<div class="pic">${photo(c.pic)}</div>` : ''}<div class="body"><h3>${c.href ? `<a href="${c.href}">${c.title}</a>` : c.title}</h3><p>${c.line}</p><div class="base">${c.steps || ''}<div class="pair">${c.status || ''}${c.src || ''}</div>${c.pic ? `<p class="src">File photo: ${credit(c.pic)}</p>` : ''}</div></div></article>`;
+// Photos show only when every card has one and none of them is already on the page.
+function rollouts(list, used = []) {
+  const pics = list.every(r => IMG[r.photo] && !used.includes(r.photo));
+  return `<div class="cards c${list.length % 3 ? 4 : 3}">${list.map(r => card({ title: esc(r.name), line: esc(r.text), href: r.name === 'Cybercab' ? '#robotaxi' : r.name.startsWith('Starship') ? '#starship' : '', pic: pics && r.photo, steps: steps(Math.max(0, STEPS.indexOf(r.status)), 4, `${STATUS[r.status][1]}, step ${Math.max(0, STEPS.indexOf(r.status)) + 1} of 4`), status: status(r.status), src: cite(r.src, r.as_of) })).join('')}</div>`;
+}
+const door = d => `<a class="tile door" href="${d.href}"><div class="pic${d.stage ? ' stage' : ''}">${photo(d.pic, 'loading="lazy" aria-hidden="true"').replace(/alt="[^"]*"/, 'alt=""')}</div><div class="body"><h3>${d.name}</h3>${arrow}<p>${d.fact}</p></div></a>`;
+
+/* Filter: one segmented control for the whole site. wireSeg() runs fn at once with the current choice. */
+const seg = (key, name, opts, on = opts[0][0]) => `<div class="seg" role="group" aria-label="${esc(name)}" data-seg="${esc(key)}"><i class="thumb" aria-hidden="true"></i>${opts.map(([v, t, n]) => `<button type="button" data-v="${esc(v)}" aria-pressed="${v === on}">${esc(t)}${n != null ? `<span>${n}</span>` : ''}</button>`).join('')}</div>`;
+function press(box, v, glide = true) {
+  box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+  const b = box.querySelector('[aria-pressed=true]'), t = box.querySelector('.thumb');
+  if (!b) return;
+  t.style.transition = glide ? '' : 'none';
+  t.style.transform = `translate(${b.offsetLeft}px,${b.offsetTop}px)`; t.style.width = b.offsetWidth + 'px'; t.style.height = b.offsetHeight + 'px';
+}
+const segSize = new ResizeObserver(es => es.forEach(e => press(e.target, e.target.querySelector('[aria-pressed=true]')?.dataset.v, false)));
+function wireSeg(key, fn) {
+  const box = main.querySelector(`[data-seg="${CSS.escape(key)}"]`); if (!box) return;
+  const has = v => [...box.querySelectorAll('button')].some(b => b.dataset.v === v);
+  const v = has(UI[key]) ? UI[key] : box.querySelector('[aria-pressed=true]').dataset.v;
+  press(box, v, false); segSize.observe(box); fn(v);
+  box.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; UI[key] = b.dataset.v; press(box, b.dataset.v); fn(b.dataset.v); });
+}
+const setSeg = (key, v) => main.querySelector(`[data-seg="${CSS.escape(key)}"] [data-v="${CSS.escape(v)}"]`)?.click();
+
+/* Bring one item into view and mark it */
+function land(el, mark = true) {
+  if (!el) return false;
+  if (mark) { main.querySelectorAll('.hit').forEach(x => x.classList.remove('hit')); el.classList.add('hit'); }
+  el.scrollIntoView({ block: el.offsetHeight > innerHeight * .7 ? 'start' : 'center' });
+  return true;
+}
+const byId = id => main.querySelector(`[data-id="${CSS.escape(id)}"]`);
+
+/* News: the headline opens our page for its topic, the source is the small link */
+const TOPIC = { tesla: ['Tesla', '#tesla'], spacex: ['SpaceX', '#spacex'], robotaxi: ['Robotaxi', '#robotaxi'], launch: ['Launch', '#launches'], filing: ['Filing', '#filings'], other: ['Other', '#companies'] };
+function newsHref(u) {
+  const m = u.title.match(/\b(Ship|Booster) (\d+)\b/);
+  if (m && vehicle(m[1][0] + m[2])) return `#starship-${(m[1][0] + m[2]).toLowerCase()}`;
+  if (/\bStarship\b|\bFlight \d+\b/.test(u.title)) return '#starship';
+  if (/\bstock\b|\bshares\b/i.test(u.title)) return '#stocks';
+  if (/\bCybercab|\brobotaxi/i.test(u.title)) return '#robotaxi';
+  if (u.topic === 'other') { const c = D.companies.find(x => newsOf(x.name).includes(u)); if (c) return `#companies-${slug(c.name)}`; }
+  return TOPIC[u.topic][1];
+}
+const newsRow = u => ({ iso: u.date, title: `<a href="${newsHref(u)}">${esc(u.title)}</a>`, line: esc(u.text), meta: `<span>${TOPIC[u.topic][0]}</span>${cite(u.src)}${u.post_url ? `<a class="src" href="${safe(u.post_url)}">Post on X</a>` : ''}` });
+// Which news belongs to which company.
+const ABOUT = { Tesla: u => ['tesla', 'robotaxi'].includes(u.topic) || /\bTesla\b/.test(u.title), SpaceX: u => ['spacex', 'launch'].includes(u.topic) || /\bSpaceX\b/.test(u.title), Neuralink: u => /neuralink|blindsight/i.test(u.title + u.text), 'The Boring Company': u => /boring company|vegas loop|music city loop/i.test(u.title + u.text), 'xAI and X': u => /\bxAI\b|\bGrok\b/.test(u.title + u.text) };
+const newsOf = name => D.updates.filter(ABOUT[name] || (u => (u.title + u.text).includes(name)));
+
+/* Tesla's mile counter, carried forward at the current pace. It stops after 36 hours without a new reading. */
 const pace = () => D.robotaxi_miles.pace || D.robotaxi_miles.tesla_pace;
 const milesNow = () => Math.floor(D.robotaxi_miles.miles + Math.min(36 * 36e5, Math.max(0, Date.now() - new Date(D.robotaxi_miles.read_at))) / 864e5 * pace().day);
-const table = (heads, rows, cls = 'stack', rowAttr = () => '') => `<table class="${cls}"><thead><tr>${heads.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r, n) => `<tr ${rowAttr(n)}>${r.map((c, i) => `<td data-l="${heads[i].replace(/<[^>]+>/g, '')}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-const seg = (name, opts, on) => `<div class="seg" role="group" aria-label="${esc(name)}">${opts.map(([v, t, n]) => `<button type="button" data-v="${esc(v)}" aria-pressed="${v === on}">${esc(t)}${n != null ? `<i>${n}</i>` : ''}</button>`).join('')}</div>`;
-const press = (box, v) => box.querySelectorAll('button').forEach(b => { const on = b.dataset.v === v, p = b.parentNode; b.setAttribute('aria-pressed', on); if (on) p.scrollLeft = b.offsetLeft - p.offsetLeft - (p.clientWidth - b.offsetWidth) / 2; });
-const fade = () => document.querySelectorAll('.seg').forEach(s => s.classList.toggle('more', s.scrollWidth - s.scrollLeft > s.clientWidth + 4));
-// Launches per pad this year, counted from the launch history.
-const thisYear = () => String(D.launches.counts.year);
-const padCount = id => D.launch_history.rows.filter(r => r[2] === id && r[0].startsWith(thisYear())).length;
+const car = () => `<div class="stage">${photo('cybercab', '')}</div>`;
+
+/* Figures count up once, the first time a page is opened */
+const counted = new Set();
+function countUp(view) {
+  if (still || counted.has(view)) return; counted.add(view);
+  main.querySelectorAll('.lead>b,.stat b').forEach(el => {
+    const text = el.textContent, m = text.match(/^([$~+]?)(\d[\d,]*)(\.\d+)?(?![\d:])/);
+    if (el.children.length || !m || el.dataset.live != null) return;
+    const goal = +(m[2].replace(/,/g, '') + (m[3] || '')), dec = m[3] ? m[3].length - 1 : 0, rest = text.slice(m[0].length), t0 = performance.now();
+    if (goal < 10) return;
+    const go = now => { if (!el.isConnected) return; const t = Math.min(1, (now - t0) / 500), k = 1 - (1 - t) ** 3; el.textContent = t < 1 ? m[1] + (goal * k).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + rest : text; if (t < 1) requestAnimationFrame(go); };
+    requestAnimationFrame(go);
+  });
+}
