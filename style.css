@@ -128,7 +128,7 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 20px}dt{color:
 a.stat .arrow{color:var(--blue)}a.stat:hover{background:color-mix(in srgb,var(--well) 40%,var(--tile))}a.stat:focus-visible{outline-offset:-3px;border-radius:var(--round)}
 
 /* Status: a dot and a word */
-.status{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:500;white-space:nowrap;color:var(--soft)}
+.status em{margin-left:-4px}.status{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:500;white-space:nowrap;color:var(--soft)}
 .status::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
 .good{color:var(--good)}.wait{color:var(--wait)}.bad{color:var(--bad)}.blue{color:var(--blue)}.soft{color:var(--soft)}
 
