@@ -243,5 +243,20 @@
   "name": "Starship Desk",
   "url": "https://starshipdesk.com/v/B25/",
   "kind": "tracker"
+ },
+ "spcx-prospectus": {
+  "name": "SpaceX IPO prospectus",
+  "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm",
+  "kind": "primary"
+ },
+ "spcx-10q-q3": {
+  "name": "SpaceX Q3 2026 10-Q",
+  "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm",
+  "kind": "primary"
+ },
+ "tsla-10q-q3": {
+  "name": "Tesla Q3 2026 10-Q",
+  "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/tsla-20260930.htm",
+  "kind": "primary"
  }
 }

@@ -17,21 +17,21 @@
    "connectivity_m": 3097,
    "space_m": 1666,
    "revenue_m": 5576,
-   "net_income_m": -1050,
+   "net_income_m": -1054,
    "launches": 44,
    "starlink_subs_m": 7.2,
    "src": "spcx-q3"
   },
   {
    "q": "2025-Q4",
-   "ai_m": null,
-   "connectivity_m": null,
-   "space_m": null,
-   "revenue_m": null,
-   "net_income_m": null,
-   "launches": null,
-   "starlink_subs_m": null,
-   "src": null
+   "ai_m": 923,
+   "connectivity_m": 3228,
+   "space_m": 809,
+   "revenue_m": 4960,
+   "net_income_m": -2347,
+   "launches": 42,
+   "starlink_subs_m": 8.9,
+   "src": "spcx-prospectus"
   },
   {
    "q": "2026-Q1",
@@ -64,7 +64,7 @@
    "net_income_m": 4404,
    "launches": 35,
    "starlink_subs_m": 13.6,
-   "src": "spcx-fin"
+   "src": "spcx-10q-q3"
   }
  ],
  "latest": [

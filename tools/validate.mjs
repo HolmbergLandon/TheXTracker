@@ -33,6 +33,7 @@ if (!bad.length) {
     D[c].quarters.forEach(x => { /^\d{4}-Q[1-4]$/.test(x.q) || err(c, `bad quarter ${x.q}`); const { q: _, src: s, ...n } = x; numOrNull(`${c}.${x.q}`, n, Object.keys(n)); if (Object.values(n).some(v => v !== null)) src(`${c}.${x.q}`, s); });
   }
   D.spacex.quarters.forEach(x => { if (x.revenue_m !== null && Math.abs(x.ai_m + x.connectivity_m + x.space_m - x.revenue_m) > 5) err('spacex.' + x.q, 'segments do not add up to revenue'); });
+  D.tesla.quarters.forEach(x => { if (x.revenue_m !== null && Math.abs(x.automotive_m + x.energy_m + x.services_m - x.revenue_m) > 5) err('tesla.' + x.q, 'automotive, energy and services do not add up to revenue'); });
   D.spacex.starship.forEach(f => { const w = 'starship ' + f.n; past(w, f.date); src(w, f.src); oneOf(w, f.launch, ['success', 'failure', 'planned']); for (const k of ['booster_result', 'ship_result']) oneOf(w, f[k], ['caught', 'splashdown', 'lost', 'none', 'planned']); });
   const R = D.robotaxi;
   R.cities.forEach(c => { const w = 'city ' + c.name; oneOf(w, c.status, ['driverless', 'safety-driver', 'live', 'announced']); past(w, c.as_of); if (c.since) past(w, c.since); src(w, c.src); Array.isArray(c.vehicles) || err(w, 'vehicles must be a list'); });
