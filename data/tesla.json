@@ -102,33 +102,33 @@
   },
   {
    "id": "fsd",
-   "label": "Active FSD subscriptions",
+   "label": "FSD subscriptions",
    "value": 1740000,
    "unit": "subscriptions",
-   "display": "1.74 million",
+   "display": "1.74M",
    "as_of": "2026-09-30",
    "src": "tsla-q3-deck",
-   "note": "Up from 1.04 million a year earlier."
+   "note": "Up from 1.04 million."
   },
   {
    "id": "cash",
    "label": "Cash and investments",
    "value": 45400000000.0,
    "unit": "USD",
-   "display": "$45.4 billion",
+   "display": "$45.4B",
    "as_of": "2026-09-30",
    "src": "electrek-q3",
    "note": null
   },
   {
    "id": "capex",
-   "label": "Capital spending, first nine months of 2026",
+   "label": "Capital spending, Jan to Sep",
    "value": 13010000000.0,
    "unit": "USD",
-   "display": "$13.0 billion",
+   "display": "$13.0B",
    "as_of": "2026-09-30",
    "src": "electrek-q3",
-   "note": "Guidance for the year is more than $25 billion."
+   "note": "Over $25B planned for the year."
   },
   {
    "id": "chargers",

@@ -218,5 +218,15 @@
   "name": "EwoutH robotaxi_stats",
   "url": "https://github.com/EwoutH/robotaxi_stats",
   "kind": "tracker"
+ },
+ "tesla-robotaxi": {
+  "name": "Tesla Robotaxi",
+  "url": "https://www.tesla.com/robotaxi",
+  "kind": "primary"
+ },
+ "tesla-safety": {
+  "name": "Tesla Robotaxi safety report",
+  "url": "https://www.tesla.com/robotaxi/safety",
+  "kind": "primary"
  }
 }

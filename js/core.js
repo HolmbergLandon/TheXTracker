@@ -30,14 +30,24 @@ const upcoming = () => D.launches.upcoming.filter(l => l.precision !== 'time' ||
 const nextLaunch = () => upcoming().find(l => l.precision === 'time' && new Date(l.net) > Date.now());
 const left = l => { const s = Math.max(0, (new Date(l.net) - Date.now()) / 1000 | 0), p = n => String(n).padStart(2, '0'), d = s / 86400 | 0; return `${d ? d + 'd ' : ''}${p(s % 86400 / 3600 | 0)}:${p(s % 3600 / 60 | 0)}:${p(s % 60)}`; };
 
+// Every page is built from the same parts: a photo hero with a strip of figures, then bands with a heading on the left and controls on the right.
 const band = (html, cls = '') => `<section class="band ${cls}">${html}</section>`;
 const head = (t, extra = '', lead = '') => `<div class="head"><div><h2>${t}</h2>${lead ? `<p class="lead">${lead}</p>` : ''}</div>${extra}</div>`;
-const hero = (k, title, text, extra = '', cls = 'short') => `<section class="hero ${cls}">${photo(k, 'fetchpriority="high"')}<h1>${title}</h1><p>${text}</p>${extra}<p class="cap">${credit(k)}</p></section>`;
-const stats = (a, cls = 'three') => `<div class="stats ${cls}">${a.map(m => `<div><span>${esc(m.label)}</span><b>${esc(m.display)}</b>${m.note ? `<span>${esc(m.note)}</span>` : ''}<small>${cite(m.src, m.as_of)}</small></div>`).join('')}</div>`;
+const strip = a => `<div class="strip">${a.filter(Boolean).map(([label, value, note = '', href]) => `<${href ? `a href="${href}"` : 'div'}><span>${label}</span><b>${value}</b><small>${note}</small></${href ? 'a' : 'div'}>`).join('')}</div>`;
+const facts = a => strip(a.map(m => [esc(m.label), esc(m.display), `${m.note ? esc(m.note) + ' ' : ''}${cite(m.src, m.as_of)}`]));
+const hero = (k, title, text, { extra = '', nums = '', cls = '', cap = credit(k), art = photo(k, 'fetchpriority="high"') } = {}) => `<section class="hero ${cls}">${art}<div class="say"><h1>${title}</h1>${text ? `<p>${text}</p>` : ''}${extra}</div>${nums}<p class="cap">${cap}</p></section>`;
+const car = () => `<div class="car">${photo('cybercab')}${photo('cybercab', 'aria-hidden="true"').replace(/alt="[^"]*"/, 'alt=""')}</div>`;
+// One line style for launches, news, filings and milestones: date, title, one short line, status.
+const rows = a => `<ul class="rows">${a.map(r => `<li><time>${r.date}</time><div><h3>${r.title}</h3>${r.text ? `<p>${r.text}</p>` : ''}</div><div class="end">${r.end || ''}</div></li>`).join('')}</ul>`;
+const TOPIC = { tesla: 'Tesla', spacex: 'SpaceX', robotaxi: 'Robotaxi', launch: 'Launch', filing: 'Filing', other: 'Other' };
+const rowDay = d => d.startsWith(D.meta.updated.slice(0, 4)) ? shortDay(d) : `${shortDay(d)} <small>${d.slice(0, 4)}</small>`;
+const news = a => rows(a.map(u => ({ date: rowDay(u.date), title: esc(u.title), text: esc(u.text), end: `${u.topic ? `<span class="tag">${TOPIC[u.topic]}</span>` : ''}${cite(u.src)}${u.post_url ? ` <a class="src" href="${safe(u.post_url)}">Post</a>` : ''}` })));
+// Tesla's counter, carried forward at the current pace. It stops after 36 hours without a new reading.
+const pace = () => D.robotaxi_miles.pace || D.robotaxi_miles.tesla_pace;
+const milesNow = () => Math.floor(D.robotaxi_miles.miles + Math.min(36 * 36e5, Math.max(0, Date.now() - new Date(D.robotaxi_miles.read_at))) / 864e5 * pace().day);
 const table = (heads, rows, cls = 'stack', rowAttr = () => '') => `<table class="${cls}"><thead><tr>${heads.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r, n) => `<tr ${rowAttr(n)}>${r.map((c, i) => `<td data-l="${heads[i].replace(/<[^>]+>/g, '')}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 const seg = (name, opts, on) => `<div class="seg" role="group" aria-label="${esc(name)}">${opts.map(([v, t, n]) => `<button type="button" data-v="${esc(v)}" aria-pressed="${v === on}">${esc(t)}${n != null ? `<i>${n}</i>` : ''}</button>`).join('')}</div>`;
 const press = (box, v) => box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
-const feed = a => `<ul class="feed">${a.map(u => `<li><h3>${esc(u.title)}</h3><p>${esc(u.text)}</p><small>${day(u.date)}, </small>${cite(u.src)}${u.post_url ? ` <a class="src" href="${safe(u.post_url)}">See the post</a>` : ''}</li>`).join('')}</ul>`;
 // Launches per pad this year, counted from the launch history.
 const thisYear = () => D.launch_history.as_of.slice(0, 4);
 const padCount = id => D.launch_history.rows.filter(r => r[2] === id && r[0].startsWith(thisYear())).length;

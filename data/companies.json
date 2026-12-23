@@ -2,7 +2,7 @@
  {
   "name": "xAI and X",
   "what": "Artificial intelligence and social media",
-  "status": "Bought by SpaceX on February 2, 2026 in an all-stock deal. It runs the X social network, and its results sit in SpaceX’s AI segment.",
+  "status": "Part of SpaceX since February 2026. Runs the X social network.",
   "as_of": "2026-02-02",
   "src": "spacex-wiki",
   "link": "https://x.ai"
@@ -10,7 +10,7 @@
  {
   "name": "Neuralink",
   "what": "Brain implants",
-  "status": "Cleared in November 2026 to begin a pivotal trial in people with ALS, after early studies with more than 30 participants.",
+  "status": "Cleared for a pivotal trial in people with ALS.",
   "as_of": "2026-11-25",
   "src": "nl-wiki",
   "link": "https://neuralink.com"
@@ -18,7 +18,7 @@
  {
   "name": "The Boring Company",
   "what": "Tunnels",
-  "status": "The Vegas Loop’s Paradise line has its occupancy certificate. No opening date is set.",
+  "status": "Vegas Loop’s Paradise line is cleared for use. No opening date.",
   "as_of": "2026-12-21",
   "src": "fox5",
   "link": "https://www.boringcompany.com"

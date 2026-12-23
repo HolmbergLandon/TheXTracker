@@ -2,71 +2,71 @@
  {
   "date": "2026-12-22",
   "topic": "launch",
-  "title": "Starship 43 caught, completing the first double catch",
-  "text": "The ship returned to the Starbase tower at 2:46 p.m. ET, a day after its booster was caught on the same mission.",
+  "title": "Starship 43 caught",
+  "text": "First flight with both stages caught.",
   "src": "teslarati-16"
  },
  {
   "date": "2026-12-22",
   "topic": "spacex",
-  "title": "SpaceX shares slip 0.9% in a tech sell-off",
-  "text": "SPCX closed at $150.35. AI stocks led the market lower after Congress passed new chip export limits.",
+  "title": "SpaceX stock down 0.9%",
+  "text": "SPCX closed at $150.35 as tech shares fell.",
   "src": "fool-spcx"
  },
  {
   "date": "2026-12-21",
   "topic": "robotaxi",
-  "title": "Texas roster reaches 2,446 Tesla robotaxis",
-  "text": "The registry shows 1,712 Cybercabs and 734 Model Ys. Registered does not mean carrying riders.",
+  "title": "Texas robotaxis reach 2,446",
+  "text": "1,712 Cybercabs and 734 Model Ys registered.",
   "src": "rr23"
  },
  {
   "date": "2026-12-21",
   "topic": "other",
-  "title": "Vegas Loop Paradise line cleared for use",
-  "text": "Clark County issued an occupancy certificate for two tunnels, 2 miles in total. No opening date is set.",
+  "title": "Vegas Loop line cleared",
+  "text": "Two Paradise tunnels, 2 miles. No opening date.",
   "src": "fox5"
  },
  {
   "date": "2026-12-19",
   "topic": "launch",
-  "title": "Falcon 9 launches Amazon Leo LF-04",
-  "text": "Launched from Cape Canaveral at 11:18 UTC.",
+  "title": "Falcon 9 flies Amazon Leo LF-04",
+  "text": "Launched from Cape Canaveral.",
   "src": "kt-week"
  },
  {
   "date": "2026-12-16",
   "topic": "robotaxi",
-  "title": "Tesla applies for driverless testing in California",
-  "text": "The California DMV confirmed the application is under review. Carrying paying riders needs two further permits.",
+  "title": "Tesla seeks California driverless test",
+  "text": "Under DMV review. Paid rides need two more permits.",
   "src": "rr23"
  },
  {
   "date": "2026-12-15",
   "topic": "robotaxi",
-  "title": "Empty Cybercab hits a barrier north of Austin",
-  "text": "Round Rock police said it took evasive action. No one was hurt. Tesla then limited service on some faster roads.",
+  "title": "Empty Cybercab hits a barrier",
+  "text": "Round Rock, Texas. No one was hurt.",
   "src": "qz-crash"
  },
  {
   "date": "2026-12-15",
   "topic": "robotaxi",
-  "title": "NHTSA crash file grows to 66 Tesla robotaxi reports",
-  "text": "The new release adds 23 reports from October and November. Reports record involvement, not fault.",
+  "title": "NHTSA file grows to 66 reports",
+  "text": "23 new ones. Reports show involvement, not fault.",
   "src": "teslant"
  },
  {
   "date": "2026-12-10",
   "topic": "robotaxi",
   "title": "Cybercab rides start in Miami",
-  "text": "Every Cybercab ride inside the Miami service area is priced at $5.",
+  "text": "Flat $5 inside the service area.",
   "src": "tn-guide"
  },
  {
   "date": "2026-12-07",
   "topic": "filing",
   "title": "Tesla and SpaceX end merger talks",
-  "text": "Both companies filed 8-Ks saying they could not agree on terms, including valuation. Tesla dissolved its special committee.",
+  "text": "They could not agree on terms, including value.",
   "src": "tsla-8k-1207"
  }
 ]

@@ -1,0 +1,21 @@
+{
+ "miles": 17395916,
+ "read_at": "2026-12-23T04:27:17Z",
+ "src": "tesla-robotaxi",
+ "pace": null,
+ "pace_from": null,
+ "tesla_pace": {
+  "minute": 256,
+  "hour": 15356,
+  "day": 368535,
+  "week": 2579746,
+  "month": 11209611,
+  "year": 134515329
+ },
+ "history": [
+  [
+   "2026-12-23T04:27:17Z",
+   17395916
+  ]
+ ]
+}

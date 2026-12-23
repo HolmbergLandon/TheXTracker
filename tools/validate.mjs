@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 const dir = new URL('../data/', import.meta.url), bad = [], D = {};
 const err = (w, m) => bad.push(`${w}: ${m}`);
-for (const f of ['meta', 'sources', 'updates', 'stocks', 'tesla', 'spacex', 'robotaxi', 'launches', 'filings', 'companies', 'starship_fleet', 'falcon_fleet', 'launch_sites', 'launch_history', 'robotaxi_coverage', '../img/photos.json']) {
+for (const f of ['meta', 'sources', 'updates', 'stocks', 'tesla', 'spacex', 'robotaxi', 'launches', 'filings', 'companies', 'starship_fleet', 'falcon_fleet', 'launch_sites', 'launch_history', 'robotaxi_coverage', 'robotaxi_miles', 'safety_report', 'tesla_cities', '../img/photos.json']) {
   try { D[f.replace(/^.*\/|\.\w+$/g, '')] = JSON.parse(readFileSync(new URL(/\.\w+$/.test(f) ? f : f + '.json', dir), 'utf8')); } catch (e) { err(f, e.message); }
 }
 if (!bad.length) {
@@ -59,8 +59,15 @@ function checkMore() {
   H.rows.forEach((r, i) => { const w = `launch_history.rows[${i}]`; past(w, r[0]); oneOf(w, r[1], ['Falcon 9', 'Falcon Heavy', 'Starship']); oneOf(w, r[2], pads); oneOf(w, r[3], ['success', 'failure', 'partial']); r[4] || err(w, 'mission is empty'); if (i && H.rows[i - 1][0] > r[0]) err(w, 'must be oldest first'); });
   const n = H.rows.filter(r => r[0].startsWith(D.launches.counts.year)).length; if (n !== D.launches.counts.total) err('launch_history', `has ${n} launches for ${D.launches.counts.year}, but launches.json counts ${D.launches.counts.total}`);
   D.robotaxi.cities.forEach(c => spot('city ' + c.name, c));
-  D.robotaxi_coverage.features.forEach(f => { const p = f.properties, w = 'coverage ' + p.city; D.robotaxi.cities.some(c => c.name === p.city) || err(w, 'no such city in robotaxi.json'); oneOf(w, p.shape, ['outline', 'circle', 'earlier']); past(w, p.as_of); src(w, p.src); oneOf(w, f.geometry.type, p.shape === 'circle' ? ['Point'] : ['Polygon', 'MultiPolygon']); if (p.shape !== 'earlier' && !(p.area_sq_mi > 0)) err(w, 'area_sq_mi must be above zero'); });
-  uniq('coverage', D.robotaxi_coverage.features.filter(f => f.properties.shape !== 'earlier').map(f => f.properties.city));
+  D.robotaxi_coverage.features.forEach(f => { const p = f.properties, w = 'coverage ' + p.city; D.robotaxi.cities.some(c => c.name === p.city) || err(w, 'no such city in robotaxi.json'); oneOf(w, p.shape, ['outline']); past(w, p.as_of); src(w, p.src); oneOf(w, f.geometry.type, ['Polygon', 'MultiPolygon']); if (!(p.area_sq_mi > 0)) err(w, 'area_sq_mi must be above zero'); });
+  uniq('coverage', D.robotaxi_coverage.features.map(f => f.properties.city));
+  const M = D.robotaxi_miles, spans = ['minute', 'hour', 'day', 'week', 'month', 'year'], T = D.tesla_cities, S = D.safety_report;
+  M.miles > 0 || err('robotaxi_miles', 'miles must be above zero'); src('robotaxi_miles', M.src); past('robotaxi_miles', M.read_at?.slice(0, 10)); M.pace || M.tesla_pace || err('robotaxi_miles', 'needs pace or tesla_pace');
+  for (const k of ['pace', 'tesla_pace']) if (M[k]) spans.forEach(u => M[k][u] >= 0 || err('robotaxi_miles.' + k, `${u} is missing`));
+  M.history.forEach((h, i) => { if (i && (h[0] <= M.history[i - 1][0] || h[1] < M.history[i - 1][1])) err('robotaxi_miles.history', `entry ${i} goes backwards`); });
+  src('tesla_cities', T.src); past('tesla_cities', T.as_of); T.available.forEach(c => D.robotaxi.cities.some(r => r.name.endsWith(c.name) && r.status !== 'announced') || err('tesla_cities', `${c.name} is available but not running in robotaxi.json`));
+  src('safety_report', S.src); past('safety_report', S.as_of); if (S.cities.reduce((a, c) => a + c.miles, 0) !== S.total) err('safety_report', 'cities do not add up to total');
+  D.updates.forEach((u, i) => { if (u.title.length > 48) err(`updates[${i}]`, 'title is over 48 characters'); if (u.text.length > 90) err(`updates[${i}]`, 'text is over 90 characters'); });
   for (const [k, p] of Object.entries(D.photos)) ['file', 'alt', 'credit', 'license', 'url'].forEach(x => p[x] || err('photo ' + k, `${x} is empty`));
 }
 if (bad.length) { console.error(bad.join('\n')); console.error(`\n${bad.length} problem(s). Do not publish.`); process.exit(1); }

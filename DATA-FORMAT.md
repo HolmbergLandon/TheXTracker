@@ -28,9 +28,15 @@ The site is static HTML/CSS/JS. Everything that changes lives in `data/*.json`; 
 | `falcon_fleet.json` | `{as_of, src, boosters:[{id, flights, landings, last_flight}]}`, active boosters only | daily |
 | `launch_sites.json` | array of pads: `{id, name, site, lat, lon, vehicles, status, note, as_of, src}`; status is `active`, `idle` or `construction` | on news |
 | `launch_history.json` | `{as_of, src, columns, rows:[[date, vehicle, pad id, result, mission]]}`, oldest first, one row per SpaceX launch, dates in UTC. Feeds the calendar, the pace chart, the month chart and the launches per pad | add a row when a launch flies |
-| `robotaxi_coverage.json` | GeoJSON: one current feature per city, plus optional older outlines | when an area changes |
+| `robotaxi_coverage.json` | GeoJSON: one current outline per city | when an area changes |
+| `robotaxi_miles.json` | `{miles, read_at, src, pace, pace_from, tesla_pace, history:[[time, miles]]}`. `pace` is measured over the last 24 hours and `tesla_pace` is the one Tesla states; each has `minute, hour, day, week, month, year`. The page uses `pace`, or `tesla_pace` while `pace` is null, to keep the counter moving for up to 36 hours | daily, 6 AM Central |
+| `safety_report.json` | Tesla's safety report: miles by city and week, conditions, and results. City miles must add up to `total` | when Tesla updates it |
+| `tesla_cities.json` | Tesla's own list of available and coming cities. Each available city must be running in `robotaxi.json` | daily |
 
 `launch_history.json` must hold as many rows for the current year as `launches.json` `counts.total`. The validator checks this.
+
+## Writing for a glance
+News titles are at most 48 characters and the text at most 90, in one or two short sentences. The home page headline title is at most 40 and its text at most 110. Leave out anything the title already says. The validator checks the news limits.
 
 ## Shapes
 - metric: `{id, label, value, unit, display, as_of, src, note}`. `display` is what the page prints; `value` is the number behind it.
@@ -40,7 +46,7 @@ The site is static HTML/CSS/JS. Everything that changes lives in `data/*.json`; 
 - city: `{name, state, status, since, vehicles:["Cybercab","Model Y"], driver, note, as_of, src, lon, lat}`; `lon` and `lat` place the map pin; status is `driverless`, `safety-driver`, `live` (running, driver status not confirmed) or `announced`.
 - launch: `{id, mission, vehicle, net, precision, site, status, note, src}`; precision is `time`, `day`, `month` or `quarter`. With `month` or `quarter`, `net` is the first day of that period, and the page prints only the period. status is `go`, `tbc`, `tbd`, `success`, `failure` or `partial`. When a launch flies, move it from `upcoming` to `recent`.
 - vehicle: `{id, kind, stage, note, location, as_of, flights, src, url}`; kind is `ship` or `booster`; stage is `building` (parts seen), `stacked` (fully assembled), `testing`, `recovered` (flown and got back) or `expended`. `url` is its page on Starship Desk. Keep the link, because the credit depends on it. Drop expended vehicles after about four flights.
-- coverage feature: properties are `{city, area_sq_mi, as_of, shape, src}`; `city` matches a name in `robotaxi.json`. shape is `outline` (the real edge, a Polygon), `circle` (only the size is known: a Point, and the page draws a dashed circle of that size) or `earlier` (an older outline, shown in white). **Only use outlines published under a license that allows reuse.** Robotaxi Tracker's are CC BY 4.0. The newer outlines in EwoutH's repository have no stated license, so use only their size.
+- coverage feature: properties are `{city, area_sq_mi, as_of, shape:"outline", exact, src}`; `city` matches a name in `robotaxi.json`. `as_of` is the day the area took effect. `exact` is false when the outline was traced from Tesla's map image. Six outlines come from EwoutH's repository, which states no license; Landon chose to use them, with credit and a link on the page. Keep that credit.
 
 ## Photos
 `img/photos.json` lists every photo with its credit, license and source page. The daily agent does not add photos. A photo named `vehicle-<id>` in lower case, such as `vehicle-s44`, is shown for that ship or booster in place of the stand-in for its stage.

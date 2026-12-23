@@ -1,0 +1,99 @@
+{
+ "src": "tesla-robotaxi",
+ "as_of": "2026-12-22",
+ "available": [
+  {
+   "name": "Bay Area",
+   "vehicles": [
+    "Model Y"
+   ],
+   "lon": -122.4194,
+   "lat": 37.7749
+  },
+  {
+   "name": "Austin",
+   "vehicles": [
+    "Model Y",
+    "Cybercab"
+   ],
+   "lon": -97.7431,
+   "lat": 30.2672
+  },
+  {
+   "name": "Dallas",
+   "vehicles": [
+    "Model Y",
+    "Cybercab"
+   ],
+   "lon": -96.797,
+   "lat": 32.7767
+  },
+  {
+   "name": "Fort Worth",
+   "vehicles": [
+    "Model Y"
+   ],
+   "lon": -97.3325,
+   "lat": 32.7563
+  },
+  {
+   "name": "Houston",
+   "vehicles": [
+    "Model Y"
+   ],
+   "lon": -95.3698,
+   "lat": 29.7604
+  },
+  {
+   "name": "San Antonio",
+   "vehicles": [
+    "Model Y"
+   ],
+   "lon": -98.4936,
+   "lat": 29.4241
+  },
+  {
+   "name": "Miami",
+   "vehicles": [
+    "Model Y",
+    "Cybercab"
+   ],
+   "lon": -80.1918,
+   "lat": 25.7617
+  },
+  {
+   "name": "Orlando",
+   "vehicles": [
+    "Model Y"
+   ],
+   "lon": -81.3792,
+   "lat": 28.5383
+  },
+  {
+   "name": "Tampa",
+   "vehicles": [
+    "Model Y"
+   ],
+   "lon": -82.4572,
+   "lat": 27.9506
+  }
+ ],
+ "coming_soon": [
+  {
+   "name": "Las Vegas",
+   "lon": -115.1398,
+   "lat": 36.1699
+  },
+  {
+   "name": "Phoenix",
+   "lon": -112.074,
+   "lat": 33.4484
+  },
+  {
+   "name": "Jacksonville",
+   "lon": -81.6557,
+   "lat": 30.3322
+  }
+ ],
+ "note": "Tesla says autonomous rides are offered in every available city except the Bay Area, which it lists on the map but leaves out of that statement. Tesla's site shows cities, not service-area edges."
+}

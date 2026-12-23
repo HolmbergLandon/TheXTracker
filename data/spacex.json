@@ -73,34 +73,34 @@
    "label": "Revenue, Q3 2026",
    "value": 14575000000.0,
    "unit": "USD",
-   "display": "$14.6 billion",
+   "display": "$14.6B",
    "as_of": "2026-09-30",
    "src": "spcx-q3",
-   "note": "Up 161% from a year earlier."
+   "note": "Up 161%."
   },
   {
    "id": "subs",
    "label": "Starlink consumer subscribers",
    "value": 13600000,
    "unit": "subscribers",
-   "display": "13.6 million",
+   "display": "13.6M",
    "as_of": "2026-09-30",
    "src": "spcx-q3",
-   "note": "Up from 7.2 million a year earlier."
+   "note": "Up from 7.2 million."
   },
   {
    "id": "sats",
    "label": "Starlink satellites in orbit",
    "value": 11150,
    "unit": "satellites",
-   "display": "about 11,150",
+   "display": "~11,150",
    "as_of": "2026-10-31",
    "src": "starlink-wiki",
    "note": "Counts vary by tracker."
   },
   {
    "id": "launches",
-   "label": "Launches in 2026 so far",
+   "label": "Launches in 2026",
    "value": 140,
    "unit": "launches",
    "display": "140",
@@ -123,10 +123,10 @@
    "label": "Capital spending, Q3 2026",
    "value": 19590000000.0,
    "unit": "USD",
-   "display": "$19.6 billion",
+   "display": "$19.6B",
    "as_of": "2026-09-30",
    "src": "spcx-q3",
-   "note": "Up from $6.9 billion a year earlier."
+   "note": "Up from $6.9 billion."
   }
  ],
  "rollouts": [

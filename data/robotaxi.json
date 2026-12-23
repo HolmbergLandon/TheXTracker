@@ -9,7 +9,7 @@
     "Cybercab",
     "Model Y"
    ],
-   "note": "Service area about 690 sq mi. Some faster roads and parts of Round Rock are limited since the December 15 crash.",
+   "note": "Some faster roads limited since the December 15 crash.",
    "as_of": "2026-12-21",
    "src": "rr23",
    "lon": -97.743,
@@ -24,7 +24,7 @@
     "Cybercab",
     "Model Y"
    ],
-   "note": "Cybercabs joined November 19.",
+   "note": "Cybercabs since November 19.",
    "as_of": "2026-12-13",
    "src": "tn-guide",
    "lon": -96.797,
@@ -53,7 +53,7 @@
     "Cybercab",
     "Model Y"
    ],
-   "note": "Cybercabs joined December 10. Cybercab rides are a flat $5.",
+   "note": "Cybercabs since December 10, at a flat $5.",
    "as_of": "2026-12-13",
    "src": "tn-guide",
    "lon": -80.192,
@@ -90,28 +90,28 @@
   {
    "name": "San Antonio",
    "state": "TX",
-   "status": "live",
+   "status": "driverless",
    "since": "2026-11-09",
    "vehicles": [
     "Model Y"
    ],
-   "note": "Our source does not say if a monitor rides along.",
-   "as_of": "2026-12-13",
-   "src": "tn-guide",
+   "note": null,
+   "as_of": "2026-12-22",
+   "src": "tesla-robotaxi",
    "lon": -98.494,
    "lat": 29.424
   },
   {
    "name": "Fort Worth",
    "state": "TX",
-   "status": "live",
+   "status": "driverless",
    "since": null,
    "vehicles": [
     "Model Y"
    ],
-   "note": "Our source gives no start date or driver status.",
-   "as_of": "2026-12-13",
-   "src": "tn-guide",
+   "note": null,
+   "as_of": "2026-12-22",
+   "src": "tesla-robotaxi",
    "lon": -97.331,
    "lat": 32.755
   },
@@ -256,11 +256,11 @@
    "src": "dmv-tesla"
   }
  ],
- "fleet_note": "Counts vehicles registered with the Texas DMV, not vehicles carrying riders. Since November the registry has not named the model, so trackers infer it from each VIN. Florida does not publish an equal count.",
+ "fleet_note": "Registered with the Texas DMV, which is not the same as carrying riders.",
  "metrics": [
   {
    "id": "fleet",
-   "label": "Tesla robotaxis registered in Texas",
+   "label": "Registered in Texas",
    "value": 2446,
    "unit": "vehicles",
    "display": "2,446",
@@ -270,45 +270,35 @@
   },
   {
    "id": "cybercabs",
-   "label": "Of those, Cybercabs",
+   "label": "Cybercabs",
    "value": 1712,
    "unit": "vehicles",
    "display": "1,712",
    "as_of": "2026-12-22",
    "src": "dmv-tesla",
-   "note": "Inferred from the VIN prefix."
+   "note": "Worked out from the VIN prefix."
   },
   {
    "id": "active",
-   "label": "Robotaxis seen on the road",
+   "label": "Seen on the road",
    "value": 1374,
    "unit": "vehicles",
-   "display": "about 1,374",
+   "display": "1,374+",
    "as_of": "2026-12-21",
    "src": "rr23",
-   "note": "A minimum, from Robotaxi Tracker sightings."
-  },
-  {
-   "id": "miles",
-   "label": "Autonomous miles, by Tesla’s own counter",
-   "value": 12000000,
-   "unit": "miles",
-   "display": "over 12 million",
-   "as_of": "2026-12-13",
-   "src": "tn-fleet",
-   "note": null
+   "note": "Robotaxi Tracker sightings."
   }
  ],
  "safety": [
   {
    "id": "reports",
-   "label": "Tesla crash reports in the NHTSA file",
+   "label": "Crash reports with NHTSA",
    "value": 66,
    "unit": "reports",
    "display": "66",
    "as_of": "2026-12-15",
    "src": "teslant",
-   "note": "Up from 43. Reports record involvement, not fault."
+   "note": "Involvement, not fault. Up from 43."
   },
   {
    "id": "injury",
@@ -328,7 +318,7 @@
    "display": "1,608",
    "as_of": "2026-12-21",
    "src": "rr23",
-   "note": "Waymo runs a larger fleet over far more miles, so the totals are not a like-for-like comparison."
+   "note": "Larger fleet and far more miles."
   }
  ],
  "timeline": [
@@ -353,7 +343,7 @@
   {
    "date": "2026-09-03",
    "title": "Cybercab carries its first riders",
-   "text": "NHTSA opens a query the same day into whether the car meets federal safety standards.",
+   "text": "NHTSA opens a safety query the same day.",
    "src": "rt-wiki"
   },
   {
