@@ -14,7 +14,7 @@ const qName = q => q.replace(/(\d+)-Q(\d)/, 'Q$2 $1');
 const photo = (k, extra = '') => IMG[k] ? `<img src="${esc(IMG[k].file)}" width="${+IMG[k].w}" height="${+IMG[k].h}" alt="${esc(IMG[k].alt)}" ${extra}>` : '';
 const credit = k => IMG[k] ? `${esc(IMG[k].alt)}. Photo: <a href="${safe(IMG[k].url)}">${esc(IMG[k].credit)}</a>, ${esc(IMG[k].license)}` : '';
 
-const PILL = { live: ['on', 'Running'], driverless: ['on', 'Driverless'], ramping: ['mid', 'Ramping up'], testing: ['mid', 'Testing'], 'safety-driver': ['mid', 'Safety driver'], planned: ['off', 'Planned'], announced: ['off', 'Announced'], delayed: ['bad', 'Delayed'], go: ['on', 'Go'], tbc: ['mid', 'To be confirmed'], tbd: ['off', 'Date not set'], success: ['on', 'Success'], failure: ['bad', 'Failure'], partial: ['bad', 'Partial failure'], caught: ['on', 'Caught'], splashdown: ['mid', 'Splashed down'], lost: ['bad', 'Lost'], none: ['off', 'Not reached'], active: ['on', 'Active'], idle: ['off', 'Idle'], construction: ['mid', 'Being built'] };
+const PILL = { live: ['on', 'Running'], driverless: ['mid', 'Driverless'], ramping: ['mid', 'Ramping up'], testing: ['mid', 'Testing'], 'safety-driver': ['blue', 'Safety driver'], planned: ['off', 'Planned'], announced: ['off', 'Announced'], delayed: ['bad', 'Delayed'], go: ['on', 'Go'], tbc: ['mid', 'To be confirmed'], tbd: ['off', 'Date not set'], success: ['on', 'Success'], failure: ['bad', 'Failure'], partial: ['bad', 'Partial failure'], caught: ['on', 'Caught'], splashdown: ['mid', 'Splashed down'], lost: ['bad', 'Lost'], none: ['off', 'Not reached'], active: ['mid', 'Active'], idle: ['off', 'Idle'], construction: ['blue', 'Being built'] };
 const pill = s => { const [c, t] = PILL[s] || ['off', s]; return `<span class="pill ${c}">${esc(t)}</span>`; };
 
 const when = l => {
@@ -42,14 +42,15 @@ const rows = a => `<ul class="rows">${a.map(r => `<li><time>${r.date}</time><div
 const TOPIC = { tesla: 'Tesla', spacex: 'SpaceX', robotaxi: 'Robotaxi', launch: 'Launch', filing: 'Filing', other: 'Other' };
 const rowDay = d => d.startsWith(D.meta.updated.slice(0, 4)) ? shortDay(d) : `${shortDay(d)} <small>${d.slice(0, 4)}</small>`;
 const headline = u => D.sources[u.src] ? `<a href="${safe(D.sources[u.src].url)}">${esc(u.title)}</a>` : esc(u.title);
-const usDay = t => new Date(t).toLocaleDateString('en-CA', { timeZone: 'America/Chicago' });
+const usDay = t => new Date(t).toLocaleDateString('sv-SE', { timeZone: 'America/Chicago' });
 const news = a => rows(a.map(u => ({ date: rowDay(u.date), title: headline(u), text: esc(u.text), end: `${u.topic ? `<span class="tag">${TOPIC[u.topic]}</span>` : ''}${cite(u.src)}${u.post_url ? ` <a class="src" href="${safe(u.post_url)}">Post</a>` : ''}` })));
 // Tesla's counter, carried forward at the current pace. It stops after 36 hours without a new reading.
 const pace = () => D.robotaxi_miles.pace || D.robotaxi_miles.tesla_pace;
 const milesNow = () => Math.floor(D.robotaxi_miles.miles + Math.min(36 * 36e5, Math.max(0, Date.now() - new Date(D.robotaxi_miles.read_at))) / 864e5 * pace().day);
 const table = (heads, rows, cls = 'stack', rowAttr = () => '') => `<table class="${cls}"><thead><tr>${heads.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r, n) => `<tr ${rowAttr(n)}>${r.map((c, i) => `<td data-l="${heads[i].replace(/<[^>]+>/g, '')}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 const seg = (name, opts, on) => `<div class="seg" role="group" aria-label="${esc(name)}">${opts.map(([v, t, n]) => `<button type="button" data-v="${esc(v)}" aria-pressed="${v === on}">${esc(t)}${n != null ? `<i>${n}</i>` : ''}</button>`).join('')}</div>`;
-const press = (box, v) => box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+const press = (box, v) => box.querySelectorAll('button').forEach(b => { const on = b.dataset.v === v, p = b.parentNode; b.setAttribute('aria-pressed', on); if (on) p.scrollLeft = b.offsetLeft - p.offsetLeft - (p.clientWidth - b.offsetWidth) / 2; });
+const fade = () => document.querySelectorAll('.seg').forEach(s => s.classList.toggle('more', s.scrollWidth - s.scrollLeft > s.clientWidth + 4));
 // Launches per pad this year, counted from the launch history.
 const thisYear = () => String(D.launches.counts.year);
 const padCount = id => D.launch_history.rows.filter(r => r[2] === id && r[0].startsWith(thisYear())).length;

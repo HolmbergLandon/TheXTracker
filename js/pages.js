@@ -3,12 +3,12 @@ const fmtK = v => v == null ? 'n/a' : Math.abs(v) >= 1e6 ? (v / 1e6).toFixed(2) 
 const pct = s => (s.close - s.prev_close) / s.prev_close * 100;
 const move = s => { const p = pct(s); return `<span class="${p >= 0 ? 'up' : 'down'}">${p >= 0 ? '+' : '−'}${Math.abs(p).toFixed(1)}%</span>`; };
 const quote = k => { const s = D.stocks[k]; return [`${esc(s.name)} (${k})`, `$${s.close.toFixed(2)}`, `${move(s)} on ${shortDay(s.as_of)}`, '#stocks']; };
-const launchDate = l => l.precision === 'time' ? shortDay(new Date(l.net).toLocaleDateString('en-CA')) : l.precision === 'day' ? shortDay(l.net) : l.precision === 'month' ? new Date(l.net).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short' }) : when(l).slice(0, 2);
+const launchDate = l => l.precision === 'time' ? shortDay(new Date(l.net).toLocaleDateString('sv-SE')) : l.precision === 'day' ? shortDay(l.net) : l.precision === 'month' ? new Date(l.net).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short' }) : when(l).slice(0, 2);
 const clockTime = l => l.precision === 'time' ? new Date(l.net).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }) + ', ' : '';
 const launchRows = a => rows(a.map(l => ({ date: launchDate(l), title: esc(l.mission), text: `${esc(l.vehicle)}, ${clockTime(l)}${esc(l.site)}${l.note ? `<br>${esc(l.note)}` : ''}`, end: `${pill(l.status)}${cite(l.src)}` })));
 // Rollouts share one track, so a glance shows how far along each is.
 const TRACK = ['planned', 'testing', 'ramping', 'live'];
-const rollouts = a => { const pics = a.filter(r => IMG[r.photo]).length >= a.length - 1; return `<div class="cards">${a.map(r => { const at = TRACK.indexOf(r.status === 'delayed' ? 'planned' : r.status); return `<article class="card panel">${pics && r.photo ? photo(r.photo, 'loading="lazy"') + `<p class="src file">File photo: ${credit(r.photo)}</p>` : ''}<h3>${esc(r.name)}</h3><p>${esc(r.text)}</p><div class="track" role="img" aria-label="${PILL[r.status][1]}">${TRACK.map((s, i) => `<i class="${i === at ? 'now' : i < at ? 'done' : ''}"></i>`).join('')}</div>${pill(r.status)}${cite(r.src, r.as_of)}</article>`; }).join('')}</div>`; };
+const rollouts = a => { const pics = a.filter(r => IMG[r.photo]).length >= a.length - 1; return `<div class="cards">${a.map(r => { const at = TRACK.indexOf(r.status === 'delayed' ? 'planned' : r.status); return `<article class="card panel">${pics && r.photo ? photo(r.photo, 'loading="lazy"') : ''}<h3>${esc(r.name)}</h3><p>${esc(r.text)}</p><div class="track" role="img" aria-label="${PILL[r.status][1]}">${TRACK.map((s, i) => `<i class="${i === at ? 'now' : i < at ? 'done' : ''}"></i>`).join('')}</div>${pill(r.status)}${cite(r.src, r.as_of)}${pics && r.photo ? `<p class="src file">File photo: ${credit(r.photo)}</p>` : ''}</article>`; }).join('')}</div>`; };
 const calLink = l => { const z = d => d.toISOString().replace(/[-:]|\.\d+/g, ''), t = new Date(l.net); return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(l.mission + ' launch')}&dates=${z(t)}/${z(new Date(+t + 36e5))}&location=${encodeURIComponent(l.site)}&details=${encodeURIComponent(l.vehicle + '. Launch times often slip.')}`; };
 const covered = () => D.robotaxi_coverage.features.reduce((a, f) => a + f.properties.area_sq_mi, 0);
 const driverless = () => D.robotaxi.cities.filter(c => c.status === 'driverless');
@@ -84,7 +84,7 @@ const VIEWS = {
     const all = D.starship_fleet.vehicles, sf = D.spacex.starship, yr = sf.at(-1).date.slice(0, 4), st = s => all.filter(v => v.stage === s).length;
     return hero('ship-bay', 'Starship fleet', 'S is a ship, B is a booster. Pick one to see where it stands.', { nums: strip([['Building', st('building')], ['Stacked', st('stacked')], ['Testing', st('testing')], ['Recovered', st('recovered')]]) }) + sxTabs('starship') +
       band(head('Ships and boosters', `<div id="kind">${seg('Vehicle type', [['all', 'All', all.length], ['ship', 'Ships', all.filter(v => v.kind === 'ship').length], ['booster', 'Boosters', all.filter(v => v.kind === 'booster').length]], 'all')}</div>`) + `<div class="viewer panel" id="viewer" aria-live="polite"></div><div class="lanes">${STAGES.map(([s, t]) => { const a = all.filter(v => v.stage === s); return `<div class="lane"><h3>${t}<span>${a.length}</span></h3><div>${a.map((v, i) => `<button type="button" class="tile ${s}" data-id="${esc(v.id)}" data-kind="${esc(v.kind)}">${a.findIndex(x => vPhoto(x) === vPhoto(v)) === i ? photo(vPhoto(v), 'loading="lazy"').replace(/alt="[^"]*"/, 'alt=""') : ''}${esc(v.id)}<span>${v.kind === 'ship' ? 'Ship' : 'Booster'}</span></button>`).join('')}</div></div>`; }).join('')}</div><p class="src foot">${cite('starshipdesk', D.starship_fleet.as_of)}. Tile photos show the stage, not that exact vehicle. Only recently expended vehicles are listed.</p>`) +
-      band(head('Flight log', '', `${sf.filter(f => f.date.startsWith(yr) && f.launch !== 'planned').length} flights in ${yr}. ${sf.filter(f => f.booster_result === 'caught').length} boosters and ${sf.filter(f => f.ship_result === 'caught').length} ships caught so far.`) + table(['Flight', 'Date', 'Launch', 'Booster', 'Ship', 'Source'], [...sf].reverse().map(f => [`<strong>${+f.n}</strong>`, day(f.date), pill(f.launch), `${pill(f.booster_result)}<small>${vLink(f.booster)}</small>`, `${pill(f.ship_result)}<small>${vLink(f.ship)}</small>`, cite(f.src)])) + '<p class="src foot">“Not reached” means the flight ended before that stage could try to land.</p>', 'tight');
+      band(head('Flight log', '', `${sf.filter(f => f.date.startsWith(yr) && f.launch !== 'planned').length} flights in ${yr}. ${sf.filter(f => f.booster_result === 'caught').length} boosters and ${sf.filter(f => f.ship_result === 'caught').length} ships caught so far.`) + table(['Flight', 'Date', 'Launch', 'Booster', 'Ship', 'Source'], [...sf].reverse().map(f => [`<strong>${+f.n}</strong>`, day(f.date), pill(f.launch), `${pill(f.booster_result)}<small>${vLink(f.booster)}</small>`, `${pill(f.ship_result)}<small>${vLink(f.ship)}</small>`, cite(f.src)]), 'stack log') + '<p class="src foot">“Not reached” means the flight ended before that stage could try to land.</p>', 'tight');
   },
   falcon() {
     const b = D.falcon_fleet.boosters, max = Math.max(...b.map(x => x.flights)), sum = b.reduce((a, x) => a + x.flights, 0), top = b.find(x => x.flights === max), last = [...b].sort((x, y) => (y.last_flight || '') < (x.last_flight || '') ? -1 : 1)[0];
@@ -116,9 +116,9 @@ const VIEWS = {
   },
   stocks() {
     const [a, b] = [D.tesla.quarters, D.spacex.quarters], q = a.findLast(r => r.revenue_m != null && b.some(x => x.q === r.q && x.revenue_m != null))?.q, both = f => [a, b].map(s => f(s.find(r => r.q === q), s[s.findIndex(r => r.q === q) - 1])), ch = (r, p) => p?.revenue_m ? `${r.revenue_m >= p.revenue_m ? '+' : '−'}${Math.abs((r.revenue_m - p.revenue_m) / p.revenue_m * 100).toFixed(0)}%` : 'n/a';
-    return hero('b24-mono', 'Stocks', 'Last closing prices, with live charts.', { cls: 'low', nums: strip(Object.entries(D.stocks).flatMap(([k, v]) => [[`${esc(v.name)} (${esc(k)})`, `$${v.close.toFixed(2)}`, `${move(v)} on ${shortDay(v.as_of)}. ${cite(v.src)}`], ['Market value', `$${(v.market_cap / 1e12).toFixed(2)}T`, cite(v.market_cap_src, v.market_cap_as_of)]])) }) +
-      (q ? band(head('Side by side', '', `Company results for ${qName(q)}.`) + `<table class="versus"><thead><tr><th scope="col"></th><th scope="col"><a href="#tesla">Tesla</a></th><th scope="col"><a href="#spacex">SpaceX</a></th></tr></thead><tbody>${[['Market value', ['TSLA', 'SPCX'].map(k => `$${(D.stocks[k].market_cap / 1e12).toFixed(2)}T`)], ['Revenue', both(r => usd(r.revenue_m))], ['On the quarter before', both(ch)], ['Net income', both(r => usd(r.net_income_m))]].map(([l, v]) => `<tr><th scope="row">${l}</th>${v.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="src foot">${cite(a.find(r => r.q === q).src)}, ${cite(b.find(r => r.q === q).src)}</p>`) : '') +
-      band(`<div class="two">${Object.entries(D.stocks).map(([k, v]) => `<div class="panel"><h3>${esc(v.name)} <small>${esc(v.exchange)}: ${esc(k)}</small></h3>${v.note ? `<p class="src">${esc(v.note)}</p>` : ''}<div class="tv" data-tv="${esc(v.exchange)}:${esc(k)}"></div></div>`).join('')}</div>`, 'tight');
+    return hero('cybercab-front', 'Stocks', 'Last closing prices, with live charts.', { cls: 'low mono', nums: strip(Object.entries(D.stocks).flatMap(([k, v]) => [[`${esc(v.name)} (${esc(k)})`, `$${v.close.toFixed(2)}`, `${move(v)} on ${shortDay(v.as_of)}. ${cite(v.src)}`], ['Market value', `$${(v.market_cap / 1e12).toFixed(2)}T`, cite(v.market_cap_src, v.market_cap_as_of)]])) }) +
+      band(`<div class="two">${Object.entries(D.stocks).map(([k, v]) => `<div class="panel"><h3>${esc(v.name)} <small>${esc(v.exchange)}: ${esc(k)}</small></h3>${v.note ? `<p class="src">${esc(v.note)}</p>` : ''}<div class="tv" data-tv="${esc(v.exchange)}:${esc(k)}"></div></div>`).join('')}</div>`) +
+      (q ? band(head('Side by side', '', `Company results for ${qName(q)}.`) + `<table class="versus"><thead><tr><th scope="col"></th><th scope="col"><a href="#tesla">Tesla</a></th><th scope="col"><a href="#spacex">SpaceX</a></th></tr></thead><tbody>${[['Revenue', both(r => usd(r.revenue_m))], ['On the quarter before', both(ch)], ['Net income', both(r => usd(r.net_income_m))]].map(([l, v]) => `<tr><th scope="row">${l}</th>${v.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="src foot">${cite(a.find(r => r.q === q).src)}, ${cite(b.find(r => r.q === q).src)}</p>`, 'tight') : '');
   },
   filings() {
     const forms = [...new Set(D.filings.map(f => f.form))].sort();
@@ -134,9 +134,10 @@ const VIEWS = {
 
 // Page behavior, run after each view is on screen.
 const onSeg = (id, fn) => { const box = document.getElementById(id); box.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; press(box, b.dataset.v); fn(b.dataset.v); }); };
+const LEAD = { launch: 'liftoff', spacex: 'approach', robotaxi: 'cybercab-front', tesla: 'cybercab-front' };
 const WIRE = {
   home() {
-    let all = false, topic = 'all'; const out = document.getElementById('nout'), go = () => { const a = D.updates.filter(u => topic === 'all' || u.topic === topic), n = all ? a.length : 6; out.innerHTML = `<div class="cards news">${a.slice(0, n).map(u => `<article class="card panel"><p class="src"><span class="tag">${TOPIC[u.topic]}</span>${rowDay(u.date)}</p><h3>${headline(u)}</h3><p>${esc(u.text)}</p>${cite(u.src)}</article>`).join('')}</div>${a.length > n ? `<p class="center"><button type="button" class="btn">Show all ${a.length}</button></p>` : ''}`; const b = out.querySelector('button'); if (b) b.onclick = () => { all = true; go(); out.querySelectorAll('.card a')[6]?.focus(); }; };
+    let all = false, topic = 'all'; const out = document.getElementById('nout'), go = () => { const a = D.updates.filter(u => topic === 'all' || u.topic === topic), n = all ? a.length : 6; out.innerHTML = `<div class="cards news">${a.slice(0, n).map((u, i) => { const k = !i && topic === 'all' && LEAD[u.topic]; return `<article class="card panel${k ? ' lead' : ''}">${k ? photo(k) : ''}<p class="src"><span class="tag">${TOPIC[u.topic]}</span>${rowDay(u.date)}</p><h3>${headline(u)}</h3><p>${esc(u.text)}</p>${cite(u.src)}${k ? `<p class="src file">File photo: ${credit(k)}</p>` : ''}</article>`; }).join('')}</div>${a.length > n ? `<p class="center"><button type="button" class="btn">Show all ${a.length}</button></p>` : ''}`; const b = out.querySelector('button'); if (b) b.onclick = () => { all = true; go(); out.querySelectorAll('.card')[6]?.querySelector('a')?.focus(); }; };
     onSeg('nfilter', t => { topic = t; go(); }); go();
   },
   starship(arg) {
@@ -144,6 +145,7 @@ const WIRE = {
     document.querySelectorAll('.tile').forEach(t => { t.onclick = () => { showVehicle(t.dataset.id); document.getElementById('viewer').scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' }); }; });
     const vs = D.starship_fleet.vehicles, want = vs.find(v => v.id.toLowerCase() === arg);
     showVehicle((want || vs.find(v => v.id === 'B24') || vs[0]).id, true); if (want) document.getElementById('viewer').scrollIntoView();
+    main.querySelectorAll('td a[href^="#starship-"]').forEach(a => a.addEventListener('click', e => { if (a.hash === location.hash) { e.preventDefault(); document.getElementById('viewer').scrollIntoView(); } }));
   },
   falcon() {
     const box = document.getElementById('fbars'), go = k => { box.innerHTML = [...D.falcon_fleet.boosters].sort((a, b) => k === 'id' ? (a.id < b.id ? -1 : 1) : k === 'last' ? ((b.last_flight || '') < (a.last_flight || '') ? -1 : 1) : b.flights - a.flights).map(b => `<button type="button" data-tip="${esc(`${b.id}\n${b.flights} flights, ${b.landings} landings\n${b.last_flight ? 'Last flew ' + day(b.last_flight) : 'Not flown yet'}`)}"><span>${esc(b.id)}</span><s style="width:${b.flights / box.dataset.max * 100}%"></s><em><b>${+b.flights}</b>${b.last_flight ? ` last ${shortDay(b.last_flight)}${b.last_flight.slice(0, 4) !== D.falcon_fleet.as_of.slice(0, 4) ? ' ’' + b.last_flight.slice(2, 4) : ''}` : ''}</em></button>`).join(''); };
@@ -153,14 +155,15 @@ const WIRE = {
   robotaxi() {
     const r = document.getElementById('covmap'); coverageMap(r).catch(mapFail(r.querySelector('.map')));
     const cov = Object.fromEntries(D.robotaxi_coverage.features.map(f => [f.properties.city, f.properties]));
-    const go = k => { document.getElementById('cities').innerHTML = table(['Area', 'Status', 'Size', 'Since', 'Vehicles', 'Notes'], D.robotaxi.cities.filter(c => k === 'all' || c.status === k || (k === 'cab' && c.vehicles.includes('Cybercab'))).map(c => [`<strong>${esc(c.name)}</strong>, ${esc(c.state)}`, pill(c.status), cov[c.name] ? `<span class="nw">${num(Math.round(cov[c.name].area_sq_mi))} sq mi</span><small>updated ${day(cov[c.name].as_of)}</small>` : '', c.since ? `<span class="nw">${day(c.since)}</span>` : '', c.vehicles.map(v => `<span class="nw">${esc(v)}</span>`).join(', '), `${esc(c.note)} <small>${cite(c.src, c.as_of)}</small>`])); };
+    const go = k => { document.getElementById('cities').innerHTML = table(['Area', 'Status', 'Size', 'Since', 'Vehicles', 'Notes'], D.robotaxi.cities.filter(c => k === 'all' || c.status === k || (k === 'cab' && c.vehicles.includes('Cybercab'))).map(c => [`<strong>${esc(c.name)}</strong>, ${esc(c.state)}`, pill(c.status), cov[c.name] ? `<span class="nw">${num(Math.round(cov[c.name].area_sq_mi))} sq mi</span><small>updated ${day(cov[c.name].as_of)}</small>` : '', c.since ? `<span class="nw">${day(c.since)}</span>` : '', c.vehicles.map(v => `<span class="nw">${esc(v)}</span>`).join(', '), `${esc(c.note)} <small>${cite(c.src, c.as_of)}</small>`]), 'stack area'); };
     onSeg('cfilter', go); go('all');
     const find = document.getElementById('findcity'); find.addEventListener('input', () => { const q = find.value.trim().toLowerCase(); let hits = 0; r.querySelectorAll('.side button').forEach(b => { const c = D.robotaxi.cities.find(x => x.name === b.dataset.city), ok = !q || (c && `${c.name}, ${c.state}`.toLowerCase().includes(q)); b.hidden = !ok; hits += ok; }); document.getElementById('nocity').hidden = hits > 0; });
     find.addEventListener('keydown', e => { if (e.key === 'Enter') r.querySelector('.side button:not([hidden])')?.click(); });
   },
   launches() {
+    const late = () => { const c = document.querySelector('#cal .scroll'); if (c && document.querySelector('#year [aria-pressed=true]').dataset.v === thisYear() && +D.launch_history.as_of.slice(5, 7) > 5) c.scrollLeft = c.scrollWidth; }; late();
     const go = v => { document.getElementById('lout').innerHTML = launchRows(upcoming().filter(l => v === 'all' || l.vehicle === v)); };
-    onSeg('lfilter', go); go('all'); onSeg('year', y => { document.getElementById('cal').innerHTML = calendar(y); });
+    onSeg('lfilter', go); go('all'); onSeg('year', y => { document.getElementById('cal').innerHTML = calendar(y); late(); });
   },
   stocks() { main.querySelectorAll('[data-tv]').forEach(priceChart); },
   filings() { listFilings(); main.querySelectorAll('.tools > *').forEach(e => e.addEventListener('input', listFilings)); }
@@ -182,7 +185,6 @@ const NAV = { starship: 'spacex', falcon: 'spacex', sites: 'spacex' };
 let first = true, shownNext;
 function show() {
   const [id, arg] = location.hash.slice(1).split('-'), v = Object.hasOwn(VIEWS, id) ? id : 'home';
-  if (id === 'main') return main.focus();
   resize.disconnect(); hideTip(); main.innerHTML = VIEWS[v]();
   const nav = NAV[v] || v, link = document.querySelector(`nav a[href="#${nav}"]`);
   document.title = v === 'home' ? 'TheXTracker' : `${SX.find(s => s[0] === v && v !== 'spacex')?.[1] || link?.textContent.replace('More', 'Other companies') || 'Credits'} | TheXTracker`;
@@ -195,14 +197,24 @@ function show() {
   if (!first) { scrollTo(0, 0); main.focus({ preventScroll: true }); } first = false;
   WIRE[v]?.(arg); tick();
   document.querySelectorAll('nav [aria-current], .tabs [aria-current]').forEach(a => { const p = a.parentNode; p.scrollLeft = a.offsetLeft - p.offsetLeft - (p.clientWidth - a.offsetWidth) / 2; });
+  fade();
+}
+// The next launch has passed: draw the page again, but keep the visitor's place and choices.
+function refresh() {
+  const y = scrollY, inside = main.contains(document.activeElement), kept = [...main.querySelectorAll('.seg')].map(s => s.querySelector('[aria-pressed=true]')?.dataset.v);
+  first = true; show();
+  main.querySelectorAll('.seg').forEach((s, i) => { const b = [...s.children].find(x => x.dataset.v === kept[i]); if (b?.getAttribute('aria-pressed') === 'false') b.click(); });
+  if (inside) main.focus({ preventScroll: true }); scrollTo(0, y);
 }
 function tick() {
   const n = nextLaunch();
-  if (n?.id !== shownNext && document.querySelector('[data-left],[data-clock]')) { const y = scrollY; first = true; show(); scrollTo(0, y); return; }
+  if (n?.id !== shownNext && document.querySelector('[data-left],[data-clock]')) { refresh(); return; }
   if (!n) return; const s = Math.max(0, (new Date(n.net) - Date.now()) / 1000 | 0);
   document.querySelectorAll('[data-left]').forEach(e => { e.textContent = left(n); });
   document.querySelectorAll('[data-clock]').forEach(e => { e.innerHTML = [['days', s / 86400 | 0], ['hours', s % 86400 / 3600 | 0], ['min', s % 3600 / 60 | 0], ['sec', s % 60]].map(([u, v]) => `<div><b>${String(v).padStart(2, '0')}</b><span>${u}</span></div>`).join(''); });
 }
+document.querySelector('.skip').addEventListener('click', e => { e.preventDefault(); main.focus(); main.scrollIntoView(); });
+document.addEventListener('scroll', e => { if (e.target.classList?.contains('seg')) fade(); }, true); addEventListener('resize', fade);
 addEventListener('scroll', () => document.body.classList.toggle('moved', scrollY > 30), { passive: true });
 const FILES = ['meta', 'sources', 'updates', 'stocks', 'tesla', 'spacex', 'robotaxi', 'launches', 'filings', 'companies', 'starship_fleet', 'falcon_fleet', 'launch_sites', 'launch_history', 'robotaxi_coverage', 'robotaxi_miles', 'safety_report', 'tesla_cities'];
 const get = async p => { const r = await fetch(p, { cache: 'no-cache' }); if (!r.ok) throw new Error(p); return r.json(); };

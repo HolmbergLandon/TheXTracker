@@ -59,9 +59,9 @@ function draw(svg) {
       if (v.kind === 'area') p.forEach(([r, j]) => { base[j] += r[s.key]; });
       const at = ([r, j]) => `${x(r).toFixed(1)},${y(v.kind === 'area' ? base[j] : r[s.key]).toFixed(1)}`, line = p.map(at), under = p.map(([r, j]) => `${x(r).toFixed(1)},${y(v.kind === 'area' ? low[j] : 0).toFixed(1)}`).reverse();
       if (v.kind === 'area' || i === v.series.length - 1) o += `<polygon points="${line.concat(under).join(' ')}" fill="url(#${id}g${i})"/>`;
-      o += `<polyline points="${line.join(' ')}" fill="none" stroke="${COL[s.color]}" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round"/>`; ends.push([at(p.at(-1)).split(','), COL[s.color]]);
+      o += `<polyline points="${line.join(' ')}" fill="none" stroke="${COL[s.color]}" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round"/>`; ends.push([at(p.at(-1)).split(','), COL[s.color], v.kind === 'area' && v.series.length > 1 && `${s.name} ${v.fmt(p.at(-1)[0][s.key])}`, y(low[p.at(-1)[1]])]);
     });
-    o += '</g>' + grid + (c.t === 1 && c.hot == null ? ends.map(([[a, b], f]) => `<circle cx="${a}" cy="${b}" r="9" fill="${f}" opacity=".2"/><circle cx="${a}" cy="${b}" r="4" fill="${f}"/>`).join('') : '');
+    o += '</g>' + grid + (c.t === 1 && c.hot == null ? ends.map(([[a, b], f, name, under]) => `${name && under - b > 26 ? t(W - 14, (+b + under) / 2 + 8, name, 'v', 'end') : ''}<circle cx="${a}" cy="${b}" r="9" fill="${f}" opacity=".2"/><circle cx="${a}" cy="${b}" r="4" fill="${f}"/>`).join('') : '');
     const ticks = W < 520 ? 3 : 5; for (let j = 0; j < ticks; j++) { const r = rows[Math.round(j * (n - 1) / (ticks - 1))]; if (r) o += t(j === 0 ? 0 : j === ticks - 1 ? W : x(r), H - 6, shortDay(r.date), '', j === 0 ? 'start' : j === ticks - 1 ? 'end' : 'middle'); }
     if (c.hot != null) { const r = rows[c.hot]; let acc = 0; o += `<line x1="${x(r)}" x2="${x(r)}" y1="4" y2="${y(0)}" stroke="#fff" opacity=".45"/>`; v.series.forEach(s => { if (r[s.key] == null) return; acc = v.kind === 'area' ? acc + r[s.key] : r[s.key]; o += `<circle cx="${x(r)}" cy="${y(acc)}" r="5" fill="${COL[s.color]}" stroke="#000" stroke-width="2"/>`; }); }
     c.at = px => { let b = 0; rows.forEach((r, i) => { if (Math.abs(x(r) - px) < Math.abs(x(rows[b]) - px)) b = i; }); return b; };
@@ -88,7 +88,8 @@ const touch = e => {
 document.addEventListener('pointermove', touch); document.addEventListener('pointerdown', touch);
 document.addEventListener('focusin', e => { const el = e.target.closest?.('[data-tip]'), r = el?.getBoundingClientRect(); if (el && el.matches(':focus-visible')) showTip({ clientX: r.left, clientY: r.top }, el.dataset.tip); });
 document.addEventListener('keydown', e => { const svg = e.target.closest?.('svg[data-chart]'), d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!svg || !d) return; e.preventDefault(); const c = charts[svg.dataset.chart], n = rowsOf(c).length; hotSvg = svg; point(svg, Math.max(0, Math.min(n - 1, (c.hot ?? (d > 0 ? -1 : n)) + d))); });
-addEventListener('scroll', () => { tip.hidden = true; }, { passive: true });
+addEventListener('scroll', () => { const a = document.activeElement; if (a?.matches('[data-tip]:focus-visible') && !tip.hidden) { const r = a.getBoundingClientRect(); showTip({ clientX: r.left, clientY: r.top }, a.dataset.tip); } else tip.hidden = true; }, { passive: true });
+document.addEventListener('focusout', e => { if (e.target.closest?.('[data-tip],svg[data-chart]')) hideTip(); });
 
 const quarterView = (tab, title, key, q, fmt, sub) => ({ tab, title, sub, kind: 'bars', fmt, series: [{ key, name: tab, color: 'white' }], rows: q.map(r => ({ ...r, label: qName(r.q) })) });
 

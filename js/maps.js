@@ -64,7 +64,7 @@ async function coverageMap(root) {
 }
 async function sitesMap(root) {
   const list = listFirst(root, 'id'), start = [[-124.5, 24.5], [-77, 38.5]], map = await makeMap(root.querySelector('.map'), start); if (!map) return;
-  const max = Math.max(1, ...D.launch_sites.map(s => padCount(s.id))), col = { active: '#e3bd72', idle: '#8d8d94', construction: '#8fb3e0' }, marks = [];
+  const max = Math.max(1, ...D.launch_sites.map(s => padCount(s.id))), col = { active: '#e3bd72', idle: '#8d8d94', construction: '#8ea6c4' }, marks = [];
   const pick = id => {
     const s = D.launch_sites.find(x => x.id === id); list.press(id);
     s ? map.flyTo({ center: [s.lon, s.lat], zoom: 10.4, duration: still ? 0 : 1800 }) : map.fitBounds(start, { padding: 30, duration: still ? 0 : 1200 });
@@ -72,10 +72,10 @@ async function sitesMap(root) {
   D.launch_sites.forEach(s => {
     const b = document.createElement('button'), i = document.createElement('i'), t = document.createElement('span'); b.className = 'spot'; b.type = 'button'; b.style.setProperty('--c', col[s.status]);
     i.style.width = i.style.height = 10 + 24 * Math.sqrt(padCount(s.id) / max) + 'px'; t.textContent = s.name; b.append(i, t); b.dataset.tip = `${s.name}, ${s.site}\n${padCount(s.id)} launches in ${thisYear()}`; b.onclick = () => pick(s.id);
-    marks.push(t); new maplibregl.Marker({ element: b, anchor: 'left', offset: [-(5 + 12 * Math.sqrt(padCount(s.id) / max)), 0] }).setLngLat([s.lon, s.lat]).addTo(map);
+    marks.push([t, padCount(s.id) ? null : b]); new maplibregl.Marker({ element: b, anchor: 'left', offset: [-(5 + 12 * Math.sqrt(padCount(s.id) / max)), 0] }).setLngLat([s.lon, s.lat]).addTo(map);
   });
   // Zoomed out, pads at one site overlap, so one label stands for each place.
   const names = [['Vandenberg', -120.6, 34.6], ['Starbase', -97.157, 25.996], ['Cape Canaveral', -80.58, 28.57]].map(([n, x, y]) => { const e = document.createElement('div'); e.className = 'spot'; e.style.pointerEvents = 'none'; e.textContent = n; new maplibregl.Marker({ element: e, anchor: 'bottom', offset: [0, -26] }).setLngLat([x, y]).addTo(map); return e; });
-  const vis = () => { const far = map.getZoom() < 8.5; marks.forEach(t => { t.style.display = far ? 'none' : ''; }); names.forEach(e => { e.style.display = far ? '' : 'none'; }); }; map.on('zoom', vis); vis();
+  const vis = () => { const far = map.getZoom() < 8.5; marks.forEach(([t, unused]) => { t.style.display = far ? 'none' : ''; if (unused) unused.hidden = far; }); names.forEach(e => { e.style.display = far ? '' : 'none'; }); }; map.on('zoom', vis); vis();
   list.go = pick; if (list.want != null) pick(list.want);
 }
