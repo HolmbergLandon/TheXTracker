@@ -98,5 +98,15 @@
   "license": "CC BY 4.0",
   "url": "https://commons.wikimedia.org/wiki/File:Tesla_Cybercab_-_San_Francisco_-_June_2026.jpg",
   "changes": "Background removed and side window darkened"
+ },
+ "terafab": {
+  "file": "img/sat/terafab-2.webp",
+  "w": 1400,
+  "h": 929,
+  "alt": "The Terafab site in Grimes County, Texas, from space, December 16, 2026",
+  "credit": "contains modified Copernicus Sentinel data 2026",
+  "license": "free to use with credit",
+  "url": "https://dataspace.copernicus.eu/",
+  "changes": "Cropped, sharpened"
  }
 }

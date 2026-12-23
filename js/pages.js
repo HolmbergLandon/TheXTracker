@@ -24,16 +24,16 @@ const doors = {
   launches: () => ({ href: '#launches', name: 'Launches', pic: 'streak', fact: `<b>${num(D.launches.counts.total)}</b> in ${thisYear()}` }),
   starship: () => ({ href: '#starship', name: 'Starship', pic: 'ship-bay', fact: `<b>${D.starship_fleet.vehicles.length}</b> current vehicles` }),
   falcon: () => ({ href: '#falcon', name: 'Falcon', pic: 'falcon-landing', fact: `<b>${Math.max(...D.falcon_fleet.boosters.map(b => b.flights))}</b> flights, the record` }),
-  sites: () => ({ href: '#sites', name: 'Launch sites', pic: 'liftoff', fact: `<b>${D.launch_sites.filter(s => s.status === 'active').length}</b> active pads` }),
+  sites: () => ({ href: '#sites', name: 'SpaceX map', pic: 'orbit', fact: `<b>${D.spacex_sites.areas.length}</b> places` }),
+  xai: () => ({ href: '#xai', name: 'xAI and Terafab', pic: 'terafab', fact: `<b>${fmt1(D.xai.quarters.at(-1).compute_gw)} GW</b> of AI computers` }),
   stocks: () => ({ href: '#stocks', name: 'Stocks', pic: 'orbit', fact: `<b>$${D.stocks.TSLA.close.toFixed(2)}</b> TSLA` }),
   filings: () => ({ href: '#filings', name: 'Filings', pic: 'b24-mono', fact: `<b>${shortDay(D.filings[0].filed)}</b> latest` }),
   promises: () => ({ href: '#promises', name: 'Promises', pic: 'catch', fact: `<b>${open().length}</b> still open` })
 };
 const directory = ids => `<div class="grid four">${ids.map(id => door(doors[id]())).join('')}</div>`;
 // Home: two large doors, then the rest in one row.
-const explore = () => `<div class="grid two lead-doors">${['robotaxi', 'starship'].map(id => door(doors[id](), 'large')).join('')}</div><div class="grid six">${['launches', 'falcon', 'sites', 'stocks', 'filings', 'promises'].map(id => door(doors[id]())).join('')}</div>`;
-// Tesla never repeats the photo the headline is using.
-const teslaPhoto = () => homePhoto() === 'cybercab-front' ? { art: car(), cap: `${credit('cybercab')}, background removed.` } : { pic: 'cybercab-front' };
+const explore = () => `<div class="grid two lead-doors">${['robotaxi', 'starship'].map(id => door(doors[id](), 'large')).join('')}</div><div class="grid six">${['launches', 'falcon', 'sites', 'xai', 'stocks', 'promises'].map(id => door(doors[id]())).join('')}</div>`;
+const teslaPhoto = () => ({ art: car(), cap: `${credit('cybercab')}, background removed.` });
 
 /* Tesla against SpaceX, last quarter both have reported */
 function lastQuarter() {
@@ -46,6 +46,11 @@ const matchTile = () => {
   return tile(`<div class="grid two">${pair('Revenue', 'revenue_m')}${pair('Net income', 'net_income_m')}</div>${foot(`${qName(x.q)}. Source: ${sourcesOf([x.t[0].src, x.s[0].src])}.`)}`);
 };
 
+// Tesla reports Model 3 and Y together and everything else together. The split inside each is an estimate, and the note says so.
+const MODELS = [['model_y', 'Model Y', 'ink'], ['model_3', 'Model 3', 'blue'], ['cybertruck', 'Cybertruck', 'cab'], ['other', 'S, X, Semi, other', 'mute']];
+const modelsView = q => ({ title: 'Deliveries by model', kind: 'bars', fmt: v => v == null ? 'n/a' : v < 1e4 ? (v / 1000).toFixed(1) + 'K' : fmtK(v), src: ['tsla-q2-deck', 'electrek-models', 'cox-q3', 'driveca-models', 'evwire-q1', 'evelectree-2025'], series: MODELS.map(([key, name, color]) => ({ key, name, color })), rows: q.map(r => ({ src: r.src, label: qName(r.q), ...(r.models || { other: r.deliveries }) })),
+  note: 'Totals are Tesla’s. The split is an estimate: Tesla only reports Model 3 and Y as one number, so they are divided by their shares of world registrations. Cybertruck is Cox’s U.S. estimate.' });
+
 const VIEWS = {
   home() {
     const h = D.meta.headline, k = homePhoto(), n = nextLaunch(), f = D.robotaxi.fleet_history.at(-1), view = milesView();
@@ -53,8 +58,9 @@ const VIEWS = {
     return pageTop({ title: esc(h.title), text: `${esc(h.text)} ${cite(h.src)}`, button: go ? button(...go) : '', pic: k, cap: `File photo: ${credit(k)}`, cells: [
       n ? { label: 'Next launch', value: `<span data-left>${left(n)}</span>`, note: esc(n.mission), href: '#launches' } : { label: `Launches in ${thisYear()}`, value: num(D.launches.counts.total), href: '#launches' },
       { label: 'Robotaxis in Texas', value: num(f.total), note: 'registered', href: '#robotaxi' }, stockCell('TSLA'), stockCell('SPCX')] }) +
-      section('Robotaxi miles', `<div class="well car"><div class="lead"><b data-miles data-live>${num(milesNow())}</b><span>miles driven autonomously, and counting. ${view.fact}</span>${button('#robotaxi', 'See where it runs')}</div>${car()}${chart('home-miles', [view], { bare: true })}</div>${foot(`${view.note} Sources: ${sourcesOf(view.src)}. ${credit('cybercab')}, background removed.`)}`) +
+      section('Robotaxi miles', `<div class="tile night car" data-theme="dark"><div class="lead"><b data-miles data-live>${num(milesNow())}</b><span>miles driven autonomously, and counting. ${view.fact}</span>${button('#robotaxi', 'See where it runs')}</div>${car()}${chart('home-miles', [view], { bare: true })}</div>${foot(`${view.note} Sources: ${sourcesOf(view.src)}. ${credit('cybercab')}, background removed.`)}`) +
       section('To scale', scaleTile(), { note: 'Big numbers, one mark at a time.', side: seg('scale', 'Number', Object.entries(SCALE).map(([k, s]) => [k, s.name])), id: 'scale' }) +
+      section('Play with the numbers', playTiles(), { id: 'play' }) +
       section('Explore', explore()) +
       `<section class="wrap block"><div class="grid news"><div><div class="head"><h2>What’s new</h2><div class="side">${seg('topic', 'Topic', [['all', 'All'], ...[...new Set(D.updates.map(u => u.topic))].map(t => [t, TOPIC[t][0]])])}</div></div><div class="tile list" id="nout"></div></div><div><div class="head"><h2>Next launches</h2></div><div class="tile list">${rows(upcoming().slice(0, 5).map(l => ({ ...launchRow(l), line: '' })))}${more('#launches', 'Full schedule')}</div>${foot(timeNote())}</div></div></section>` +
       section('Tesla vs SpaceX', matchTile(), { side: more('#stocks', 'Every quarter') }) +
@@ -64,13 +70,13 @@ const VIEWS = {
   tesla() {
     const t = D.tesla, q = t.quarters, v = (...a) => quarterView(...a), d = lastOf(q, 'deliveries');
     return pageTop({ title: 'Tesla', text: 'Cars, energy and autonomy, by the quarter.', lead: num(d.deliveries), label: `vehicles delivered, ${qName(d.q)}`, chart: columns(q.slice(-6).map(r => ({ label: qName(r.q).replace(/ 20/, ' ’'), n: r.deliveries, text: fmtK(r.deliveries) })), 'Deliveries by quarter'), ...teslaPhoto(), cells: [quarterCell(q, 'revenue_m', 'Revenue', usd), quarterCell(q, 'net_income_m', 'Net income', usd), quarterCell(q, 'storage_gwh', 'Energy storage', x => `${fmt1(x)} GWh`), stockCell('TSLA')] }) +
-      section('By the quarter', `<div class="grid two">${chart('t-del', [v('Deliveries', 'Deliveries', 'deliveries', q, fmtK, 'ink', 'Cars handed to customers.')])}${chart('t-rev', [segmentView(q, [{ key: 'automotive_m', name: 'Cars', color: 'ink' }, { key: 'energy_m', name: 'Energy', color: 'blue' }, { key: 'services_m', name: 'Services', color: 'mute' }], ['tsla-q2-deck', 'tsla-10q-q3'], 'Cars includes leasing and regulatory credits. Services includes Supercharging, repairs, used cars and insurance.')])}${chart('t-net', [v('Net income', 'Net income', 'net_income_m', q, usd, 'ink', 'Profit after all costs and taxes.')])}${chart('t-sto', [v('Storage', 'Energy storage, GWh', 'storage_gwh', q, fmt1, 'ink', 'Megapack and Powerwall deployed.')])}</div>`) +
+      section('By the quarter', `<div class="grid two">${chart('t-del', [modelsView(q)])}${chart('t-rev', [segmentView(q, [{ key: 'automotive_m', name: 'Cars', color: 'ink' }, { key: 'energy_m', name: 'Energy', color: 'blue' }, { key: 'services_m', name: 'Services', color: 'mute' }], ['tsla-q2-deck', 'tsla-10q-q3'], 'Cars includes leasing and regulatory credits. Services includes Supercharging, repairs, used cars and insurance.')])}${chart('t-net', [v('Net income', 'Net income', 'net_income_m', q, usd, 'ink', 'Profit after all costs and taxes.')])}${chart('t-sto', [v('Storage', 'Energy storage, GWh', 'storage_gwh', q, fmt1, 'ink', 'Megapack and Powerwall deployed.')])}</div>`) +
       section('More measures', chart('t-more', [v('Operating income', 'Operating income', 'operating_income_m', q, usd, 'ink'), v('Free cash flow', 'Free cash flow', 'free_cash_flow_m', q, usd, 'ink'), v('FSD', 'FSD subscriptions, millions', 'fsd_subs_m', q, x => x == null ? 'n/a' : x.toFixed(2), 'ink'), v('Production', 'Vehicles built', 'production', q, fmtK, 'ink'), v('Superchargers', 'Supercharger connectors', 'connectors', q, fmtK, 'ink')])) +
       section('Key figures', facts(t.latest.filter(m => !['deliveries', 'storage'].includes(m.id)))) + section('Rollouts', rollouts(t.rollouts, ['cybercab-front', 'cybercab'])) + latest('Tesla');
   },
   spacex() {
     const s = D.spacex, q = s.quarters, v = (...a) => quarterView(...a), c = D.launches.counts;
-    return pageTop({ wide: true, title: 'SpaceX', text: 'Launch, Starlink and AI.', lead: num(c.total), label: `${c.total === 1 ? 'launch' : 'launches'} in ${c.year}, to ${shortDay(c.as_of)}`, pic: 'approach', cells: [quarterCell(q, 'revenue_m', 'Revenue', usd), quarterCell(q, 'net_income_m', 'Net income', usd), quarterCell(q, 'starlink_subs_m', 'Starlink', x => `${fmt1(x)}M`, 'subscribers, '), stockCell('SPCX')] }) +
+    return pageTop({ title: 'SpaceX', text: 'Launch, Starlink and AI.', lead: num(c.total), label: `${c.total === 1 ? 'launch' : 'launches'} in ${c.year}, to ${shortDay(c.as_of)}`, pic: 'b24-mono', cells: [quarterCell(q, 'revenue_m', 'Revenue', usd), quarterCell(q, 'net_income_m', 'Net income', usd), quarterCell(q, 'starlink_subs_m', 'Starlink', x => `${fmt1(x)}M`, 'subscribers, '), stockCell('SPCX')] }) +
       section('Explore', directory(['launches', 'starship', 'falcon', 'sites'])) +
       section('By the quarter', `<div class="grid two">${chart('s-rev', [segmentView(q, [{ key: 'connectivity_m', name: 'Starlink', color: 'blue' }, { key: 'ai_m', name: 'AI', color: 'ink' }, { key: 'space_m', name: 'Space', color: 'mute' }], ['spcx-q2', 'spcx-10q-q3', 'spcx-prospectus'], '2025 includes xAI, bought in February 2026. Q4 2025 is the full year minus the first nine months.')])}${chart('s-net', [v('Net income', 'Net income', 'net_income_m', q, usd, 'blue', 'Q1 2026 is worked out from the six-month total, and Q4 2025 from the full year minus the first nine months.')])}</div>`) +
       section('More measures', chart('s-more', [v('Subscribers', 'Starlink subscribers, millions', 'starlink_subs_m', q, fmt1, 'blue'), v('Launches', 'Launches by quarter', 'launches', q, x => x == null ? 'n/a' : String(x), 'blue')])) +
@@ -81,7 +87,7 @@ const VIEWS = {
     const since = k => { const a = h.at(-1), b = h.findLast(x => x.date < a.date && x[k] !== a[k]); return b ? `+${num(a[k] - b[k])} since ${shortDay(h[h.indexOf(b)].date)}` : ''; }, fleetNote = { fleet: since('total'), cybercabs: since('cybercab') };
     const per = u => { const n = pace()[u]; return { label: `Per ${u}`, value: `+${n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : num(n)}`, note: 'miles' }; };
     const about = c => { const g = growthOf(c.name); return [['Open since', openSince(c)], ['Grew last', g.length > 1 ? day(g.at(-1).properties.added) : ''], ['Vehicles', c.vehicles.map(esc).join(', ')], ['Notes', esc(c.note)], ['Checked', `${day(c.as_of)}, ${cite(c.src)}`]]; };
-    const miles = section('Autonomous miles', chart('miles', [milesView()], { cls: 'tall' }), { id: 'miles' });
+    const miles = section('Autonomous miles', chart('miles', [milesView()], { cls: 'tall night' }), { id: 'miles' });
     const where = section('Where can I ride?', `<div class="tile split map-split" id="covmap"><div class="mapcol"><div class="map"></div><div class="growth"></div></div><div class="choices">${choice('', 'All areas', `${num(Math.round(Object.values(cov).reduce((a, c) => a + c.area_sq_mi, 0)))} sq mi`, `<span>${on.length} running, ${r.cities.length - on.length} announced</span>`, true)}${by.map(c => choice(c.name, esc(c.name), size(c) ? sqmi(size(c)) : '', status(c.status), false, about(c))).join('')}</div></div><details class="tile compare"><summary>Compare all areas</summary>${seg('cities', 'Status', [['all', 'All', r.cities.length], ['driverless', 'Driverless', driverless().length], ['cab', 'Has Cybercab', r.cities.filter(c => c.vehicles.includes('Cybercab')).length], ['announced', 'Announced', r.cities.length - on.length]])}<div class="list" id="cities"></div></details>` +
       foot(`Cities checked up to ${day(r.cities.map(c => c.as_of).sort().at(-1))}: ${sourcesOf(['tesla-robotaxi', ...r.cities.map(c => c.src)])}. Outlines: <a href="https://github.com/EwoutH/robotaxi_stats">EwoutH/robotaxi_stats</a> and <a href="https://github.com/Robotaxi-Tracker/robotaxi-service-areas">Robotaxi Tracker</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), in effect from ${shortDay(dates[0])} to ${day(dates.at(-1))}. ${Object.values(cov).filter(c => c.exact === false).length} are traced from Tesla’s map images, so edges are approximate. Dates are when Tesla announced an expansion, or when a tracker first saw it.`),
       { id: 'where', side: `<div class="finder"><input id="findcity" type="search" placeholder="City or state" aria-label="Find your city or state" autocomplete="off"></div><button type="button" class="btn alt" id="grow">Watch every city grow</button>`, note: '<span id="found" role="status">Type your city to see if it is covered.</span>' });
@@ -100,12 +106,7 @@ const VIEWS = {
     return pageTop({ title: 'Falcon', text: 'Land, check, fly again.', lead: best.flights, label: `flights by ${esc(best.id)}, the most of any active booster`, chart: barsOf([...b].sort((x, y) => y.flights - x.flights).slice(0, 3).map(x => ({ label: x.id, n: x.flights })), 'blue'), pic: 'falcon-landing', cells: [{ label: 'Active boosters', value: b.length }, { label: 'Flights', value: num(sum('flights')), note: 'between them' }, { label: 'Landings', value: num(sum('landings')), note: 'between them' }, { label: 'Latest to fly', value: esc(last.id), note: day(last.last_flight), href: `#falcon-${esc(last.id.toLowerCase())}` }] }) +
       section('Boosters', `<div class="tile list" id="fbars"></div>${foot(`${cite(f.src, f.as_of)}. Boosters with 0 flights are listed as active but have not flown.`)}`, { side: seg('falcons', 'Sort by', [['flights', 'Most flown'], ['last', 'Latest flight'], ['id', 'Serial number']]) });
   },
-  sites() {
-    const s = D.launch_sites, sorted = [...s].sort((a, b) => padCount(b.id) - padCount(a.id)), n = k => s.filter(x => x.status === k).length, best = sorted[0], about = x => [['Rockets', esc(x.vehicles.join(', '))], ['Notes', esc(x.note)], ['Checked', `${day(x.as_of)}, ${cite(x.src)}`]];
-    return pageTop({ wide: true, title: 'Launch sites', text: 'Where every SpaceX rocket leaves from.', lead: n('active'), label: 'active pads', pic: 'liftoff', cells: [{ label: 'Busiest pad', value: padCount(best.id) ? esc(best.name) : 'None yet', note: `${plural(padCount(best.id), 'launch', 'launches')} in ${thisYear()}`, href: `#sites-${esc(best.id)}` }, { label: `Launches in ${thisYear()}`, value: num(D.launches.counts.total), href: '#launches' }, { label: 'Being built', value: n('construction') }, { label: 'Idle', value: n('idle') }] }) +
-      section('Map', `<div class="tile split map-split" id="sitemap"><div class="mapcol"><div class="map"></div><div class="growth"><div class="key"><i class="dotkey" aria-hidden="true"></i><span>Bigger dot, more launches in ${thisYear()}</span></div></div></div><div class="choices">${choice('', 'All launch sites', num(s.reduce((a, x) => a + padCount(x.id), 0)), `<span>launches in ${thisYear()}</span>`, true)}${sorted.map(x => choice(x.id, esc(x.name), num(padCount(x.id)), `<span>${esc(x.site)}</span>${status(x.status)}`, false, about(x))).join('')}</div></div>`, { id: 'where', note: 'Pick a pad to zoom in and read about it.' }) +
-      section('By month', monthChart(), { id: 'months' });
-  },
+  sites: spacexMapView, xai: xaiView,
   stocks() {
     // A percentage only makes sense between two profits; otherwise the earlier figure is given.
     const change = (r, p, k) => p?.[k] == null ? '' : p[k] > 0 && r[k] > 0 ? `<span class="${r[k] >= p[k] ? 'up' : 'down'}">${r[k] >= p[k] ? '+' : '−'}${Math.abs((r[k] - p[k]) / p[k] * 100).toFixed(0)}%</span> on ${qName(p.q)}` : `from ${usd(p[k])} in ${qName(p.q)}`;
@@ -123,14 +124,14 @@ const VIEWS = {
   companies() {
     const column = c => {
       const news = newsOf(c.name).slice(0, 3), p = bySoonest(companyPromises(c));
-      return `<article class="tile company-col" id="c-${slug(c.name)}" data-id="${slug(c.name)}"><div><h2>${esc(c.name)}</h2><p class="what-it-does">${esc(c.what)}${c.name.startsWith('xAI') ? ', owned by <a href="#spacex">SpaceX</a>' : ''}</p><p class="said">${esc(c.status)}</p></div>` +
+      return `<article class="tile company-col" id="c-${slug(c.name)}" data-id="${slug(c.name)}"><div><h2>${esc(c.name)}</h2><p class="what-it-does">${esc(c.what)}${c.name.startsWith('xAI') ? ', owned by <a href="#spacex">SpaceX</a>. <a href="#xai">See its page</a>' : ''}</p><p class="said">${esc(c.status)}</p></div>` +
         `${p.length ? `<div><h3>${p[0].target ? 'Next promise' : 'Promised, no date'}</h3>${rows(p.map(x => p[0].target ? promiseShort(x) : { ...promiseShort(x), when: null }))}</div>` : ''}${news.length ? `<div><h3>Latest news</h3>${rows(news.map(newsRow))}</div>` : ''}<p class="src">${cite(c.src, c.as_of)}. <a href="${safe(c.link)}">${esc(c.link.replace(/^https:\/\/(www\.)?/, ''))}</a></p></article>`;
     };
     return pageTop({ title: 'Companies', text: 'The rest of Elon Musk’s businesses. Tesla and SpaceX have their own pages.' }) + `<section class="wrap close" aria-label="Companies"><div class="grid three columns">${D.companies.map(column).join('')}</div></section>`;
   },
   credits() {
     return pageTop({ title: 'Credits', text: 'Photos are cropped, toned and compressed. NASA photos do not imply NASA endorses this site.' }) + `<section class="wrap close">${tile(table(['Photo', 'By', 'License', 'Changes'], Object.values(IMG).map(p => [`<a href="${safe(p.url)}">${esc(p.alt)}</a>`, esc(p.credit), esc(p.license), esc(p.changes)])), 'list')}</section>` +
-      section('Data and tools', tile(table(['What', 'From', 'Terms'], [['Robotaxi outlines', '<a href="https://github.com/EwoutH/robotaxi_stats">EwoutH/robotaxi_stats</a> and <a href="https://robotaxitracker.com">Robotaxi Tracker</a>', '<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (Robotaxi Tracker)'], ['Starship status', '<a href="https://starshipdesk.com/vehicles/">Starship Desk</a>', ''], ['Launch data', '<a href="https://thespacedevs.com/">The Space Devs</a>', ''], ['Base map', '<a href="https://www.naturalearthdata.com/">Natural Earth</a>, drawn with MapLibre', 'Public domain'], ['Most promise quotes', '<a href="https://twoweeks.lol">twoweeks.lol</a>, shortened', '<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>'], ['Typeface', 'Geist, by Vercel', '']]), 'list'));
+      section('Data and tools', tile(table(['What', 'From', 'Terms'], [['Robotaxi outlines', '<a href="https://github.com/EwoutH/robotaxi_stats">EwoutH/robotaxi_stats</a> and <a href="https://robotaxitracker.com">Robotaxi Tracker</a>', '<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (Robotaxi Tracker)'], ['Starship status', '<a href="https://starshipdesk.com/vehicles/">Starship Desk</a>', ''], ['Launch data', '<a href="https://thespacedevs.com/">The Space Devs</a>', ''], ['Satellite photos', 'Copernicus Sentinel-2, 2026, European Union', 'Free to use with credit'], ['Base map', '<a href="https://www.naturalearthdata.com/">Natural Earth</a>, drawn with MapLibre', 'Public domain'], ['Most promise quotes', '<a href="https://twoweeks.lol">twoweeks.lol</a>, shortened', '<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>'], ['Typeface', 'Geist, by Vercel', '']]), 'list'));
   }
 };
 const companyPromises = c => open().filter(p => c.name.includes(p.company));
@@ -156,8 +157,8 @@ const WIRE = {
   home(arg) {
     const now = today(), y = new Date(); y.setDate(y.getDate() - 1); const yest = y.toLocaleDateString('sv-SE');
     const out = document.getElementById('nout'), draw = () => { const t = UI.topic || 'all', a = D.updates.filter(u => t === 'all' || u.topic === t); out.innerHTML = grouped(firstOf(a, 6, 'allNews').map(newsRow), r => r.iso >= now ? 'Today' : r.iso === yest ? 'Yesterday' : 'Earlier', (r, g) => g === 'Earlier' ? r : { ...r, iso: null }) + allButton(a, 6, 'allNews'); wireAll(out, 'allNews', 6, '.t a', draw); };
-    wireSeg('topic', t => { UI.topic = t; draw(); }); guessCard(document.getElementById('guess')); wireScale();
-    if (arg === 'scale') return document.getElementById('scale');
+    wireSeg('topic', t => { UI.topic = t; draw(); }); guessCard(document.getElementById('guess')); wireScale(); wirePlay();
+    if (['scale', 'play'].includes(arg)) return document.getElementById(arg);
   },
   robotaxi(arg) {
     const root = document.getElementById('covmap'), list = coverageMap(root), cov = coverage(), say = document.getElementById('found'), hint = say.textContent, find = document.getElementById('findcity'); let wait;
@@ -186,11 +187,7 @@ const WIRE = {
     if (typed) { find.value = typed; look().then(() => { if (chosen && !state && UI.city !== chosen) list.pick(chosen); }); } else { UI.cityText = ''; if (chosen) list.pick(chosen); }
     return city || state ? document.getElementById('where') : ['where', 'miles', 'safety'].includes(arg) ? document.getElementById(arg) : null;
   },
-  sites(arg) {
-    const list = sitesMap(document.getElementById('sitemap')), want = D.launch_sites.find(s => s.id === arg);
-    if (want || UI.site) list.pick(want ? want.id : UI.site);
-    return want ? document.getElementById('where') : arg === 'months' ? document.getElementById('months') : null;
-  },
+  sites: wireSpacexMap, xai: wireXai,
   falcon(arg) {
     const all = D.falcon_fleet.boosters, want = arg && all.find(b => b.id.toLowerCase() === arg), kept = want?.id || UI.falcon, max = Math.max(...all.map(b => b.flights)), box = document.getElementById('fbars');
     const sort = { flights: (a, b) => b.flights - a.flights, last: (a, b) => (b.last_flight || '') < (a.last_flight || '') ? -1 : 1, id: (a, b) => a.id < b.id ? -1 : 1 };

@@ -49,13 +49,12 @@ const STATUS = {
 };
 const status = (s, word) => { const [tone, text] = STATUS[s] || ['soft', s]; return `<span class="status ${tone}">${esc(word || text)}</span>`; };
 
-/* Page header. Usual form: words on the left, one photo on the right, one row of figures below.
-   wide: the photo runs edge to edge under the menu, then one row with the title and the lead number, then the figures. */
-function pageTop({ title, text = '', lead, label = '', button = '', pic, art, cap, cells = [], leadRow, chart = '', wide, src }) {
-  const figure = art || (pic ? photo(pic, 'fetchpriority="high"') : '');
-  if (wide) return `<section class="wide"><figure><div class="frame">${figure}</div><figcaption class="wrap">${credit(pic)}</figcaption></figure><div class="wrap"><div class="say"><div><h1>${title}</h1><p class="sub">${text}</p></div><div class="lead">${lead ? `<b>${lead}</b><span>${label}</span>` : leadRow || ''}</div>${button}</div>${stats(cells, src)}</div></section>`;
-  return `<section class="wrap top${figure ? '' : ' plain'}"><div class="say"><div><h1>${title}</h1>${text ? `<p class="sub">${text}</p>` : ''}</div>${lead || leadRow || button ? `<div class="lead">${lead ? `<b>${lead}</b><span>${label}</span>` : leadRow || ''}${button}</div>` : ''}${chart}</div>` +
-    `${figure ? `<figure class="hero">${art ? figure : `<div class="frame">${figure}</div>`}<figcaption>${cap || credit(pic)}</figcaption></figure>` : ''}${cells.length ? stats(cells, src) : ''}</section>`;
+/* Page header: a night scene edge to edge. The photo sits on the right and melts into black on the left and at the bottom,
+   so every photo, whatever its colours, belongs to the same page. It is always dark, in both themes. Without a photo it is a plain row. */
+function pageTop({ title, text = '', lead, label = '', button = '', pic, art, cap, cells = [], leadRow, chart = '', src }) {
+  const say = `<div class="say"><div><h1>${title}</h1>${text ? `<p class="sub">${text}</p>` : ''}</div>${lead || leadRow || button ? `<div class="lead">${lead ? `<b>${lead}</b><span>${label}</span>` : leadRow || ''}${button}</div>` : ''}${chart}</div>`;
+  if (!art && !pic) return `<section class="wrap top plain">${say}${cells.length ? stats(cells, src) : ''}</section>`;
+  return `<section class="night top" data-theme="dark"><figure class="shot">${art || photo(pic, 'fetchpriority="high"')}</figure><div class="wrap">${say}${cells.length ? stats(cells, src) : ''}<p class="cap">${cap || credit(pic)}</p></div></section>`;
 }
 const button = (href, text, extra = '') => `<a class="btn" href="${href}" ${extra}>${text}</a>`;
 
@@ -160,7 +159,8 @@ const newsOf = name => D.updates.filter(ABOUT[name] || (u => (u.title + u.text).
 const pace = () => D.robotaxi_miles.pace || D.robotaxi_miles.tesla_pace;
 const milesAt = () => { const t = +new Date(D.robotaxi_miles.read_at); return Math.min(t + 36 * 36e5, Math.max(t, Date.now())); };
 const milesNow = () => Math.floor(D.robotaxi_miles.miles + (milesAt() - new Date(D.robotaxi_miles.read_at)) / 864e5 * pace().day);
-const car = () => `<div class="stage">${photo('cybercab', '')}</div>`;
+// The Cybercab on a dark floor: the photo, its reflection, and a pool of light behind it.
+const car = () => `<div class="stage">${photo('cybercab', '')}<img class="mirror" src="${esc(IMG.cybercab.file)}" width="${+IMG.cybercab.w}" height="${+IMG.cybercab.h}" alt="" aria-hidden="true"></div>`;
 
 /* Figures count up once, the first time a page is opened */
 const counted = new Set();

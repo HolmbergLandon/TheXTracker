@@ -1,0 +1,414 @@
+{
+ "as_of": "2026-12-23",
+ "quarters": [
+  {
+   "q": "2025-Q2",
+   "compute_gw": 0.4,
+   "capex_m": null,
+   "operating_m": null,
+   "src": "rhino-grok"
+  },
+  {
+   "q": "2025-Q3",
+   "compute_gw": 0.6,
+   "capex_m": 4760,
+   "operating_m": -1722,
+   "src": "fourweek-si"
+  },
+  {
+   "q": "2025-Q4",
+   "compute_gw": 0.8,
+   "capex_m": null,
+   "operating_m": -2170,
+   "src": "spcx-q3-analysis"
+  },
+  {
+   "q": "2026-Q1",
+   "compute_gw": 1.0,
+   "capex_m": 7720,
+   "operating_m": -2470,
+   "src": "spcx-q3-analysis"
+  },
+  {
+   "q": "2026-Q2",
+   "compute_gw": 1.4,
+   "capex_m": 15830,
+   "operating_m": -1260,
+   "src": "spcx-q3-analysis"
+  },
+  {
+   "q": "2026-Q3",
+   "compute_gw": 1.7,
+   "capex_m": 16444,
+   "operating_m": 431,
+   "src": "fourweek-si"
+  }
+ ],
+ "compute_goal": {
+  "low": 2.5,
+  "high": 3,
+  "by": "2026-12-31",
+  "src": "spcx-q3-call"
+ },
+ "users": [
+  {
+   "label": "Grok",
+   "value": 117,
+   "unit": "M",
+   "note": "people a month",
+   "as_of": "2026-03-31",
+   "src": "rhino-grok"
+  },
+  {
+   "label": "Grok and X together",
+   "value": 550,
+   "unit": "M",
+   "note": "people a month",
+   "as_of": "2026-03-31",
+   "src": "rhino-grok"
+  },
+  {
+   "label": "Paying subscribers",
+   "value": 6.3,
+   "unit": "M",
+   "note": "4.4M on X Premium, 1.9M on SuperGrok",
+   "as_of": "2026-03-31",
+   "src": "rhino-grok"
+  },
+  {
+   "label": "Grok Bot",
+   "value": 800,
+   "unit": "K",
+   "note": "paying users a week",
+   "as_of": "2026-10-20",
+   "src": "spcx-q3-call"
+  }
+ ],
+ "models": [
+  {
+   "name": "Grok 1",
+   "date": "2023-11-04",
+   "text": "The first version, built into X. Its code was released in March 2024.",
+   "src": "wiki-spacexai"
+  },
+  {
+   "name": "Grok 1.5",
+   "date": "2024-05-15",
+   "text": "Better reasoning and a longer memory. Out in May 2024.",
+   "src": "wiki-grok"
+  },
+  {
+   "name": "Grok 2",
+   "date": "2024-08-20",
+   "text": "Added image making.",
+   "src": "wiki-grok"
+  },
+  {
+   "name": "Grok 3",
+   "date": "2025-02-17",
+   "text": "Trained with about ten times the computing of Grok 2.",
+   "src": "wiki-grok"
+  },
+  {
+   "name": "Grok 4",
+   "date": "2025-07-09",
+   "text": "Uses tools and searches live.",
+   "src": "wiki-grok"
+  },
+  {
+   "name": "Grok 4 Fast",
+   "date": "2025-09-19",
+   "text": "Close to Grok 4 with about 40% less thinking. Out in September 2025.",
+   "src": "wiki-grok"
+  },
+  {
+   "name": "Grok 4.1",
+   "date": "2025-11-17",
+   "text": "Better reasoning and conversation.",
+   "src": "wiki-grok"
+  },
+  {
+   "name": "Grok 4.20",
+   "date": "2026-03-10",
+   "text": "Faster, with fewer made-up answers. A beta came in February.",
+   "src": "rhino-grok"
+  },
+  {
+   "name": "Grok 4.5",
+   "date": "2026-07-08",
+   "text": "A new 1.5 trillion parameter base, trained with Cursor for coding.",
+   "src": "rhino-grok"
+  },
+  {
+   "name": "Grok 4.6",
+   "date": "2026-08-12",
+   "text": "Five weeks after 4.5.",
+   "src": "rhino-grok"
+  },
+  {
+   "name": "Grok 4.7",
+   "date": "2026-09-21",
+   "text": "The newest model released.",
+   "src": "rhino-grok"
+  }
+ ],
+ "next": [
+  {
+   "name": "Grok 4.8",
+   "when": "This week",
+   "text": "On December 17 Musk said it “releases next week”. 1.7 trillion parameters.",
+   "src": "tn-grok48"
+  },
+  {
+   "name": "Grok 4.9",
+   "when": "January 2027",
+   "text": "Three or four weeks after December 17, Musk said.",
+   "src": "tn-grok48"
+  },
+  {
+   "name": "Grok 5",
+   "when": "No date",
+   "text": "First promised for the end of 2025. On August 4 Musk said before the end of 2026.",
+   "src": "grokmag-5"
+  }
+ ],
+ "colossus": [
+  {
+   "name": "Colossus 1",
+   "where": "Memphis, Tennessee",
+   "gpus": 220000,
+   "status": "active",
+   "text": "The first one, in a former Electrolux factory. Rented to Anthropic.",
+   "src": "elonfacts-colossus"
+  },
+  {
+   "name": "Macrohard",
+   "where": "Colossus 2",
+   "gpus": 330000,
+   "status": "active",
+   "text": "",
+   "src": "dcd-colossus"
+  },
+  {
+   "name": "Macroharder",
+   "where": "Colossus 2",
+   "gpus": 220000,
+   "status": "active",
+   "text": "",
+   "src": "dcd-colossus"
+  },
+  {
+   "name": "Minihard",
+   "where": "Colossus 2",
+   "gpus": 220000,
+   "status": "active",
+   "text": "",
+   "src": "dcd-colossus"
+  },
+  {
+   "name": "Gun Range and Spam",
+   "where": "Southaven, Mississippi",
+   "gpus": 420000,
+   "status": "construction",
+   "text": "Named for a police range and a Hormel warehouse. Musk said both by year end; Epoch AI expects February and March.",
+   "src": "epoch-colossus"
+  }
+ ],
+ "customers": [
+  {
+   "name": "Anthropic",
+   "value": "$1.25B",
+   "note": "a month, to May 2029, for about 325,000 GPUs",
+   "src": "fourweek-compute",
+   "as_of": "2026-10-26"
+  },
+  {
+   "name": "Google",
+   "value": "$920M",
+   "note": "a month",
+   "src": "tc-google",
+   "as_of": "2026-06-05"
+  },
+  {
+   "name": "New GPUs to lease",
+   "value": "$51.3B",
+   "note": "at most, through Apollo",
+   "src": "tn-lease",
+   "as_of": "2026-12-04"
+  }
+ ],
+ "power": [
+  {
+   "date": "2026-11-10",
+   "title": "State board keeps the gas plant permit",
+   "text": "41 turbines, 1.2 gigawatts, in Southaven.",
+   "src": "desmog-colossus"
+  },
+  {
+   "date": "2026-11-06",
+   "title": "A turbine passed its pollution limit",
+   "text": "SpaceX reported it to the state. At worst it was nearly five times the limit.",
+   "src": "desmog-colossus"
+  },
+  {
+   "date": "2026-10-30",
+   "title": "Clean air lawsuit goes ahead",
+   "text": "A judge refused to dismiss the NAACP’s case over turbines run without permits.",
+   "src": "toms-colossus"
+  }
+ ],
+ "terafab": {
+  "as_of": "2026-12-17",
+  "facts": [
+   {
+    "label": "First phase",
+    "value": "$16.8B",
+    "note": "up to $119B if all of it is built"
+   },
+   {
+    "label": "Floor space planned",
+    "value": "100M sq ft",
+    "note": "about ten times Giga Texas"
+   },
+   {
+    "label": "Jobs",
+    "value": "3,000",
+    "note": "in the first phase"
+   },
+   {
+    "label": "The goal",
+    "value": "1 terawatt",
+    "note": "of AI chips a year, no date given"
+   }
+  ],
+  "src": [
+   "electrek-terafab",
+   "electrek-terafab-dec",
+   "wiki-terafab"
+  ],
+  "steps": [
+   {
+    "when": "March 2026",
+    "title": "Announced",
+    "text": "Tesla and SpaceX say they will make their own chips.",
+    "done": true,
+    "src": "wiki-terafab"
+   },
+   {
+    "when": "April 2026",
+    "title": "Intel joins",
+    "text": "Terafab plans to use Intel’s 14A process. Tesla breaks ground on a research fab in Austin.",
+    "done": true,
+    "src": "wiki-terafab"
+   },
+   {
+    "when": "August 2026",
+    "title": "Site picked",
+    "text": "Grimes County, Texas, beside the Gibbons Creek reservoir.",
+    "done": true,
+    "src": "electrek-terafab"
+   },
+   {
+    "when": "December 2026",
+    "title": "Building window opens",
+    "text": "The state agreement runs to the end of 2028. Permits are with the county.",
+    "done": true,
+    "src": "kxxv-terafab"
+   },
+   {
+    "when": "Early 2027",
+    "title": "First chip-printing machine",
+    "text": "An ASML scanner for Austin. It was due by the end of 2026.",
+    "done": false,
+    "src": "electrek-terafab-dec"
+   },
+   {
+    "when": "June 2027",
+    "title": "First test chip",
+    "text": "From the Austin research fab.",
+    "done": false,
+    "src": "gettesla-agm"
+   },
+   {
+    "when": "Late 2028",
+    "title": "Chips in volume",
+    "text": "Musk says he does not know if the dates will hold.",
+    "done": false,
+    "src": "electrek-terafab-dec"
+   }
+  ]
+ },
+ "views": [
+  {
+   "id": "terafab",
+   "name": "Terafab",
+   "title": "Terafab, Grimes County",
+   "text": "The forest beside the reservoir was cleared between March and December.",
+   "before": "2026-03-21",
+   "after": "2026-12-16",
+   "src": "kbtx-terafab",
+   "at": [
+    62,
+    42
+   ]
+  },
+  {
+   "id": "colossus",
+   "name": "Colossus 2",
+   "title": "Colossus 2, Memphis and Southaven",
+   "text": "An empty lot and a retired power plant became data centers and a gas plant.",
+   "before": "2025-03-25",
+   "after": "2026-12-20",
+   "src": "dcd-colossus",
+   "at": [
+    50,
+    40
+   ]
+  },
+  {
+   "id": "gigatexas",
+   "name": "Austin research fab",
+   "title": "Giga Texas, north side",
+   "text": "Tesla is building its research chip fab and an Optimus factory here. New roofs have gone up since March.",
+   "before": "2026-03-21",
+   "after": "2026-12-16",
+   "src": "wiki-terafab",
+   "at": [
+    74,
+    25
+   ]
+  }
+ ],
+ "story": [
+  {
+   "date": "2026-10-04",
+   "title": "Renamed SpaceX Super Intelligence",
+   "text": "Musk said SpaceXAI becomes SpaceXSI.",
+   "src": "nataa-xsi"
+  },
+  {
+   "date": "2026-08-14",
+   "title": "Bought Cursor",
+   "text": "The coding tool, for $60 billion in stock.",
+   "src": "wiki-spacexai"
+  },
+  {
+   "date": "2026-02-02",
+   "title": "Joined SpaceX",
+   "text": "SpaceX bought xAI in an all-stock deal.",
+   "src": "wiki-spacexai"
+  },
+  {
+   "date": "2025-03-28",
+   "title": "Merged with X",
+   "text": "",
+   "src": "wiki-spacexai"
+  },
+  {
+   "date": "2023-07-12",
+   "title": "Announced",
+   "text": "",
+   "src": "wiki-spacexai"
+  }
+ ]
+}

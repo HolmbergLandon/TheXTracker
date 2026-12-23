@@ -4,15 +4,15 @@ let mapLib, baseFiles;
 const loadLib = () => mapLib ??= new Promise((ok, no) => { const c = document.createElement('link'); c.rel = 'stylesheet'; c.href = 'vendor/maplibre-gl.css'; const s = document.createElement('script'); s.src = 'vendor/maplibre-gl.js'; const both = Promise.all([c, s].map(x => new Promise((y, n) => { x.onload = y; x.onerror = n; }))); document.head.prepend(c); document.head.append(s); both.then(ok, no); });
 const loadBase = () => baseFiles ??= Promise.all(['land', 'lakes', 'urban', 'states', 'roads', 'places'].map(f => fetch(`map/${f}.json`).then(r => r.json())));
 const mix = (a, b, t) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, '0')).join('');
-const basePaint = () => { const sea = css('--ground'), land = css('--tile'), line = css('--line'); return { bg: { 'background-color': sea }, land: { 'fill-color': ['match', ['get', 'c'], 'USA', land, mix(land, sea, .55)] }, urban: { 'fill-color': css('--well') }, lakes: { 'fill-color': sea }, states: { 'line-color': mix(line, css('--mute'), .35) }, roads: { 'line-color': ['case', ['==', ['get', 'm'], 1], mix(line, css('--mute'), .5), line] } }; };
+const basePaint = el => { const css = n => getComputedStyle(el).getPropertyValue(n).trim(), sea = css('--ground'), land = css('--tile'), line = css('--line'); return { bg: { 'background-color': sea }, land: { 'fill-color': ['match', ['get', 'c'], 'USA', land, mix(land, sea, .55)] }, urban: { 'fill-color': css('--well') }, lakes: { 'fill-color': sea }, states: { 'line-color': mix(line, css('--mute'), .35) }, roads: { 'line-color': ['case', ['==', ['get', 'm'], 1], mix(line, css('--mute'), .5), line] } }; };
 const roadWidth = ['interpolate', ['linear'], ['zoom'], 5, ['case', ['==', ['get', 'm'], 1], .4, 0], 9, ['case', ['==', ['get', 'm'], 1], 1.8, .9], 13, 4];
 
-async function makeMap(el, bounds) {
+async function makeMap(el, bounds, maxZoom = 13.5) {
   await loadLib(); const [land, lakes, urban, states, roads, places] = await loadBase();
   if (!el.isConnected) return null;
-  const src = d => ({ type: 'geojson', data: d }), p = basePaint();
+  const src = d => ({ type: 'geojson', data: d }), p = basePaint(el);
   const map = new maplibregl.Map({
-    container: el, bounds, fitBoundsOptions: { padding: 24 }, minZoom: 1.5, maxZoom: 13.5, attributionControl: false, cooperativeGestures: true, dragRotate: false, pitchWithRotate: false,
+    container: el, bounds, fitBoundsOptions: { padding: 24 }, minZoom: 1.5, maxZoom, attributionControl: false, cooperativeGestures: true, dragRotate: false, pitchWithRotate: false,
     style: { version: 8, sources: { land: src(land), lakes: src(lakes), urban: src(urban), states: src(states), roads: src(roads) }, layers: [
       { id: 'bg', type: 'background', paint: p.bg },
       { id: 'land', type: 'fill', source: 'land', paint: p.land },
@@ -38,7 +38,7 @@ async function makeMap(el, bounds) {
     });
   }); };
   map.on('move', map.tidy);
-  onTheme.push(() => { const q = basePaint(); for (const [layer, paint] of Object.entries(q)) for (const [k, v] of Object.entries(paint)) map.setPaintProperty(layer, k, v); });
+  onTheme.push(() => { const q = basePaint(el); for (const [layer, paint] of Object.entries(q)) for (const [k, v] of Object.entries(paint)) map.setPaintProperty(layer, k, v); });
   await new Promise(r => map.on('load', r)); map.resize(); map.fitBounds(bounds, { padding: fitPad(), duration: 0 });
   return map;
 }
@@ -150,26 +150,6 @@ function coverageMap(root) {
     // Several matches: the map shows them all and nothing is picked.
     list.fit = names => { const b = new maplibregl.LngLatBounds(); D.robotaxi.cities.filter(c => names.includes(c.name) && c.lat).forEach(c => b.extend([c.lon, c.lat])); map.fitBounds(b, { padding: 70, maxZoom: 7, duration: still ? 0 : 1100 }); };
     list.go = pick; if (list.want != null) pick(list.want); if (list.names) list.fit(list.names);
-  };
-  ready().catch(mapFail(root));
-  return list;
-}
-
-/* Launch sites */
-function sitesMap(root) {
-  const list = listFirst(root, 'site'), start = [[-124.5, 24.8], [-77, 38.5]];
-  const ready = async () => {
-    const map = await makeMap(root.querySelector('.map'), start); if (!map) return;
-    const max = Math.max(1, ...D.launch_sites.map(s => padCount(s.id))), tones = { active: 'blue', idle: 'mute', construction: 'soft' };
-    const pick = id => { const s = D.launch_sites.find(x => x.id === id); s ? map.flyTo({ center: [s.lon, s.lat], zoom: 10.4, duration: still ? 0 : 1300 }) : map.fitBounds(start, { padding: fitPad(), duration: still ? 0 : 1100 }); };
-    // Zoomed out, pads at one site overlap, so one label stands for each place.
-    const place = { Vandenberg: [-120.61, 34.61], Starbase: [-97.157, 25.996], 'Cape Canaveral': [-80.59, 28.57] };
-    for (const [name, [lon, lat]] of Object.entries(place)) { const e = document.createElement('div'); e.className = 'place'; e.textContent = name; e.setAttribute('role', 'presentation'); new maplibregl.Marker({ element: e, anchor: 'bottom', offset: [name === 'Cape Canaveral' ? -34 : name === 'Vandenberg' ? 22 : 0, -20] }).setLngLat([lon, lat]).addTo(map); e.removeAttribute('aria-label'); map.labels.push({ el: e, text: e, max: 8.5 }); }
-    [...D.launch_sites].sort((a, b) => padCount(b.id) - padCount(a.id)).forEach(s => {
-      const n = padCount(s.id), b = spot(map, { name: s.name, label: `${s.name}, ${s.site}, ${plural(n, 'launch', 'launches')} in ${thisYear()}`, lon: s.lon, lat: s.lat, size: 11 + 21 * Math.sqrt(n / max), color: tones[s.status], min: 8.5, side: s.name.endsWith('1') || s.id === 'slc-40' ? 'right' : 'left', onclick: () => list.pick(s.id) });
-      const vis = () => { b.style.display = !n && map.getZoom() < 8.5 ? 'none' : ''; }; map.on('zoom', vis); vis();
-    });
-    map.tidy(); list.go = pick; if (list.want != null) pick(list.want);
   };
   ready().catch(mapFail(root));
   return list;

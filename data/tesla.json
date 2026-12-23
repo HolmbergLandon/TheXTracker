@@ -14,7 +14,13 @@
    "connectors": 70228,
    "operating_income_m": 923,
    "free_cash_flow_m": 146,
-   "src": "tsla-q2-deck"
+   "src": "tsla-q2-deck",
+   "models": {
+    "model_y": 251000,
+    "model_3": 122728,
+    "cybertruck": 4306,
+    "other": 6088
+   }
   },
   {
    "q": "2025-Q3",
@@ -30,7 +36,13 @@
    "connectors": 73817,
    "operating_income_m": 1624,
    "free_cash_flow_m": 3990,
-   "src": "tsla-q2-deck"
+   "src": "tsla-q2-deck",
+   "models": {
+    "model_y": 323000,
+    "model_3": 158166,
+    "cybertruck": 5385,
+    "other": 10548
+   }
   },
   {
    "q": "2025-Q4",
@@ -46,7 +58,13 @@
    "connectors": 77682,
    "operating_income_m": 1409,
    "free_cash_flow_m": 1420,
-   "src": "tsla-q2-deck"
+   "src": "tsla-q2-deck",
+   "models": {
+    "model_y": 273000,
+    "model_3": 133585,
+    "cybertruck": 4140,
+    "other": 7502
+   }
   },
   {
    "q": "2026-Q1",
@@ -62,7 +80,13 @@
    "connectors": 79918,
    "operating_income_m": 941,
    "free_cash_flow_m": 1444,
-   "src": "tsla-q2-deck"
+   "src": "tsla-q2-deck",
+   "models": {
+    "model_y": 242000,
+    "model_3": 99893,
+    "cybertruck": 3519,
+    "other": 12611
+   }
   },
   {
    "q": "2026-Q2",
@@ -78,7 +102,13 @@
    "connectors": 82357,
    "operating_income_m": 398,
    "free_cash_flow_m": -1092,
-   "src": "tsla-q2-deck"
+   "src": "tsla-q2-deck",
+   "models": {
+    "model_y": 335000,
+    "model_3": 132762,
+    "cybertruck": 3744,
+    "other": 8620
+   }
   },
   {
    "q": "2026-Q3",
@@ -94,7 +124,13 @@
    "connectors": 84465,
    "operating_income_m": 718,
    "free_cash_flow_m": 1530,
-   "src": "electrek-q3"
+   "src": "electrek-q3",
+   "models": {
+    "model_y": 343000,
+    "model_3": 135237,
+    "cybertruck": 4323,
+    "other": 3972
+   }
   }
  ],
  "latest": [

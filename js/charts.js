@@ -14,7 +14,7 @@ function chart(id, views, { bare = false, cls = '' } = {}) {
   const keep = UI['chart.' + id] || '0', keepR = UI['range.' + id] || '0', v = views[0];
   charts[id] = { views, tab: 0, range: 0, hot: null, t: still ? 1 : 0 };
   if (bare) return `<figure class="chart bare" data-fig="${id}"><div class="legend" data-legend></div><p data-period></p><svg data-chart="${id}" role="img" tabindex="0"></svg></figure>`;
-  return `<figure class="tile chart ${cls}" data-fig="${id}"><div class="tile-head"><h3 data-title>${esc(v.title)}</h3>${views.length > 1 || v.ranges ? `<div class="ctl">${views.length > 1 ? seg('chart.' + id, 'Measure', views.map((x, i) => [String(i), x.tab]), keep) : ''}${v.ranges ? seg('range.' + id, 'Range', v.ranges.map((x, i) => [String(i), x[0]]), keepR) : ''}</div>` : ''}</div>` +
+  return `<figure class="tile chart ${cls}" data-fig="${id}"${/\bnight\b/.test(cls) ? ' data-theme="dark"' : ''}><div class="tile-head"><h3 data-title>${esc(v.title)}</h3>${views.length > 1 || v.ranges ? `<div class="ctl">${views.length > 1 ? seg('chart.' + id, 'Measure', views.map((x, i) => [String(i), x.tab]), keep) : ''}${v.ranges ? seg('range.' + id, 'Range', v.ranges.map((x, i) => [String(i), x[0]]), keepR) : ''}</div>` : ''}</div>` +
     `<div class="read"><div><b data-big></b><p data-period></p></div>${v.fact ? `<p class="fact">${v.fact}</p>` : ''}</div><div class="legend" data-legend></div><svg data-chart="${id}" role="img" tabindex="0"></svg><p class="note" data-note></p><details><summary>Show the table</summary><div class="scroll" data-table></div></details></figure>`;
 }
 function wireCharts() {
@@ -179,7 +179,7 @@ const milesView = () => {
   const a = milesRows(), end = a.findLast(r => r.c != null).date;
   return { title: 'Total so far', kind: 'lines', total: 'm', calendar: true, live: true, fmt: v => v == null ? '' : num(v), axis: v => v / 1e6 + 'M', rows: a, src: [D.safety_report.src, D.robotaxi_miles.src, ...D.miles_past.readings.map(r => r[2])], ranges: [['All', 0], ['90 days', 90], ['30 days', 30]],
     fact: `<strong>Half of all miles</strong> came in the last ${plural(halfAgo(a), 'day')}.`, note: `Counted miles run to ${shortDay(end)} and cover cars with no safety monitor. After that, Tesla’s counter estimates the total, and Tesla corrects it from time to time.`,
-    series: [{ key: 'c', name: 'Counted', color: 'ink', fill: true }, { key: 'e', name: 'Tesla’s estimate', color: 'ink', dash: true }] };
+    series: [{ key: 'c', name: 'Confirmed count', color: 'cab', fill: true }, { key: 'e', name: 'Tesla’s estimate', color: 'ink', dash: true }] };
 };
 const quarterView = (tab, title, key, q, fmt, color, note) => ({ tab, title, note, kind: 'bars', fmt, series: [{ key, name: tab, color }], rows: q.map(r => ({ ...r, label: qName(r.q) })) });
 const segmentView = (q, series, src, note) => ({ title: 'Revenue by segment', note, kind: 'bars', fmt: usd, src, series, rows: q.map(r => ({ ...r, label: qName(r.q) })) });

@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 const dir = new URL('../data/', import.meta.url), bad = [], D = {};
 const err = (w, m) => bad.push(`${w}: ${m}`);
-for (const f of ['meta', 'sources', 'updates', 'stocks', 'tesla', 'spacex', 'robotaxi', 'launches', 'filings', 'companies', 'starship_fleet', 'falcon_fleet', 'launch_sites', 'launch_history', 'robotaxi_coverage', 'coverage_history', 'robotaxi_miles', 'miles_past', 'scale', 'safety_report', 'tesla_cities', 'promises', '../img/photos.json']) {
+for (const f of ['meta', 'sources', 'updates', 'stocks', 'tesla', 'spacex', 'robotaxi', 'launches', 'filings', 'companies', 'starship_fleet', 'falcon_fleet', 'launch_sites', 'spacex_sites', 'launch_history', 'launch_years', 'robotaxi_coverage', 'coverage_history', 'robotaxi_miles', 'miles_past', 'scale', 'xai', 'safety_report', 'tesla_cities', 'promises', '../img/photos.json']) {
   try { D[f.replace(/^.*\/|\.\w+$/g, '')] = JSON.parse(readFileSync(new URL(/\.\w+$/.test(f) ? f : f + '.json', dir), 'utf8')); } catch (e) { err(f, e.message); }
 }
 if (!bad.length) {
@@ -10,7 +10,7 @@ if (!bad.length) {
   const isDate = d => /^\d{4}-\d\d-\d\d$/.test(d) && !isNaN(new Date(d));
   const src = (w, id) => D.sources[id] || err(w, `unknown source "${id}"`);
   const past = (w, d) => isDate(d) ? d > today && err(w, `date in the future: ${d}`) : err(w, `bad date "${d}"`);
-  const numOrNull = (w, o, ks) => ks.forEach(k => o[k] === null || Number.isFinite(o[k]) || err(w, `${k} must be a number or null`));
+  const numOrNull = (w, o, ks) => ks.forEach(k => k === 'models' || o[k] === null || Number.isFinite(o[k]) || err(w, `${k} must be a number or null`));
   const text = (w, o, ks) => ks.forEach(k => typeof o[k] === 'string' && o[k].trim() || err(w, `${k} is empty`));
   const oneOf = (w, v, l) => l.includes(v) || err(w, `"${v}" is not one of ${l.join(', ')}`);
   const sorted = (w, a, dir) => a.every((x, i) => !i || (dir > 0 ? a[i - 1] <= x : a[i - 1] >= x)) || err(w, dir > 0 ? 'must be oldest first' : 'must be newest first');
@@ -59,6 +59,20 @@ function checkMore() {
   const B = D.falcon_fleet; past('falcon_fleet', B.as_of); src('falcon_fleet', B.src); uniq('falcon_fleet', B.boosters.map(b => b.id));
   B.boosters.forEach(b => { b.flights >= b.landings && b.landings >= 0 || err(b.id, 'landings cannot exceed flights'); if (b.last_flight) past(b.id, b.last_flight); });
   D.launch_sites.forEach(s => { spot(s.id, s); oneOf(s.id, s.status, ['active', 'idle', 'construction']); past(s.id, s.as_of); src(s.id, s.src); });
+  const X = D.spacex_sites; uniq('spacex_sites', [...X.areas, ...X.places, ...D.launch_sites].map(x => x.id));
+  [...X.areas, ...X.places].forEach(x => { const w = 'spacex_sites ' + x.id; spot(w, x); oneOf(w, x.status, ['active', 'construction', 'planned', 'idle']); past(w, x.as_of); src(w, x.src); x.text?.trim() || err(w, 'text is empty'); });
+  X.places.forEach(p => { oneOf(p.id, p.kind, ['launch', 'build', 'test']); oneOf(p.id, p.area, X.areas.map(a => a.id)); });
+  D.launch_sites.forEach(s => Object.values(X.pads).flat().includes(s.id) || err('spacex_sites.pads', `pad ${s.id} is in launch_sites.json but not on the map`));
+  F.vehicles.forEach(v => { if (v.location && !X.places.some(p => p.match?.includes(v.location))) err(v.id, `location "${v.location}" matches no place in spacex_sites.json, so it is missing from the map`); });
+  const YC = D.launch_years; src('launch_years', YC.src); for (let y = 2006; y < D.launches.counts.year; y++) { const a = YC.years[y]; if (!a && !D.launch_history.rows.some(r => r[0].startsWith(y))) err('launch_years', `${y} is missing`); if (a && (a.length !== 12 || a.some(n => !(n >= 0)))) err('launch_years', `${y} needs 12 monthly counts`); }
+  D.tesla.quarters.forEach(q => { if (q.models && ['model_y', 'model_3', 'cybertruck', 'other'].reduce((t, k) => t + q.models[k], 0) !== q.deliveries) err('tesla ' + q.q, 'models do not add up to deliveries'); });
+  const A = D.xai; past('xai', A.as_of);
+  A.quarters.forEach(q => { ['compute_gw', 'capex_m', 'operating_m'].forEach(k => q[k] === null || Number.isFinite(q[k]) || err('xai ' + q.q, `${k} must be a number or null`)); src('xai ' + q.q, q.src); });
+  [...A.users, ...A.customers].forEach(x => { past('xai ' + (x.label || x.name), x.as_of); src('xai', x.src); });
+  [...A.models, ...A.power, ...A.story].forEach(x => { past('xai ' + (x.name || x.title), x.date); src('xai', x.src); });
+  const inOrder = (w, a) => a.every((x, i) => !i || a[i - 1].date <= x.date) || err(w, 'dates are out of order'); inOrder('xai.models', A.models); inOrder('xai.power', [...A.power].reverse()); inOrder('xai.story', [...A.story].reverse());
+  A.colossus.forEach(c => { oneOf('xai ' + c.name, c.status, ['active', 'construction', 'planned']); c.gpus > 0 || err('xai ' + c.name, 'needs gpus'); src('xai', c.src); });
+  [...A.next, ...A.terafab.steps, ...A.views].forEach(x => { x.text?.trim() || err('xai ' + (x.name || x.title), 'text is empty'); src('xai', x.src); }); A.terafab.src.forEach(x => src('xai', x));
   const H = D.launch_history, pads = D.launch_sites.map(s => s.id); past('launch_history', H.as_of); src('launch_history', H.src);
   H.rows.forEach((r, i) => { const w = `launch_history.rows[${i}]`; past(w, r[0]); oneOf(w, r[1], ['Falcon 9', 'Falcon Heavy', 'Starship']); oneOf(w, r[2], pads); oneOf(w, r[3], ['success', 'failure', 'partial']); r[4] || err(w, 'mission is empty'); if (i && H.rows[i - 1][0] > r[0]) err(w, 'must be oldest first'); });
   if (String(D.launches.counts.year) !== H.as_of.slice(0, 4)) err('launch_history', 'as_of year and launches.json counts.year must change together');

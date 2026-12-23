@@ -3,7 +3,8 @@
 /* A route looks like #starship-b22: a page, then an item on it. */
 const GROUPS = {
   tesla: [['tesla', 'Overview', 'Tesla'], ['robotaxi', 'Robotaxi']],
-  spacex: [['spacex', 'Overview', 'SpaceX'], ['launches', 'Launches'], ['starship', 'Starship'], ['falcon', 'Falcon'], ['sites', 'Launch sites']],
+  spacex: [['spacex', 'Overview', 'SpaceX'], ['launches', 'Launches'], ['starship', 'Starship'], ['falcon', 'Falcon'], ['sites', 'Map', 'SpaceX map']],
+  xai: [['xai', 'xAI', 'xAI and Terafab']],
   money: [['stocks', 'Stocks'], ['filings', 'Filings']],
   promises: [['promises', 'Promises']], companies: [['companies', 'Companies']]
 };

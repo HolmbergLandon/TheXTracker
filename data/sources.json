@@ -303,5 +303,153 @@
   "name": "Flight Atlas",
   "url": "https://www.flightatlas.org/history/2026/statistics",
   "kind": "tracker"
+ },
+ "wiki-la": {
+  "name": "Wikipedia, Starbase Louisiana",
+  "url": "https://en.wikipedia.org/wiki/SpaceX_Starbase,_Louisiana"
+ },
+ "news337": {
+  "name": "337.news",
+  "url": "https://337.news/spacex-pecan-island-permit-comment-deadline-december-15-16/"
+ },
+ "wiki-starbase": {
+  "name": "Wikipedia, Starbase",
+  "url": "https://en.wikipedia.org/wiki/SpaceX_Starbase"
+ },
+ "wiki-facilities": {
+  "name": "Wikipedia, SpaceX facilities",
+  "url": "https://en.wikipedia.org/wiki/SpaceX_facilities"
+ },
+ "toms-gigasat": {
+  "name": "Tom’s Hardware",
+  "url": "https://www.tomshardware.com/tech-industry/big-tech/spacex-unveils-11-million-square-foot-gigasat-factory-a-new-manufacturing-facility-for-space-based-data-centers-aims-for-1-gw-year-of-space-ai-compute-by-late-2027-from-its-satellites"
+ },
+ "cox-q3": {
+  "name": "Cox Automotive",
+  "url": "https://www.coxautoinc.com/wp-content/uploads/2026/10/Q3-2026-Kelley-Blue-Book-EV-Sales-Report-updated-as-of-10-13-26.pdf"
+ },
+ "electrek-models": {
+  "name": "Electrek, other models",
+  "url": "https://electrek.co/2026/10/07/tesla-other-models-deliveries-crash-cybertruck-sales/"
+ },
+ "evwire-q1": {
+  "name": "EVwire, from CleanTechnica",
+  "url": "https://evwire.com/p/global-ev-sales-q1-2026-tesla-model-y-and-model-3-still-lead"
+ },
+ "driveca-models": {
+  "name": "Drive Tesla, from CleanTechnica",
+  "url": "https://driveteslacanada.ca/news/tesla-model-y-global-ev-sales-2026-august/"
+ },
+ "evelectree-2025": {
+  "name": "EVelectree, from CleanTechnica",
+  "url": "https://evelectree.com/blog-details/120/tesla-model-y-dominates-global-ev-sales-in-2025-cleantechnica-unveils-top-20-rankings"
+ },
+ "eia-home": {
+  "name": "U.S. Energy Information Administration",
+  "url": "https://www.eia.gov/tools/FAQs/faq.php?id=97&t=3"
+ },
+ "geekwire-redmond": {
+  "name": "GeekWire",
+  "url": "https://www.geekwire.com/2026/spacex-is-churning-out-70-starlink-satellites-a-week-in-redmond-and-other-tidbits-from-its-ipo-filing/"
+ },
+ "gagadget-39": {
+  "name": "gagadget",
+  "url": "https://gagadget.com/en/723268-spacex-hits-100-falcon-9-launches-in-2026-and-one-booster-is-closing-in-on-the-space-shuttles-record/"
+ },
+ "wiki-terafab": {
+  "name": "Wikipedia, Terafab",
+  "url": "https://en.wikipedia.org/wiki/Terafab"
+ },
+ "electrek-terafab": {
+  "name": "Electrek",
+  "url": "https://electrek.co/2026/08/06/tesla-spacex-terafab-grimes-county-16-8-billion/"
+ },
+ "electrek-terafab-dec": {
+  "name": "Electrek",
+  "url": "https://electrek.co/2026/12/02/tesla-spacex-terafab-merger-delay-asml-intel/"
+ },
+ "kxxv-terafab": {
+  "name": "KXXV",
+  "url": "https://www.kxxv.com/news/local-news/in-your-neighborhood/grimes-county/spacex-terafab-breaks-ground-in-grimes-county-as-construction-permits-advance-for-major-project"
+ },
+ "kbtx-terafab": {
+  "name": "KBTX",
+  "url": "https://www.kbtx.com/2026/12/17/new-satellite-images-reveal-terafab-development-amid-new-gibbons-creek-transmission-station-plans/"
+ },
+ "gettesla-agm": {
+  "name": "GetTesla",
+  "url": "https://gettesla.com/articles/tesla-annual-meeting-2026-recap-hw3-fsd-transfers-robotaxi-cities-and-votes"
+ },
+ "spcx-q3-call": {
+  "name": "SpaceX Q3 2026 call",
+  "url": "https://www.fool.com/earnings/call-transcripts/2026/10/20/spacex-spcx-q3-2026-earnings-call-transcript/"
+ },
+ "spcx-q3-analysis": {
+  "name": "sec-api.io, from SpaceX filings",
+  "url": "https://sec-api.io/insights/financial-analysis-of-spacex-spcx-q3-2026-earnings"
+ },
+ "fourweek-si": {
+  "name": "FourWeekMBA, from the 10-Q",
+  "url": "https://fourweekmba.com/ai-spacexs-ai-unit-took-84-of-capex-as-its-sales-rose-9-3x/"
+ },
+ "fourweek-compute": {
+  "name": "FourWeekMBA, from the 10-Q",
+  "url": "https://fourweekmba.com/ai-how-spacexs-ai-compute-strategy-works-from-1-7-gw-to-orbit/"
+ },
+ "rhino-grok": {
+  "name": "RhinoRank, from SpaceX filings",
+  "url": "https://www.rhinorank.io/blog/grok-ai-stats/"
+ },
+ "grokmag-5": {
+  "name": "GrokMag",
+  "url": "https://grokmag.com/grok-5/"
+ },
+ "wiki-grok": {
+  "name": "Wikipedia, Grok",
+  "url": "https://en.wikipedia.org/wiki/Grok_(chatbot)"
+ },
+ "wiki-spacexai": {
+  "name": "Wikipedia, SpaceXAI",
+  "url": "https://en.wikipedia.org/wiki/SpaceXAI"
+ },
+ "tn-grok48": {
+  "name": "Tesla North",
+  "url": "https://teslanorth.com/2026/12/17/musk-grok-4-8-grok-4-9-release-timeline/"
+ },
+ "tn-lease": {
+  "name": "Tesla North",
+  "url": "https://teslanorth.com/2026/12/04/spacex-apollo-51-billion-ai-hardware-lease/"
+ },
+ "dcd-colossus": {
+  "name": "Data Center Dynamics",
+  "url": "https://datacenterdynamics.com/en/news/spacexai-launching-two-additional-data-center-campuses-in-mississippi-to-further-expand-colossus-2"
+ },
+ "epoch-colossus": {
+  "name": "Epoch AI",
+  "url": "https://epoch.ai/data/ai-data-centers/directory/colossus-2"
+ },
+ "elonfacts-colossus": {
+  "name": "ElonFacts, from SpaceX and Anthropic",
+  "url": "https://elonfacts.org/facilities/colossus-memphis"
+ },
+ "tc-google": {
+  "name": "TechCrunch",
+  "url": "https://techcrunch.com/2026/06/05/google-will-pay-spacex-920m-per-month-for-compute/"
+ },
+ "desmog-colossus": {
+  "name": "DeSmog",
+  "url": "https://www.desmog.com/2026/12/14/elon-musk-spacexsi-air-pollution-violations-colossus2-ai-data-center/"
+ },
+ "toms-colossus": {
+  "name": "Tom’s Hardware",
+  "url": "https://www.tomshardware.com/tech-industry/data-centers/spacex-loses-bid-to-dismiss-lawsuit-over-xai-data-center-pollution-judge-rules-mississippi-gas-turbines-are-not-exempt-from-the-clean-air-act"
+ },
+ "nataa-xsi": {
+  "name": "Not a Tesla App",
+  "url": "https://www.notateslaapp.com/news/4770/musk-spacexai-will-be-renamed-spacexsi-dropping-ai"
+ },
+ "copernicus": {
+  "name": "Copernicus Sentinel-2",
+  "url": "https://dataspace.copernicus.eu/"
  }
 }

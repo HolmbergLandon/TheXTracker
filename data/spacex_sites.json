@@ -1,0 +1,333 @@
+{
+ "areas": [
+  {
+   "id": "starbase",
+   "name": "Starbase",
+   "where": "South Texas",
+   "status": "active",
+   "text": "SpaceX’s headquarters. Starship is built, tested, launched and caught here.",
+   "lon": -97.19,
+   "lat": 25.98,
+   "zoom": 12.4,
+   "photo": {
+    "file": "img/sat/starbase.webp",
+    "box": [
+     -97.285,
+     25.925,
+     -97.125,
+     26.02
+    ],
+    "date": "2026-12-21"
+   },
+   "src": "wiki-starbase",
+   "as_of": "2026-12-14"
+  },
+  {
+   "id": "florida",
+   "name": "Florida",
+   "where": "Cape Canaveral and Kennedy Space Center",
+   "status": "active",
+   "text": "Falcon and crew flights leave from here, and Starship is moving in.",
+   "lon": -80.62,
+   "lat": 28.56,
+   "zoom": 11.2,
+   "photo": {
+    "file": "img/sat/cape.webp",
+    "box": [
+     -80.73,
+     28.43,
+     -80.51,
+     28.66
+    ],
+    "date": "2026-12-07"
+   },
+   "src": "wiki-facilities",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "vandenberg",
+   "name": "Vandenberg",
+   "where": "California",
+   "status": "active",
+   "text": "The West Coast pads, for orbits that pass over the poles.",
+   "lon": -120.615,
+   "lat": 34.607,
+   "zoom": 11.8,
+   "photo": {
+    "file": "img/sat/vandenberg.webp",
+    "box": [
+     -120.67,
+     34.545,
+     -120.55,
+     34.66
+    ],
+    "date": "2026-12-08"
+   },
+   "src": "wiki-facilities",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "louisiana",
+   "name": "Starbase Louisiana",
+   "where": "Pecan Island",
+   "status": "planned",
+   "text": "A proposed Starship port on about 125,000 acres of marsh: five launch complexes with two towers each. Building could start in 2027, with a first launch in 2029. The state’s coastal permit is on hold.",
+   "lon": -92.4531,
+   "lat": 29.6467,
+   "zoom": 10.3,
+   "photo": {
+    "file": "img/sat/louisiana.webp",
+    "box": [
+     -92.65,
+     29.52,
+     -92.25,
+     29.76
+    ],
+    "date": "2026-12-15"
+   },
+   "src": "news337",
+   "as_of": "2026-12-22"
+  },
+  {
+   "id": "mcgregor",
+   "name": "McGregor",
+   "where": "Central Texas",
+   "status": "active",
+   "text": "Every Merlin and Raptor engine is test-fired here, about seven firings a day.",
+   "lon": -97.4617,
+   "lat": 31.396,
+   "zoom": 12.6,
+   "photo": {
+    "file": "img/sat/mcgregor.webp",
+    "box": [
+     -97.52,
+     31.36,
+     -97.41,
+     31.44
+    ],
+    "date": "2026-12-16"
+   },
+   "src": "wiki-facilities",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "bastrop",
+   "name": "Bastrop",
+   "where": "Near Austin, Texas",
+   "status": "construction",
+   "text": "Starlink hardware is made here. A planned Gigasat factory of 11 million square feet would add AI satellites, with output starting in 2027.",
+   "lon": -97.408,
+   "lat": 30.157,
+   "zoom": 12.6,
+   "photo": {
+    "file": "img/sat/bastrop.webp",
+    "box": [
+     -97.45,
+     30.12,
+     -97.35,
+     30.21
+    ],
+    "date": "2026-12-16"
+   },
+   "src": "toms-gigasat",
+   "as_of": "2026-10-26"
+  },
+  {
+   "id": "hawthorne",
+   "name": "Hawthorne",
+   "where": "Los Angeles, California",
+   "status": "active",
+   "text": "Builds Falcon rockets and Dragon capsules, and houses mission control.",
+   "lon": -118.328,
+   "lat": 33.9207,
+   "zoom": 13.2,
+   "photo": {
+    "file": "img/sat/hawthorne.webp",
+    "box": [
+     -118.36,
+     33.9,
+     -118.3,
+     33.94
+    ],
+    "date": "2026-10-24"
+   },
+   "src": "spacex-wiki",
+   "as_of": "2026-12-21"
+  },
+  {
+   "id": "redmond",
+   "name": "Redmond",
+   "where": "Near Seattle, Washington",
+   "status": "active",
+   "text": "Starlink satellites are built here, about 70 a week according to SpaceX’s prospectus.",
+   "lon": -122.033,
+   "lat": 47.6937,
+   "zoom": 13,
+   "photo": {
+    "file": "img/sat/redmond.webp",
+    "box": [
+     -122.08,
+     47.65,
+     -121.98,
+     47.72
+    ],
+    "date": "2026-09-16"
+   },
+   "src": "geekwire-redmond",
+   "as_of": "2026-12-23"
+  }
+ ],
+ "places": [
+  {
+   "id": "starfactory",
+   "area": "starbase",
+   "name": "Starfactory",
+   "kind": "build",
+   "status": "active",
+   "text": "Where ships and boosters start out as steel rings and nose cones.",
+   "lon": -97.1859,
+   "lat": 25.9879,
+   "src": "wiki-starbase",
+   "as_of": "2026-12-14",
+   "match": [
+    "Starfactory, Starbase"
+   ]
+  },
+  {
+   "id": "mega-bays",
+   "area": "starbase",
+   "name": "Mega Bays 1 and 2",
+   "kind": "build",
+   "status": "active",
+   "text": "Boosters are stacked and get their engines in Mega Bay 1, ships in Mega Bay 2.",
+   "lon": -97.1885,
+   "lat": 25.9866,
+   "src": "wiki-starbase",
+   "as_of": "2026-12-14",
+   "match": [
+    "Mega Bay 1, Starbase",
+    "Mega Bay 2, Starbase"
+   ]
+  },
+  {
+   "id": "gigabay",
+   "area": "starbase",
+   "name": "Gigabay",
+   "kind": "build",
+   "status": "active",
+   "text": "The newest and tallest assembly hall, built to work on many vehicles at once.",
+   "lon": -97.1875,
+   "lat": 25.9857,
+   "src": "starshipdesk",
+   "as_of": "2026-12-23",
+   "match": [
+    "Gigabay, Starbase"
+   ]
+  },
+  {
+   "id": "masseys",
+   "area": "starbase",
+   "name": "Massey’s test site",
+   "kind": "test",
+   "status": "active",
+   "text": "Vehicles are filled with supercold propellant here, and ships fire their engines.",
+   "lon": -97.2499,
+   "lat": 25.9505,
+   "src": "wiki-starbase",
+   "as_of": "2026-12-14",
+   "match": [
+    "Massey’s test site, Starbase"
+   ]
+  },
+  {
+   "id": "gigabay-florida",
+   "area": "florida",
+   "name": "Gigabay Florida",
+   "kind": "build",
+   "status": "active",
+   "text": "Starship’s assembly hall at Roberts Road, Kennedy Space Center.",
+   "lon": -80.6651,
+   "lat": 28.5454,
+   "src": "starshipdesk",
+   "as_of": "2026-12-23",
+   "match": [
+    "Gigabay, Florida"
+   ]
+  },
+  {
+   "id": "mcgregor-stands",
+   "area": "mcgregor",
+   "name": "Engine test stands",
+   "kind": "test",
+   "status": "active",
+   "text": "Merlin and Raptor engines fire here before they fly.",
+   "lon": -97.4617,
+   "lat": 31.396,
+   "src": "wiki-facilities",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "bastrop-factory",
+   "area": "bastrop",
+   "name": "Bastrop factory",
+   "kind": "build",
+   "status": "active",
+   "text": "Makes Starlink terminals and is growing into satellites and solar cells.",
+   "lon": -97.409,
+   "lat": 30.1556,
+   "src": "toms-gigasat",
+   "as_of": "2026-10-26"
+  },
+  {
+   "id": "hawthorne-factory",
+   "area": "hawthorne",
+   "name": "Hawthorne factory",
+   "kind": "build",
+   "status": "active",
+   "text": "Falcon rockets, Dragon capsules and mission control.",
+   "lon": -118.328,
+   "lat": 33.9207,
+   "src": "spacex-wiki",
+   "as_of": "2026-12-21"
+  },
+  {
+   "id": "louisiana-port",
+   "area": "louisiana",
+   "name": "Proposed Starship port",
+   "kind": "launch",
+   "status": "planned",
+   "text": "No pad positions have been published, so this marks the general area.",
+   "lon": -92.4531,
+   "lat": 29.6467,
+   "src": "wiki-la",
+   "as_of": "2026-12-07"
+  },
+  {
+   "id": "redmond-factory",
+   "area": "redmond",
+   "name": "Redmond factory",
+   "kind": "build",
+   "status": "active",
+   "text": "Starlink satellites.",
+   "lon": -122.033,
+   "lat": 47.6937,
+   "src": "geekwire-redmond",
+   "as_of": "2026-12-23"
+  }
+ ],
+ "pads": {
+  "starbase": [
+   "starbase-2",
+   "starbase-1"
+  ],
+  "florida": [
+   "slc-40",
+   "lc-39a",
+   "slc-37"
+  ],
+  "vandenberg": [
+   "slc-4e",
+   "slc-6"
+  ]
+ }
+}
