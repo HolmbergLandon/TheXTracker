@@ -20,6 +20,9 @@ if (!bad.length) {
 
   if (isNaN(new Date(D.meta.updated))) err('meta', 'bad updated time');
   text('meta.headline', D.meta.headline ?? {}, ['title', 'text']); src('meta.headline', D.meta.headline?.src);
+  const home = JSON.parse(readFileSync(new URL('../img/home.json', import.meta.url)));
+  if (!home[D.meta.headline?.theme]) err('meta.headline', `theme must be one of ${Object.keys(home).join(', ')}`);
+  for (const [k, h] of Object.entries(home)) if (!D.photos[h.photo]) err('img/home.json ' + k, 'photo is not in photos.json');
   for (const [k, s] of Object.entries(D.sources)) { /^https:\/\//.test(s.url) || err('sources.' + k, 'url must be https'); text('sources.' + k, s, ['name']); }
   D.updates.forEach((u, i) => { const w = `updates[${i}]`; past(w, u.date); text(w, u, ['title', 'text']); src(w, u.src); oneOf(w, u.topic, ['tesla', 'spacex', 'robotaxi', 'launch', 'filing', 'other']); });
   sorted('updates', D.updates.map(u => u.date), -1);

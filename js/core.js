@@ -1,6 +1,6 @@
 'use strict';
 // Shared data and text helpers. Everything from data/ goes through esc() before it reaches the page.
-const D = {}, IMG = {};
+const D = {}, IMG = {}, HOME = {};
 const main = document.getElementById('main'), tip = document.getElementById('tip');
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const safe = u => /^https:\/\//.test(u || '') ? esc(u) : '#';

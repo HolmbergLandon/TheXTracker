@@ -14,7 +14,7 @@ The site is static HTML/CSS/JS. Everything that changes lives in `data/*.json`; 
 ## Files
 | File | Top level | Refresh |
 |---|---|---|
-| `meta.json` | `{schema:1, updated:"UTC time of last run", headline:{title, text, src}, notes}`. The headline is the lead story on the home page | every run |
+| `meta.json` | `{schema:1, updated:"UTC time of last run", headline:{title, text, src, theme}, notes}`. The headline is the lead story on the home page. `theme` picks the photo behind it and must be a name in `img/home.json`, where `use` says when each one fits; use `general` in any doubt | every run |
 | `sources.json` | `{ "<id>": {name, url, kind:"primary"\|"press"\|"tracker"\|"reference"} }` | when a new source is used |
 | `updates.json` | array, newest first: `{date, topic, title, text, src}`; topic is `tesla`,`spacex`,`robotaxi`,`launch`,`filing`,`other`. For an X post, add `post_url` and write our own one-line summary, never the post's text | every run, keep 60 |
 | `stocks.json` | `{TSLA:{...}, SPCX:{...}}`, each `{name, exchange, close, prev_close, as_of, src, market_cap, market_cap_as_of, market_cap_src, note}`. No stored price history: the price charts are an embedded TradingView widget | each trading day |

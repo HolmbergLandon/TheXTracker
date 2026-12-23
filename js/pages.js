@@ -14,6 +14,8 @@ const versusChart = () => {
   const view = (tab, title, key) => ({ tab, title, sub: 'n/a means we have no sourced figure for that quarter. A figure with a minus sign is a loss.', kind: 'bars', group: true, fmt: usd, src, rows: all.map(q => ({ label: qName(q), t: a.find(r => r.q === q)?.[key], s: b.find(r => r.q === q)?.[key] })), series: [{ key: 't', name: 'Tesla', color: 'white' }, { key: 's', name: 'SpaceX', color: 'gold' }] });
   return chart('versus', [view('Revenue', 'Revenue by quarter', 'revenue_m'), view('Profit', 'Net income by quarter', 'net_income_m')]);
 };
+// The daily update names a theme for the headline; img/home.json turns it into one of a few checked photos.
+const homePhoto = () => (HOME[D.meta.headline.theme] || HOME.general).photo;
 const calLink = l => { const z = d => d.toISOString().replace(/[-:]|\.\d+/g, ''), t = new Date(l.net); return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(l.mission + ' launch')}&dates=${z(t)}/${z(new Date(+t + 36e5))}&location=${encodeURIComponent(l.site)}&details=${encodeURIComponent(l.vehicle + '. Launch times often slip.')}`; };
 const covered = () => D.robotaxi_coverage.features.reduce((a, f) => a + f.properties.area_sq_mi, 0);
 const driverless = () => D.robotaxi.cities.filter(c => c.status === 'driverless');
@@ -65,13 +67,13 @@ function showVehicle(id, quiet) {
 const panel = (k, title, text, href, label, nums, art) => `<section class="hero full">${art || photo(k, 'loading="lazy"')}<div class="say"><h2>${title}</h2><p>${text}</p><a class="btn" href="${href}">${label}</a></div>${nums}<p class="cap">${credit(k)}</p></section>`;
 const VIEWS = {
   home() {
-    const h = D.meta.headline, n = nextLaunch(), f = D.robotaxi.fleet_history.at(-1), v = D.starship_fleet.vehicles, st = s => v.filter(x => x.stage === s).length, c = D.launches.counts;
-    return hero('catch', esc(h.title), esc(h.text), { cls: 'full home', extra: '<p class="acts"><a class="btn solid" href="#starship">Explore Starship</a><a class="btn" href="#robotaxi">Explore Robotaxi</a></p>', cap: `${credit('catch')}. News: ${cite(h.src)}`, nums: strip([n ? ['Next launch', `<span data-left>${left(n)}</span>`, esc(n.mission), '#launches'] : null, ['Robotaxis in Texas', num(f.total), 'registered', '#robotaxi'], quote('TSLA'), quote('SPCX')]) }) +
+    const h = D.meta.headline, k = homePhoto(), n = nextLaunch(), f = D.robotaxi.fleet_history.at(-1), v = D.starship_fleet.vehicles, st = s => v.filter(x => x.stage === s).length, c = D.launches.counts;
+    return hero(k, esc(h.title), esc(h.text), { cls: 'full home', extra: '<p class="acts"><a class="btn solid" href="#starship">Explore Starship</a><a class="btn" href="#robotaxi">Explore Robotaxi</a></p>', cap: `File photo: ${credit(k)}. News: ${cite(h.src)}`, nums: strip([n ? ['Next launch', `<span data-left>${left(n)}</span>`, esc(n.mission), '#launches'] : null, ['Robotaxis in Texas', num(f.total), 'registered', '#robotaxi'], quote('TSLA'), quote('SPCX')]) }) +
       `<section class="hero full stagebg"><div class="say mid"><p class="over">Miles driven autonomously</p><div class="count" data-miles>${num(milesNow())}</div></div>${car()}<p class="center"><a class="btn" href="#robotaxi">See the coverage map</a></p>${strip([['Per minute', '+' + num(pace().minute), 'miles'], ['Per day', '+' + num(pace().day), 'miles'], ['Driverless areas', driverless().length, `${num(Math.round(coveredBy(driverless())))} square miles`], ['Cybercabs in Texas', num(f.cybercab), 'registered']])}<p class="cap">Counter is an estimate from ${cite('tesla-robotaxi')}. ${credit('cybercab')}, background removed.</p></section>` +
       band(head('What’s new', `<div id="nfilter">${seg('Topic', [['all', 'All'], ...[...new Set(D.updates.map(u => u.topic))].map(t => [t, TOPIC[t]])], 'all')}</div>`) + '<div id="nout"></div>') +
       panel('b24', 'Every Starship, stage by stage', 'From first parts to flown and caught.', '#starship', 'Open the fleet', strip([['Building', st('building')], ['Stacked', st('stacked')], ['Testing', st('testing')], ['Recovered', st('recovered')]])) +
       band(head('By the numbers') + `<div class="two">${fleetChart()}${paceChart()}</div>`) +
-      panel('streak', n ? `<span class="nw">${esc(n.mission)}</span>` : 'Launch schedule', n ? `Next launch. ${esc(n.vehicle)} from ${esc(n.site)}, ${when(n)}.</p><div class="clock" data-clock></div><p>` : 'No dated launch right now.', '#launches', 'See the schedule', strip(upcoming().filter(l => l !== n).slice(0, 4).map(l => [launchDate(l), esc(l.mission), esc(l.vehicle), '#launches'])));
+      panel(k === 'streak' ? 'falcon-landing' : 'streak', n ? `<span class="nw">${esc(n.mission)}</span>` : 'Launch schedule', n ? `Next launch. ${esc(n.vehicle)} from ${esc(n.site)}, ${when(n)}.</p><div class="clock" data-clock></div><p>` : 'No dated launch right now.', '#launches', 'See the schedule', strip(upcoming().filter(l => l !== n).slice(0, 4).map(l => [launchDate(l), esc(l.mission), esc(l.vehicle), '#launches'])));
   },
   tesla() {
     const t = D.tesla, q = t.quarters, v = quarterView, last = lastOf(q);
@@ -139,10 +141,10 @@ const VIEWS = {
 
 // Page behavior, run after each view is on screen.
 const onSeg = (id, fn) => { const box = document.getElementById(id); box.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; press(box, b.dataset.v); fn(b.dataset.v); }); };
-const LEAD = { launch: 'liftoff', spacex: 'approach', robotaxi: 'cybercab-front', tesla: 'cybercab-front' };
+const LEAD = { launch: ['liftoff', 'approach'], spacex: ['approach'], robotaxi: ['cybercab-front'], tesla: ['cybercab-front'] };
 const WIRE = {
   home() {
-    let all = false, topic = 'all'; const out = document.getElementById('nout'), go = () => { const a = D.updates.filter(u => topic === 'all' || u.topic === topic), n = all ? a.length : 6; out.innerHTML = `<div class="cards news">${a.slice(0, n).map((u, i) => { const k = !i && topic === 'all' && LEAD[u.topic]; return `<article class="card panel${k ? ' lead' : ''}">${k ? photo(k) : ''}<p class="src"><span class="tag">${TOPIC[u.topic]}</span>${rowDay(u.date)}</p><h3>${headline(u)}</h3><p>${esc(u.text)}</p>${cite(u.src)}${k ? `<p class="src file">File photo: ${credit(k)}</p>` : ''}</article>`; }).join('')}</div>${a.length > n ? `<p class="center"><button type="button" class="btn">Show all ${a.length}</button></p>` : ''}`; const b = out.querySelector('button'); if (b) b.onclick = () => { all = true; go(); out.querySelectorAll('.card')[6]?.querySelector('a')?.focus(); }; };
+    let all = false, topic = 'all'; const out = document.getElementById('nout'), go = () => { const a = D.updates.filter(u => topic === 'all' || u.topic === topic), n = all ? a.length : 6; out.innerHTML = `<div class="cards news">${a.slice(0, n).map((u, i) => { const k = !i && topic === 'all' && LEAD[u.topic]?.find(p => p !== homePhoto()); return `<article class="card panel${k ? ' lead' : ''}">${k ? photo(k) : ''}<p class="src"><span class="tag">${TOPIC[u.topic]}</span>${rowDay(u.date)}</p><h3>${headline(u)}</h3><p>${esc(u.text)}</p>${cite(u.src)}${k ? `<p class="src file">File photo: ${credit(k)}</p>` : ''}</article>`; }).join('')}</div>${a.length > n ? `<p class="center"><button type="button" class="btn">Show all ${a.length}</button></p>` : ''}`; const b = out.querySelector('button'); if (b) b.onclick = () => { all = true; go(); out.querySelectorAll('.card')[6]?.querySelector('a')?.focus(); }; };
     onSeg('nfilter', t => { topic = t; go(); }); go();
   },
   starship(arg) {
@@ -223,7 +225,7 @@ document.addEventListener('scroll', e => { if (e.target.classList?.contains('seg
 addEventListener('scroll', () => document.body.classList.toggle('moved', scrollY > 30), { passive: true });
 const FILES = ['meta', 'sources', 'updates', 'stocks', 'tesla', 'spacex', 'robotaxi', 'launches', 'filings', 'companies', 'starship_fleet', 'falcon_fleet', 'launch_sites', 'launch_history', 'robotaxi_coverage', 'robotaxi_miles', 'safety_report', 'tesla_cities'];
 const get = async p => { const r = await fetch(p, { cache: 'no-cache' }); if (!r.ok) throw new Error(p); return r.json(); };
-Promise.all([get('img/photos.json').then(p => Object.assign(IMG, p)), ...FILES.map(async f => { D[f] = await get(`data/${f}.json`); })]).then(() => {
+Promise.all([get('img/photos.json').then(p => Object.assign(IMG, p)), get('img/home.json').then(p => Object.assign(HOME, p)), ...FILES.map(async f => { D[f] = await get(`data/${f}.json`); })]).then(() => {
   document.getElementById('stamp').textContent = `Data last updated ${new Date(D.meta.updated).toLocaleString('en-US', { dateStyle: 'long', timeStyle: 'short' })}.`;
   addEventListener('hashchange', show); show();
   setInterval(tick, 1000); tick();

@@ -1,0 +1,9 @@
+{
+ "starship-catch": {"photo": "catch", "use": "A Starship booster or ship was caught, or returned to its launch site"},
+ "starship-flight": {"photo": "liftoff", "use": "Any other Starship flight: a launch, a date, a result, a flight licence"},
+ "starship-ground": {"photo": "ship-bay", "use": "Starship work on the ground: building, testing, pads, factories"},
+ "falcon-launch": {"photo": "streak", "use": "A Falcon 9 or Falcon Heavy launch or its payload, including Starlink and crew flights"},
+ "falcon-landing": {"photo": "falcon-landing", "use": "A Falcon booster landing or reuse record"},
+ "tesla": {"photo": "cybercab-front", "use": "Robotaxi, Cybercab, FSD and other Tesla vehicle news"},
+ "general": {"photo": "orbit", "use": "Everything else: earnings, stock, filings, lawsuits, xAI, Neuralink, The Boring Company, or any doubt"}
+}

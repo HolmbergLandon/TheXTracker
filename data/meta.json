@@ -4,7 +4,8 @@
  "headline": {
   "title": "Both halves of Starship came back",
   "text": "Flight 16 reached orbit with 24 Starlink V3 satellites. The tower then caught the booster and the ship.",
-  "src": "teslarati-16"
+  "src": "teslarati-16",
+  "theme": "starship-catch"
  },
  "notes": "First version, seeded by hand."
 }
