@@ -14,6 +14,8 @@ const route = () => { let h = location.hash.slice(1); try { h = decodeURICompone
 function drawNav() {
   const [v] = route(), group = Object.keys(GROUPS).find(g => GROUPS[g].some(p => p[0] === v)) || (v === 'home' ? 'home' : ''), list = GROUPS[group] || [], bar = document.getElementById('pages');
   document.querySelectorAll('[data-group]').forEach(a => a.dataset.group === group ? a.setAttribute('aria-current', list.length > 1 && v !== a.hash.slice(1) ? 'true' : 'page') : a.removeAttribute('aria-current'));
+  // Pages the phone bar has no place for are under Menu.
+  const menuButton = document.getElementById('open-menu'); if (menuButton) ['home', 'tesla', 'spacex', 'money'].includes(group) ? menuButton.removeAttribute('aria-current') : menuButton.setAttribute('aria-current', 'true');
   bar.hidden = list.length < 2;
   bar.innerHTML = list.length < 2 ? '' : `<div class="wrap">${list.map(([id, name]) => `<a href="#${id}" ${id === v ? 'aria-current="page"' : ''}>${name}</a>`).join('')}</div>`;
   document.title = v === 'home' ? 'TheXTracker' : `${pageName(v)} | TheXTracker`;
