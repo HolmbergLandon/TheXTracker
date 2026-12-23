@@ -52,7 +52,7 @@ async function coverageMap(root) {
   };
   D.robotaxi.cities.filter(c => c.lat).forEach(c => {
     const b = document.createElement('button'), i = document.createElement('i'); b.className = 'spot'; b.type = 'button';
-    const on = c.status !== 'announced', s = on ? 11 : 8; i.style.width = i.style.height = s + 'px'; b.style.setProperty('--c', on ? (c.status === 'safety-driver' ? '#8ea6c4' : '#e3bd72') : '#8d8d94'); b.append(i, c.name); b.onclick = () => pick(c.name);
+    const on = c.status !== 'announced', s = on ? 11 : 8; i.style.width = i.style.height = s + 'px'; b.style.setProperty('--c', on ? (c.status === 'safety-driver' ? '#8ea6c4' : '#e3bd72') : '#8d8d94'); const t = document.createElement('span'); t.textContent = c.name; if (c.name === 'Austin') t.style.transform = 'translateY(-7px)'; b.append(i, t); b.onclick = () => pick(c.name);
     const west = ['Fort Worth', 'San Antonio', 'Tampa'].includes(c.name); if (west) b.style.flexDirection = 'row-reverse';
     spots.push(b); new maplibregl.Marker({ element: b, anchor: west ? 'right' : 'left', offset: [west ? s / 2 : -s / 2, 0] }).setLngLat([c.lon, c.lat]).addTo(map);
   });
