@@ -238,7 +238,8 @@ polyline{fill:none;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.
 
 /* Starship */
 #viewer figure{display:flex;flex-direction:column}#viewer .frame{position:relative;flex:none;aspect-ratio:auto;height:560px;border-radius:0}.posted,.has-post .stand{display:none}.has-post .posted{display:inline}#viewer .frame>img{position:absolute;inset:0}#viewer figcaption{margin:0;padding:12px var(--pad)}
-.post{display:none}.has-post .post{position:relative;display:grid;align-items:start;justify-items:center;height:100%;overflow:auto;padding:8px 16px;background:var(--well)}.has-post .frame>img{display:none}
+/* X only finishes loading a post that is laid out, so it waits see-through on top of the photo, never display:none */
+.post{position:absolute;inset:0;display:grid;align-items:start;justify-items:center;overflow:auto;padding:8px 16px;opacity:0;pointer-events:none}.has-post .post{opacity:1;pointer-events:auto;background:var(--well)}.has-post .frame>img{display:none}
 .info{display:flex;flex-direction:column;gap:18px;padding:var(--pad)}.info .tile-head p{color:var(--soft)}.id{font-size:72px;font-weight:500;letter-spacing:-.05em;line-height:.95;margin-bottom:8px}.info .steps{margin-bottom:-10px}
 .ends{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--soft)}.info .ends{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.ends .now{color:var(--ink);font-weight:600}
 .tile-head+.said{margin:8px 0 18px}.said{font-size:18px;line-height:1.45;text-wrap:pretty}
