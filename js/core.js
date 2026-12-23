@@ -122,7 +122,6 @@ function wireSeg(key, fn) {
   press(box, v, false); segSize.observe(box); fn(v);
   box.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; UI[key] = b.dataset.v; press(box, b.dataset.v); fn(b.dataset.v); });
 }
-const setSeg = (key, v) => main.querySelector(`[data-seg="${CSS.escape(key)}"] [data-v="${CSS.escape(v)}"]`)?.click();
 
 // How many slips of the finger lie between two words (a letter missing, added, wrong or swapped). Stops counting past max.
 function slips(a, b, max) {

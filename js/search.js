@@ -50,7 +50,7 @@ function search(q) {
   return said === tidy(q) ? { hits } : { hits: match(said), said };
 }
 function drawResults() {
-  const q = searchBox.querySelector('input').value, list = searchBox.querySelector('[role=listbox]'); r = search(q); found = r.hits; picked = 0;
+  const q = searchBox.querySelector('input').value, list = searchBox.querySelector('[role=listbox]'); const r = search(q); found = r.hits; picked = 0;
   list.innerHTML = found.map((x, i) => `<a role="option" id="r${i}" href="${esc(x.href)}" tabindex="-1" aria-selected="${!i}"><span><b>${esc(x.title)}</b><small>${esc(x.sub)}</small></span><em>${esc(x.kind)}</em></a>`).join('');
   searchBox.querySelector('[role=status]').textContent = q.trim() ? found.length ? `${r.said ? `Showing “${r.said}”. ` : ''}${plural(found.length, 'result')}${found.length === 40 ? ', the best ones first' : ''}` : 'Nothing found. Try a ship, a mission, a city or a company.' : 'Pages';
   mark();

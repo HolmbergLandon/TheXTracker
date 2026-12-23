@@ -180,7 +180,7 @@ function meant(q, names) { const max = q.length < 4 ? 0 : q.length < 8 ? 1 : 2, 
 function findCity(text) {
   const asked = plain(text); if (!asked) return { all: true };
   let q = cityWords(text); const near = !NICK[asked] && !D.robotaxi.cities.some(c => plain(c.name).includes(q)) && meant(q, [...D.robotaxi.cities.map(c => c.name), ...Object.values(STATES)]); if (near && !BIG.some(b => plain(b[0]).startsWith(q))) q = plain(near);
-  const cities = D.robotaxi.cities, st = !NICK[asked] && Object.entries(STATES).find(([k, v]) => v.toLowerCase() === q || k.toLowerCase() === q);
+  const cities = D.robotaxi.cities, st = !NICK[asked] && Object.entries(STATES).find(([k, v]) => v.toLowerCase() === q || k.toLowerCase() === q || q.length > 2 && v.toLowerCase().startsWith(q) && !D.robotaxi.cities.some(c => plain(c.name).startsWith(q)));
   if (st) { const hits = cities.filter(c => c.state === st[0]); return hits.length ? { hits, say: `${plural(hits.filter(c => c.status !== 'announced').length, 'area')} running in ${st[1]}${hits.some(c => c.status === 'announced') ? `, ${hits.filter(c => c.status === 'announced').length} announced` : ''}.` } : { hits, say: `Nothing in ${st[1]} yet.` }; }
   const hits = cities.filter(c => plain(c.name).includes(q));
   if (hits.length) { const exact = hits.filter(c => plain(c.name) === q); return { hits: exact.length ? exact : hits }; }
