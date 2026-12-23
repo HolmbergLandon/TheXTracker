@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 const dir = new URL('../data/', import.meta.url), bad = [], D = {};
 const err = (w, m) => bad.push(`${w}: ${m}`);
-for (const f of ['meta', 'sources', 'updates', 'stocks', 'tesla', 'spacex', 'robotaxi', 'launches', 'filings', 'companies', 'starship_fleet', 'falcon_fleet', 'launch_sites', 'launch_history', 'robotaxi_coverage', 'robotaxi_miles', 'safety_report', 'tesla_cities', '../img/photos.json']) {
+for (const f of ['meta', 'sources', 'updates', 'stocks', 'tesla', 'spacex', 'robotaxi', 'launches', 'filings', 'companies', 'starship_fleet', 'falcon_fleet', 'launch_sites', 'launch_history', 'robotaxi_coverage', 'coverage_history', 'robotaxi_miles', 'safety_report', 'tesla_cities', 'promises', '../img/photos.json']) {
   try { D[f.replace(/^.*\/|\.\w+$/g, '')] = JSON.parse(readFileSync(new URL(/\.\w+$/.test(f) ? f : f + '.json', dir), 'utf8')); } catch (e) { err(f, e.message); }
 }
 if (!bad.length) {
@@ -65,6 +65,19 @@ function checkMore() {
   D.robotaxi.cities.forEach(c => spot('city ' + c.name, c));
   D.robotaxi_coverage.features.forEach(f => { const p = f.properties, w = 'coverage ' + p.city; D.robotaxi.cities.some(c => c.name === p.city) || err(w, 'no such city in robotaxi.json'); oneOf(w, p.shape, ['outline']); past(w, p.as_of); src(w, p.src); oneOf(w, f.geometry.type, ['Polygon', 'MultiPolygon']); if (!(p.area_sq_mi > 0)) err(w, 'area_sq_mi must be above zero'); });
   uniq('coverage', D.robotaxi_coverage.features.map(f => f.properties.city));
+  const G = D.coverage_history.features;
+  G.forEach((f, i) => { const p = f.properties, w = `coverage_history ${p.city} ${p.added}`, before = G[i - 1]?.properties; past(w, p.added); oneOf(w, p.date_kind, ['announced', 'recorded']); oneOf(w, f.geometry.type, ['Polygon', 'MultiPolygon']); if (before?.city === p.city && before.added >= p.added) err(w, 'must be oldest first'); });
+  D.robotaxi_coverage.features.forEach(({ properties: p }) => { const last = G.findLast(f => f.properties.city === p.city)?.properties; if (last?.area_sq_mi !== p.area_sq_mi) err('coverage_history ' + p.city, 'newest area must match robotaxi_coverage.json, so run tools/update_coverage.py'); });
+  const P = D.promises, isDay = d => /^\d{4}-\d\d-\d\d$/.test(d) && !isNaN(new Date(d)); past('promises', P.as_of); uniq('promises', P.items.map(p => p.id));
+  P.items.forEach(p => {
+    const w = 'promise ' + p.id; for (const k of ['company', 'title', 'text', 'target_text']) p[k]?.trim() || err(w, `${k} is empty`);
+    if (p.title.length > 60) err(w, 'title is over 60 characters'); if (p.text.length > 110) err(w, 'text is over 110 characters');
+    oneOf(w, p.state, ['open', 'on-time', 'late', 'missed']); past(w, p.as_of); /^https:\/\//.test(p.src?.url) && p.src.name || err(w, 'src needs a name and an https url');
+    if (p.target && !isDay(p.target)) err(w, `bad target "${p.target}"`); if (p.said_src) { past(w, p.said); /^https:\/\//.test(p.said_src.url) && p.said_src.name || err(w, 'said_src needs a name and an https url'); }
+    if (p.state === 'open') return oneOf(w, p.stage, ['planned', 'testing', 'review', 'construction', 'ramping']);
+    p.quote && p.said_src && p.target || err(w, 'a settled item needs quote, said_src and target');
+    if (p.state === 'missed') { if (p.done) err(w, 'missed items have no done date'); if (p.target > today) err(w, 'the target has not passed yet'); } else { past(w, p.done); if (p.done > p.target !== (p.state === 'late')) err(w, `done ${p.done} and target ${p.target} do not match "${p.state}"`); }
+  });
   const M = D.robotaxi_miles, spans = ['minute', 'hour', 'day', 'week', 'month', 'year'], T = D.tesla_cities, S = D.safety_report;
   M.miles > 0 || err('robotaxi_miles', 'miles must be above zero'); src('robotaxi_miles', M.src); past('robotaxi_miles', M.read_at?.slice(0, 10)); M.pace || M.tesla_pace || err('robotaxi_miles', 'needs pace or tesla_pace');
   for (const k of ['pace', 'tesla_pace']) if (M[k]) spans.forEach(u => M[k][u] >= 0 || err('robotaxi_miles.' + k, `${u} is missing`));

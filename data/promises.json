@@ -1,0 +1,956 @@
+{
+ "as_of": "2026-12-23",
+ "items": [
+  {
+   "id": "falcon-heavy",
+   "company": "SpaceX",
+   "title": "First Falcon Heavy launch",
+   "quote": "then a launch sometime in 2013.",
+   "said": "2011-04-05",
+   "target": "2013-12-31",
+   "target_text": "2013",
+   "state": "late",
+   "done": "2018-02-06",
+   "text": "It launched in February 2018 and sent a Tesla Roadster past Mars’s orbit.",
+   "said_src": {
+    "name": "Video",
+    "url": "https://www.youtube.com/watch?v=DtoADdSry6g&t=1273s"
+   },
+   "src": {
+    "name": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Falcon_Heavy_test_flight"
+   },
+   "as_of": "2018-02-06"
+  },
+  {
+   "id": "astronauts",
+   "company": "SpaceX",
+   "title": "First astronauts to orbit",
+   "quote": "I think we’ll probably put our first man in space in about three years.",
+   "said": "2011-04-22",
+   "target": "2014-04-22",
+   "target_text": "April 2014",
+   "state": "late",
+   "done": "2020-05-30",
+   "text": "Two NASA astronauts rode a Crew Dragon to the space station.",
+   "said_src": {
+    "name": "Video",
+    "url": "https://www.youtube.com/watch?v=IiPJsI8pl8Q"
+   },
+   "src": {
+    "name": "NASA",
+    "url": "https://www.nasa.gov/news-release/nasa-astronauts-launch-from-america-in-historic-test-flight-of-spacex-crew-dragon/"
+   },
+   "as_of": "2020-05-30"
+  },
+  {
+   "id": "falcon-landing",
+   "company": "SpaceX",
+   "title": "Landing a Falcon 9",
+   "quote": "I think within the next year we’ll be able to land the rocket intact",
+   "said": "2015-11-06",
+   "target": "2016-11-06",
+   "target_text": "November 2016",
+   "state": "on-time",
+   "done": "2015-12-21",
+   "text": "It took six weeks. A booster landed at Cape Canaveral in December 2015.",
+   "said_src": {
+    "name": "Video",
+    "url": "https://www.youtube.com/watch?v=qsIbGKosY1E&t=2580s"
+   },
+   "src": {
+    "name": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Falcon_9_flight_20"
+   },
+   "as_of": "2015-12-21"
+  },
+  {
+   "id": "24-hours",
+   "company": "SpaceX",
+   "title": "Flying one booster twice in 24 hours",
+   "quote": "probably by next year, where the Falcon 9 booster can be re-flown within 24 hours",
+   "said": "2017-07-19",
+   "target": "2018-12-31",
+   "target_text": "2018",
+   "state": "missed",
+   "done": null,
+   "text": "The fastest turnaround on record is about nine days, set in March 2025.",
+   "said_src": {
+    "name": "Video",
+    "url": "https://www.youtube.com/watch?v=Jv5LjA62Uw8&t=261s"
+   },
+   "src": {
+    "name": "Spaceflight Now",
+    "url": "https://spaceflightnow.com/2025/03/20/live-coverage-spacex-to-launch-reconnaissance-satellites-for-the-nro-on-falcon-9-rocket-from-vandenberg/"
+   },
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "red-dragon",
+   "company": "SpaceX",
+   "title": "A Dragon capsule to Mars",
+   "quote": "Planning to send Dragon to Mars as soon as 2018.",
+   "said": "2016-04-27",
+   "target": "2018-12-31",
+   "target_text": "2018",
+   "state": "missed",
+   "done": null,
+   "text": "SpaceX dropped the mission to work on what became Starship.",
+   "said_src": {
+    "name": "Post on X",
+    "url": "https://x.com/elonmusk/status/725364699303301120"
+   },
+   "src": {
+    "name": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/SpaceX_Mars_colonization_program"
+   },
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "starship-orbit",
+   "company": "SpaceX",
+   "title": "Starship in orbit",
+   "quote": "I think we want to try to reach orbit in less than six months.",
+   "said": "2019-09-28",
+   "target": "2020-03-28",
+   "target_text": "March 2020",
+   "state": "late",
+   "done": "2026-09-28",
+   "text": "Flight 14 reached orbit, seven years to the day after the prediction.",
+   "said_src": {
+    "name": "Video",
+    "url": "https://www.youtube.com/watch?v=sOpMrVnjYeY"
+   },
+   "src": {
+    "name": "SpacePolicyOnline",
+    "url": "https://spacepolicyonline.com/news/starship-achieves-orbit-for-the-first-time/"
+   },
+   "as_of": "2026-09-28"
+  },
+  {
+   "id": "booster-catch",
+   "company": "SpaceX",
+   "title": "Catching a Starship booster",
+   "quote": "the odds of actually catching the booster with the tower probably like 80, 90% this year",
+   "said": "2024-04-04",
+   "target": "2024-12-31",
+   "target_text": "2024",
+   "state": "on-time",
+   "done": "2024-10-13",
+   "text": "The launch tower caught it on the first try, on Flight 5.",
+   "said_src": {
+    "name": "Video",
+    "url": "https://www.youtube.com/watch?v=tdUX3ypDVwI&t=690s"
+   },
+   "src": {
+    "name": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Starship_flight_test_5"
+   },
+   "as_of": "2024-10-13"
+  },
+  {
+   "id": "ship-catch",
+   "company": "SpaceX",
+   "title": "Catching the Starship upper stage",
+   "quote": "if we get lucky, we might catch the ship towards the end of next year",
+   "said": "2023-10-05",
+   "target": "2024-12-31",
+   "target_text": "2024",
+   "state": "late",
+   "done": "2026-11-13",
+   "text": "The tower caught Ship 42 on Flight 15.",
+   "said_src": {
+    "name": "Video",
+    "url": "https://www.youtube.com/watch?v=z0Hrz_Kv2L8&t=266s"
+   },
+   "src": {
+    "name": "CBS News",
+    "url": "https://www.cbsnews.com/news/spacex-catch-starship-rocket/"
+   },
+   "as_of": "2026-11-13"
+  },
+  {
+   "id": "flight-15",
+   "company": "SpaceX",
+   "title": "Starship Flight 15",
+   "quote": "Probably launches a little bit before Thanksgiving is my guess.",
+   "said": "2026-10-10",
+   "target": "2026-11-25",
+   "target_text": "Thanksgiving 2026",
+   "state": "on-time",
+   "done": "2026-11-13",
+   "text": "It flew 13 days before Thanksgiving, and the ship was caught.",
+   "said_src": {
+    "name": "Video",
+    "url": "https://www.youtube.com/watch?v=tUHHZsN7tPM"
+   },
+   "src": {
+    "name": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Starship_flight_15"
+   },
+   "as_of": "2026-11-13"
+  },
+  {
+   "id": "million-robotaxis",
+   "company": "Tesla",
+   "title": "A million robotaxis",
+   "quote": "we’ll have over a million robotaxis on the road",
+   "said": "2019-04-22",
+   "target": "2020-12-31",
+   "target_text": "2020",
+   "state": "missed",
+   "done": null,
+   "text": "Texas, Tesla’s main robotaxi state, had 2,446 registered in December 2026.",
+   "said_src": {
+    "name": "Video",
+    "url": "https://www.youtube.com/watch?v=Ucp0TTmvqOE"
+   },
+   "src": {
+    "name": "Texas DMV registry, Tesla Robotaxi",
+    "url": "https://txmccs.txdmv.gov/truckstop/companies/81edcff1-8a6e-4ed0-be1f-60668515e223/automated-motor-vehicles"
+   },
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "half-us",
+   "company": "Tesla",
+   "title": "Robotaxis for half of the US",
+   "quote": "autonomous ride hailing in probably half the population of the U.S. by the end of the year",
+   "said": "2025-07-23",
+   "target": "2025-12-31",
+   "target_text": "2025",
+   "state": "missed",
+   "done": null,
+   "text": "At the end of 2025 it ran in two areas, Austin and the San Francisco Bay Area.",
+   "said_src": {
+    "name": "Earnings call",
+    "url": "https://www.fool.com/earnings/call-transcripts/2025/07/23/tesla-tsla-q2-2025-earnings-call-transcript/"
+   },
+   "src": {
+    "name": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Tesla_Robotaxi"
+   },
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "cybercab",
+   "company": "Tesla",
+   "title": "Building the Cybercab",
+   "quote": "before 2027, let me put it that way",
+   "said": "2024-10-10",
+   "target": "2026-12-31",
+   "target_text": "End of 2026",
+   "state": "on-time",
+   "done": "2026-02-17",
+   "text": "The first one left the line in February 2026. Steady production began in April.",
+   "said_src": {
+    "name": "Video",
+    "url": "https://www.youtube.com/watch?v=6v6dbxPlsXs"
+   },
+   "src": {
+    "name": "Electrek",
+    "url": "https://electrek.co/2026/04/23/tesla-cybercab-production-starts-no-nhtsa-2500-vehicle-cap/"
+   },
+   "as_of": "2026-02-17"
+  },
+  {
+   "id": "fsd-europe",
+   "company": "Tesla",
+   "title": "Full Self-Driving in Europe",
+   "quote": "FSD Beta should be available in Europe for LHD this summer",
+   "said": "2022-03-29",
+   "target": "2022-09-22",
+   "target_text": "Summer 2022",
+   "state": "late",
+   "done": "2026-04-10",
+   "text": "The Netherlands gave the first approval, for the supervised version.",
+   "said_src": {
+    "name": "Post on X",
+    "url": "https://x.com/elonmusk/status/1508890304287592450"
+   },
+   "src": {
+    "name": "Dutch vehicle authority",
+    "url": "https://www.rdw.nl/en/news/2026/rdw-explanation-of-european-type-approval-tesla-with-provisional-validity-in-the-netherlands"
+   },
+   "as_of": "2026-04-10"
+  },
+  {
+   "id": "cybertruck",
+   "company": "Tesla",
+   "title": "Cybertruck in volume",
+   "quote": "I expect volume production to be in 2022.",
+   "said": "2021-01-27",
+   "target": "2022-12-31",
+   "target_text": "2022",
+   "state": "late",
+   "done": "2023-11-30",
+   "text": "The first trucks reached customers in November 2023.",
+   "said_src": {
+    "name": "Earnings call",
+    "url": "https://www.fool.com/earnings/call-transcripts/2021/01/27/tesla-tsla-q4-2020-earnings-call-transcript/"
+   },
+   "src": {
+    "name": "Electrek",
+    "url": "https://electrek.co/2023/11/30/tesla-cybertruck-range-pricing-deliveries/"
+   },
+   "as_of": "2023-11-30"
+  },
+  {
+   "id": "semi",
+   "company": "Tesla",
+   "title": "The Tesla Semi",
+   "quote": "Production begins 2019.",
+   "said": "2017-11-16",
+   "target": "2019-12-31",
+   "target_text": "2019",
+   "state": "late",
+   "done": "2022-12-01",
+   "text": "PepsiCo got the first trucks in December 2022.",
+   "said_src": {
+    "name": "CNBC",
+    "url": "https://www.cnbc.com/2017/11/16/tesla-semi-truck-has-a-500-mile-range-ceo-elon-musk-reveals.html"
+   },
+   "src": {
+    "name": "Reuters",
+    "url": "https://www.reuters.com/business/autos-transportation/musk-delivers-first-tesla-semi-trucks-2022-12-02/"
+   },
+   "as_of": "2022-12-01"
+  },
+  {
+   "id": "25k-car",
+   "company": "Tesla",
+   "title": "A $25,000 self-driving Tesla",
+   "quote": "About 3 years from now, we’re confident we can make a very compelling $25,000 electric vehicle that’s also fully autonomous.",
+   "said": "2020-09-22",
+   "target": "2023-09-22",
+   "target_text": "September 2023",
+   "state": "missed",
+   "done": null,
+   "text": "No car at that price had arrived three years later.",
+   "said_src": {
+    "name": "Video",
+    "url": "https://www.youtube.com/watch?v=l6T9xIeZTds"
+   },
+   "src": {
+    "name": "Teslarati",
+    "url": "https://www.teslarati.com/elon-musk-confirms-tesla-cybercab-pricing-consumer-release-date/"
+   },
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "optimus-prototype",
+   "company": "Tesla",
+   "title": "An Optimus prototype",
+   "quote": "we’ll probably have a prototype next year that looks like this.",
+   "said": "2021-08-19",
+   "target": "2022-12-31",
+   "target_text": "2022",
+   "state": "on-time",
+   "done": "2022-09-30",
+   "text": "Two early robots appeared on stage in September 2022.",
+   "said_src": {
+    "name": "Video",
+    "url": "https://www.youtube.com/watch?v=j0z4FweCy4M"
+   },
+   "src": {
+    "name": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Optimus_(robot)"
+   },
+   "as_of": "2022-09-30"
+  },
+  {
+   "id": "optimus-1000",
+   "company": "Tesla",
+   "title": "1,000 Optimus robots at work",
+   "quote": "next year we’ll have over 1,000, maybe a few thousand, Optimus robots working at Tesla.",
+   "said": "2024-06-13",
+   "target": "2025-12-31",
+   "target_text": "2025",
+   "state": "missed",
+   "done": null,
+   "text": "Production in Fremont only started in 2026.",
+   "said_src": {
+    "name": "Video",
+    "url": "https://www.youtube.com/watch?v=remZ1KMR_Z4"
+   },
+   "src": {
+    "name": "Drive Tesla",
+    "url": "https://driveteslacanada.ca/news/tesla-optimus-production-fremont-20000-week/"
+   },
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "neuralink",
+   "company": "Neuralink",
+   "title": "First brain implant in a person",
+   "quote": "We hope to have this aspirationally in a human patient before the end of next year.",
+   "said": "2019-07-16",
+   "target": "2020-12-31",
+   "target_text": "2020",
+   "state": "late",
+   "done": "2024-01-28",
+   "text": "Noland Arbaugh received the first implant in January 2024.",
+   "said_src": {
+    "name": "Video",
+    "url": "https://www.youtube.com/watch?v=lA77zsJ31nA"
+   },
+   "src": {
+    "name": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Neuralink"
+   },
+   "as_of": "2024-01-28"
+  },
+  {
+   "id": "vegas-loop",
+   "company": "Boring Company",
+   "title": "The first Las Vegas tunnel",
+   "quote": "Aiming to finish by end of year.",
+   "said": "2019-05-22",
+   "target": "2019-12-31",
+   "target_text": "2019",
+   "state": "late",
+   "done": "2021-06-07",
+   "text": "Digging ended in May 2020. It took its first convention riders in June 2021.",
+   "said_src": {
+    "name": "Post on X",
+    "url": "https://x.com/elonmusk/status/1131373357922865152"
+   },
+   "src": {
+    "name": "Las Vegas Review-Journal",
+    "url": "https://www.reviewjournal.com/business/conventions/world-of-concrete/boring-co-s-underground-loop-begins-moving-customers-in-las-vegas-2373190/"
+   },
+   "as_of": "2021-06-07"
+  },
+  {
+   "id": "chicago",
+   "company": "Boring Company",
+   "title": "A tunnel to Chicago’s O’Hare airport",
+   "quote": "I would say it’s very unlikely to be more than three years.",
+   "said": "2018-06-14",
+   "target": "2021-06-14",
+   "target_text": "June 2021",
+   "state": "missed",
+   "done": null,
+   "text": "Never started. The city dropped the plan.",
+   "said_src": {
+    "name": "Video",
+    "url": "https://www.youtube.com/watch?v=ise2EKRUWGc"
+   },
+   "src": {
+    "name": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Chicago_Express_Loop"
+   },
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "cybercab-sales",
+   "company": "Tesla",
+   "title": "First Cybercabs sold",
+   "quote": "We are just going to sell a few Cybercabs this month.",
+   "said": "2026-12-03",
+   "target": "2026-12-31",
+   "target_text": "December 2026",
+   "state": "open",
+   "stage": "ramping",
+   "done": null,
+   "text": "A few this month, then more during 2027.",
+   "said_src": {
+    "name": "Video",
+    "url": "https://www.youtube.com/watch?v=HuN0vGI3xok&t=4161s"
+   },
+   "src": {
+    "name": "Not a Tesla App",
+    "url": "https://www.notateslaapp.com/news/5131/2026-tesla-shareholder-meeting-recap-optimus-fsd-cybercab-more"
+   },
+   "as_of": "2026-12-03"
+  },
+  {
+   "id": "dozen-states",
+   "company": "Tesla",
+   "title": "Robotaxis in a dozen states",
+   "quote": "a dozen or so states by the end of this year",
+   "said": "2026-04-22",
+   "target": "2026-12-31",
+   "target_text": "End of 2026",
+   "state": "open",
+   "stage": "ramping",
+   "done": null,
+   "text": "Running in three states so far: Texas, Florida and California, where a safety driver is on board.",
+   "said_src": {
+    "name": "Earnings call",
+    "url": "https://stockanalysis.com/stocks/tsla/transcripts/547944-q1-2026/"
+   },
+   "src": {
+    "name": "AVWhere",
+    "url": "https://avwhere.com/operators/tesla/"
+   },
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "blindsight",
+   "company": "Neuralink",
+   "title": "Blindsight, an implant to restore sight",
+   "quote": "Aiming to restore (limited) sight to the completely blind next year",
+   "said": "2025-09-04",
+   "target": "2026-12-31",
+   "target_text": "End of 2026",
+   "state": "open",
+   "stage": "review",
+   "done": null,
+   "text": "Musk says it is ready for a first patient and waiting for FDA approval.",
+   "said_src": {
+    "name": "Post on X",
+    "url": "https://x.com/elonmusk/status/1963646030936932737"
+   },
+   "src": {
+    "name": "Tesla North",
+    "url": "https://teslanorth.com/2026/12/22/neuralink-blindsight-first-human-implant-fda-musk/"
+   },
+   "as_of": "2026-12-22"
+  },
+  {
+   "id": "grok-5",
+   "company": "xAI",
+   "title": "Grok 5",
+   "quote": "And then with GROK 5, which should be out before the end of this year",
+   "said": "2026-08-04",
+   "target": "2026-12-31",
+   "target_text": "End of 2026",
+   "state": "open",
+   "stage": "testing",
+   "done": null,
+   "text": "Not released yet. The first target was the end of 2025.",
+   "said_src": {
+    "name": "Video",
+    "url": "https://www.youtube.com/watch?v=rz7B8fgY06c&t=488s"
+   },
+   "src": {
+    "name": "twoweeks.lol",
+    "url": "https://twoweeks.lol/predictions/grok-5-release/"
+   },
+   "as_of": "2026-12-22"
+  },
+  {
+   "id": "starship-florida",
+   "company": "SpaceX",
+   "title": "First Starship launch from Florida",
+   "quote": "Starship launches from Cape Canaveral for the first time next month",
+   "said": "2026-12-07",
+   "target": "2027-01-31",
+   "target_text": "January 2027",
+   "state": "open",
+   "stage": "review",
+   "done": null,
+   "text": "A booster is at pad 39A. SpaceX still needs an FAA licence.",
+   "said_src": {
+    "name": "Post on X",
+    "url": "https://x.com/elonmusk/status/2130100684318290370"
+   },
+   "src": {
+    "name": "Tech Insider",
+    "url": "https://tech-insider.org/spacex-starship-florida-launch-date-2026/"
+   },
+   "as_of": "2026-12-22"
+  },
+  {
+   "id": "fsd-eu",
+   "company": "Tesla",
+   "title": "Assisted driving across the EU",
+   "quote": null,
+   "said": null,
+   "target": null,
+   "target_text": "No date yet",
+   "state": "open",
+   "stage": "review",
+   "done": null,
+   "text": "EU countries voted yes on December 15. The Commission still has to publish it.",
+   "said_src": null,
+   "src": {
+    "name": "Electrek",
+    "url": "https://electrek.co/2026/12/15/tesla-assisted-driving-fsd-eu-approval-vote/"
+   },
+   "as_of": "2026-12-15"
+  },
+  {
+   "id": "refuel",
+   "company": "SpaceX",
+   "title": "Refueling one Starship from another in orbit",
+   "quote": null,
+   "said": null,
+   "target": "2027-03-31",
+   "target_text": "Early 2027",
+   "state": "open",
+   "stage": "planned",
+   "done": null,
+   "text": "NASA’s schedule puts the test in the first quarter. Moon landings depend on it.",
+   "said_src": null,
+   "src": {
+    "name": "Starlust",
+    "url": "https://starlust.org/nasa-shares-moon-lander-timelines-for-spacex-and-blue-origin-ahead-of-artemis-iii-and-iv/"
+   },
+   "as_of": "2026-10-21"
+  },
+  {
+   "id": "ai5",
+   "company": "Tesla",
+   "title": "AI5, the next Tesla chip",
+   "quote": "hopefully reaches volume production in Q2 next year",
+   "said": "2026-12-03",
+   "target": "2027-06-30",
+   "target_text": "Spring 2027",
+   "state": "open",
+   "stage": "planned",
+   "done": null,
+   "text": "It is meant for the cars and for Optimus.",
+   "said_src": {
+    "name": "Video",
+    "url": "https://www.youtube.com/watch?v=HuN0vGI3xok"
+   },
+   "src": {
+    "name": "Not a Tesla App",
+    "url": "https://www.notateslaapp.com/news/5131/2026-tesla-shareholder-meeting-recap-optimus-fsd-cybercab-more"
+   },
+   "as_of": "2026-12-03"
+  },
+  {
+   "id": "cybercab-california",
+   "company": "Tesla",
+   "title": "Cybercab rides in California",
+   "quote": "Probably by middle of next year it will be operating commercially in California",
+   "said": "2026-09-25",
+   "target": "2027-06-30",
+   "target_text": "Mid 2027",
+   "state": "open",
+   "stage": "review",
+   "done": null,
+   "text": "A driverless testing request is with the DMV. Paid rides need two more permits.",
+   "said_src": {
+    "name": "Video",
+    "url": "https://www.youtube.com/watch?v=34-5wOGmCKc&t=198s"
+   },
+   "src": {
+    "name": "The RoboTaxi Report",
+    "url": "https://robotaxireport.com/report/issue-23-cybercab-hits-a-barrier-as-tesla-seeks-california-testing/"
+   },
+   "as_of": "2026-12-16"
+  },
+  {
+   "id": "artemis-3",
+   "company": "SpaceX",
+   "title": "Artemis III, a docking test with astronauts",
+   "quote": null,
+   "said": null,
+   "target": "2027-09-30",
+   "target_text": "Summer 2027",
+   "state": "open",
+   "stage": "planned",
+   "done": null,
+   "text": "NASA plans to practice with Moon landers in Earth orbit.",
+   "said_src": null,
+   "src": {
+    "name": "Starlust",
+    "url": "https://starlust.org/nasa-shares-moon-lander-timelines-for-spacex-and-blue-origin-ahead-of-artemis-iii-and-iv/"
+   },
+   "as_of": "2026-10-21"
+  },
+  {
+   "id": "optimus-texas",
+   "company": "Tesla",
+   "title": "Optimus factory in Texas",
+   "quote": null,
+   "said": "2026-04-22",
+   "target": "2027-09-30",
+   "target_text": "Summer 2027",
+   "state": "open",
+   "stage": "construction",
+   "done": null,
+   "text": "The steel frame is going up at Giga Texas.",
+   "said_src": {
+    "name": "Earnings call",
+    "url": "https://transcripts.platformaeronaut.com/transcripts/TSLA-1Q26-transcript"
+   },
+   "src": {
+    "name": "Tesla North",
+    "url": "https://teslanorth.com/2026/11/27/tesla-optimus-factory-giga-press-foundations-poured/"
+   },
+   "as_of": "2026-11-27"
+  },
+  {
+   "id": "fsd-everywhere",
+   "company": "Tesla",
+   "title": "Self-driving that works everywhere",
+   "quote": "I would be shocked if unsupervised FSD doesn’t work everywhere on Earth next year.",
+   "said": "2026-12-03",
+   "target": "2027-12-31",
+   "target_text": "End of 2027",
+   "state": "open",
+   "stage": "testing",
+   "done": null,
+   "text": "Rides with nobody at the wheel run in parts of Texas and Florida. Each new place needs approval.",
+   "said_src": {
+    "name": "Video",
+    "url": "https://www.youtube.com/watch?v=HuN0vGI3xok&t=5260s"
+   },
+   "src": {
+    "name": "Not a Tesla App",
+    "url": "https://www.notateslaapp.com/news/5131/2026-tesla-shareholder-meeting-recap-optimus-fsd-cybercab-more"
+   },
+   "as_of": "2026-12-03"
+  },
+  {
+   "id": "optimus-public",
+   "company": "Tesla",
+   "title": "Optimus on sale to the public",
+   "quote": "by the end of next year, I think we’d be selling humanoid robots to the public.",
+   "said": "2026-01-22",
+   "target": "2027-12-31",
+   "target_text": "End of 2027",
+   "state": "open",
+   "stage": "ramping",
+   "done": null,
+   "text": "Early production has started in Fremont, California.",
+   "said_src": {
+    "name": "Video",
+    "url": "https://www.youtube.com/watch?v=IgifEgm1-e0"
+   },
+   "src": {
+    "name": "Not a Tesla App",
+    "url": "https://www.notateslaapp.com/news/5131/2026-tesla-shareholder-meeting-recap-optimus-fsd-cybercab-more"
+   },
+   "as_of": "2026-12-03"
+  },
+  {
+   "id": "space-ai",
+   "company": "SpaceX",
+   "title": "AI computers in orbit",
+   "quote": "roughly an annualized rate of a gigawatt per year by the end of next year, in terms of space AI compute.",
+   "said": "2026-06-08",
+   "target": "2027-12-31",
+   "target_text": "End of 2027",
+   "state": "open",
+   "stage": "planned",
+   "done": null,
+   "text": "The goal is one gigawatt a year.",
+   "said_src": {
+    "name": "Video",
+    "url": "https://www.youtube.com/watch?v=yG5Quo6xA74"
+   },
+   "src": {
+    "name": "Video",
+    "url": "https://www.youtube.com/watch?v=yG5Quo6xA74"
+   },
+   "as_of": "2026-06-08"
+  },
+  {
+   "id": "moon-uncrewed",
+   "company": "SpaceX",
+   "title": "Starship on the Moon, no crew",
+   "quote": "I’m hopeful we do uncrewed landings in 2028",
+   "said": "2026-12-06",
+   "target": "2028-12-31",
+   "target_text": "2028",
+   "state": "open",
+   "stage": "planned",
+   "done": null,
+   "text": "NASA’s schedule from October still says late 2027.",
+   "said_src": {
+    "name": "Video",
+    "url": "https://www.youtube.com/watch?v=JtqP8AufO64&t=4527s"
+   },
+   "src": {
+    "name": "Starlust",
+    "url": "https://starlust.org/nasa-shares-moon-lander-timelines-for-spacex-and-blue-origin-ahead-of-artemis-iii-and-iv/"
+   },
+   "as_of": "2026-12-06"
+  },
+  {
+   "id": "roadster",
+   "company": "Tesla",
+   "title": "New Roadster",
+   "quote": "We enter production in 2028.",
+   "said": "2026-10-15",
+   "target": "2028-12-31",
+   "target_text": "2028",
+   "state": "open",
+   "stage": "planned",
+   "done": null,
+   "text": "Shown on October 15. The first Roadster promise was for 2020.",
+   "said_src": {
+    "name": "Video",
+    "url": "https://www.youtube.com/watch?v=qt5p-_tE8d0"
+   },
+   "src": {
+    "name": "Not a Tesla App",
+    "url": "https://www.notateslaapp.com/news/5131/2026-tesla-shareholder-meeting-recap-optimus-fsd-cybercab-more"
+   },
+   "as_of": "2026-12-03"
+  },
+  {
+   "id": "neuralink-scale",
+   "company": "Neuralink",
+   "title": "Tens of thousands of implants",
+   "quote": "maybe tens of thousands within 5 years",
+   "said": "2024-08-22",
+   "target": "2029-08-22",
+   "target_text": "August 2029",
+   "state": "open",
+   "stage": "testing",
+   "done": null,
+   "text": "Implants are still limited to trials.",
+   "said_src": {
+    "name": "Post on X",
+    "url": "https://x.com/elonmusk/status/1826409318578565326"
+   },
+   "src": {
+    "name": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Neuralink"
+   },
+   "as_of": "2026-11-25"
+  },
+  {
+   "id": "mars-uncrewed",
+   "company": "SpaceX",
+   "title": "Starship on Mars, no crew",
+   "quote": "within five or six years",
+   "said": "2026-12-06",
+   "target": "2032-12-31",
+   "target_text": "2032",
+   "state": "open",
+   "stage": "planned",
+   "done": null,
+   "text": "Earth and Mars line up for the trip about every 26 months.",
+   "said_src": {
+    "name": "Video",
+    "url": "https://www.youtube.com/watch?v=JtqP8AufO64&t=4320s"
+   },
+   "src": {
+    "name": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/SpaceX_Mars_colonization_program"
+   },
+   "as_of": "2026-12-06"
+  },
+  {
+   "id": "mars-people",
+   "company": "SpaceX",
+   "title": "People on Mars",
+   "quote": "in 5 to 10 years",
+   "said": "2026-01-22",
+   "target": "2036-01-22",
+   "target_text": "2031 to 2036",
+   "state": "open",
+   "stage": "planned",
+   "done": null,
+   "text": "Nothing is scheduled. It depends on the flights without crew.",
+   "said_src": {
+    "name": "Post on X",
+    "url": "https://x.com/elonmusk/status/2014435250214986003"
+   },
+   "src": {
+    "name": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/SpaceX_Mars_colonization_program"
+   },
+   "as_of": "2026-01-22"
+  },
+  {
+   "id": "next-cities",
+   "company": "Tesla",
+   "title": "Robotaxi in Las Vegas, Phoenix and Jacksonville",
+   "quote": "And coming soon, we’ll have Las Vegas. And we’ll have Arizona.",
+   "said": "2026-12-03",
+   "target": null,
+   "target_text": "“Soon”",
+   "state": "open",
+   "stage": "planned",
+   "done": null,
+   "text": "Tesla lists all three as next.",
+   "said_src": {
+    "name": "Video",
+    "url": "https://www.youtube.com/watch?v=HuN0vGI3xok"
+   },
+   "src": {
+    "name": "Drive Tesla",
+    "url": "https://driveteslacanada.ca/news/tesla-robotaxi-expansion-las-vegas-jacksonville-phoenix/"
+   },
+   "as_of": "2026-12-03"
+  },
+  {
+   "id": "terafab",
+   "company": "Tesla",
+   "title": "Terafab, a chip factory with SpaceX",
+   "quote": null,
+   "said": null,
+   "target": null,
+   "target_text": "No date yet",
+   "state": "open",
+   "stage": "construction",
+   "done": null,
+   "text": "Early work has begun in Grimes County, Texas. The first phase costs about $16.8 billion.",
+   "said_src": null,
+   "src": {
+    "name": "Electrek",
+    "url": "https://electrek.co/2026/08/06/tesla-spacex-terafab-grimes-county-16-8-billion/"
+   },
+   "as_of": "2026-12-03"
+  },
+  {
+   "id": "robovan",
+   "company": "Tesla",
+   "title": "Robovan",
+   "quote": "We are going to make that",
+   "said": "2026-12-03",
+   "target": null,
+   "target_text": "No date yet",
+   "state": "open",
+   "stage": "planned",
+   "done": null,
+   "text": "Shown in 2024. Tesla has given no date or price.",
+   "said_src": {
+    "name": "Video",
+    "url": "https://www.youtube.com/watch?v=HuN0vGI3xok"
+   },
+   "src": {
+    "name": "Not a Tesla App",
+    "url": "https://www.notateslaapp.com/news/5131/2026-tesla-shareholder-meeting-recap-optimus-fsd-cybercab-more"
+   },
+   "as_of": "2026-12-03"
+  },
+  {
+   "id": "paradise",
+   "company": "Boring Company",
+   "title": "Vegas Loop’s Paradise line",
+   "quote": null,
+   "said": null,
+   "target": null,
+   "target_text": "No date yet",
+   "state": "open",
+   "stage": "construction",
+   "done": null,
+   "text": "Two tunnels, two miles, cleared for use. No opening date.",
+   "said_src": null,
+   "src": {
+    "name": "FOX5 Las Vegas",
+    "url": "https://www.fox5vegas.com/2026/12/21/clark-county-issues-occupancy-certificate-vegas-loop-paradise-line/"
+   },
+   "as_of": "2026-12-21"
+  },
+  {
+   "id": "nashville",
+   "company": "Boring Company",
+   "title": "Music City Loop in Nashville",
+   "quote": null,
+   "said": null,
+   "target": null,
+   "target_text": "No date yet",
+   "state": "open",
+   "stage": "construction",
+   "done": null,
+   "text": "Two digging machines were at work in August, with a third on the way.",
+   "said_src": null,
+   "src": {
+    "name": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Music_City_Loop"
+   },
+   "as_of": "2026-08-31"
+  }
+ ]
+}

@@ -35,18 +35,53 @@ function listFirst(root, key) {
 }
 const span = g => { const b = new maplibregl.LngLatBounds(); (g.type === 'MultiPolygon' ? g.coordinates.flat() : g.coordinates).flat().forEach(c => b.extend(c)); return b; };
 
+// Every outline a city has had, stacked: the oldest on top and darkest, the newest underneath and lightest.
+const GROWTH = { gold: ['#6e4a12', '#b98a35', '#f2dba6'], slate: ['#41566f', '#8ea6c4', '#8ea6c4'] };
+const mix = (a, b, t) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, '0')).join('');
+const shade = (i, n, set) => { const t = n > 1 ? i / (n - 1) : .7, [a, b, c] = GROWTH[set]; return t < .5 ? mix(a, b, t * 2) : mix(b, c, t * 2 - 1); };
+const growthOf = city => D.coverage_history.features.filter(f => f.properties.city === city);
+const addedOn = p => `${p.date_kind === 'announced' ? 'Added' : 'First seen'} ${day(p.added)}`;
+const miles = n => num(Math.round(n)) + ' sq mi';
+
 async function coverageMap(root) {
-  const list = listFirst(root, 'city'), el = root.querySelector('.map'), areas = D.robotaxi_coverage.features, start = [[-124, 24.4], [-78.5, 39.6]], map = await makeMap(el, start); if (!map) return;
-  const watched = D.robotaxi.cities.filter(c => c.status === 'safety-driver').map(c => c.name), tone = ['case', ['in', ['get', 'city'], ['literal', watched]], '#8ea6c4', '#e3bd72'];
-  map.addSource('cov', { type: 'geojson', data: { type: 'FeatureCollection', features: areas } });
-  map.addLayer({ id: 'cov', type: 'fill', source: 'cov', paint: { 'fill-color': tone, 'fill-opacity': .26 } }, 'roads');
-  map.addLayer({ id: 'glow', type: 'line', source: 'cov', paint: { 'line-color': tone, 'line-width': 9, 'line-blur': 9, 'line-opacity': .5 } });
-  map.addLayer({ id: 'covl', type: 'line', source: 'cov', paint: { 'line-color': tone, 'line-width': 1.75 } });
+  const list = listFirst(root, 'city'), el = root.querySelector('.map'), key = root.querySelector('.growth'), areas = D.robotaxi_coverage.features, start = [[-124, 24.4], [-78.5, 39.6]];
+  let step = null, timer, city = '', grow = () => {};
+  const watched = D.robotaxi.cities.filter(c => c.status === 'safety-driver').map(c => c.name), hue = c => watched.includes(c) ? 'slate' : 'gold';
+  const stop = () => { clearInterval(timer); timer = null; const b = key.querySelector('[data-play]'); if (b) b.textContent = 'Play'; };
+  const setStep = i => {
+    const g = growthOf(city); step = i; grow(); if (!g.length) return;
+    const p = g[i].properties, more = i ? p.area_sq_mi - g[i - 1].properties.area_sq_mi : 0;
+    key.querySelector('[data-now]').innerHTML = `<b>${miles(p.area_sq_mi)}</b> ${addedOn(p)}${more > 0 ? `, +${num(Math.round(more))}` : ''}`;
+    key.querySelectorAll('[data-i]').forEach((b, n) => { b.setAttribute('aria-pressed', n === i); b.classList.toggle('off', n > i); });
+  };
+  const play = () => { const n = growthOf(city).length; stop(); if (still) return setStep(n - 1); setStep(0); key.querySelector('[data-play]').textContent = 'Stop'; timer = setInterval(() => { if (!el.isConnected) return clearInterval(timer); if (step < n - 1) setStep(step + 1); if (step === n - 1) stop(); }, 900); };
+  const drawKey = () => {
+    stop(); const g = growthOf(city), n = g.length;
+    if (!city) { key.innerHTML = '<p><b>Darker areas opened first</b></p><div class="ramp" aria-hidden="true"></div><p class="ends"><span>Oldest</span><span>Newest</span></p><button type="button" class="btn" data-austin>Watch Austin grow</button>'; key.querySelector('[data-austin]').onclick = () => { list.go ? list.go('Austin') : list.press(list.want = 'Austin'); setTimeout(() => city === 'Austin' && play(), still ? 0 : 1700); }; return; }
+    if (!n) { key.innerHTML = `<p><b>${esc(city)}</b> Announced. No service area yet.</p>`; return; }
+    key.innerHTML = `<div class="top"><p><strong>${esc(city)}</strong><span data-now aria-live="polite"></span></p>${n > 1 ? '<button type="button" class="btn" data-play>Play</button>' : ''}</div>${n > 1 ? `<div class="stages" role="group" aria-label="Expansions, oldest first">${g.map((f, i) => `<button type="button" data-i="${i}" style="--c:${shade(i, n, hue(city))}" aria-label="${addedOn(f.properties)}, ${miles(f.properties.area_sq_mi)}"></button>`).join('')}</div><p class="ends"><span>${monthYear(g[0].properties.added)}</span><span>${monthYear(g.at(-1).properties.added)}</span></p>` : ''}`;
+    key.querySelectorAll('[data-i]').forEach(b => { b.onclick = () => { stop(); setStep(+b.dataset.i); }; }); const pb = key.querySelector('[data-play]'); if (pb) pb.onclick = () => timer ? stop() : play();
+    setStep(n - 1);
+  };
+  drawKey();
+  const map = await makeMap(el, start); if (!map) return;
+  const stages = D.robotaxi_coverage.features.flatMap(a => { const c = a.properties.city, g = growthOf(c); return g.map((f, i) => ({ type: 'Feature', geometry: f.geometry, properties: { ...f.properties, i, n: g.length, before: i ? g[i - 1].properties.area_sq_mi : 0, color: shade(i, g.length, hue(c)) } })); });
+  map.addSource('cov', { type: 'geojson', data: { type: 'FeatureCollection', features: stages } });
+  map.addLayer({ id: 'cov', type: 'fill', source: 'cov', layout: { 'fill-sort-key': ['-', ['get', 'i']] }, paint: { 'fill-color': ['get', 'color'], 'fill-opacity': .9, 'fill-antialias': false } }, 'roads');
+  map.addLayer({ id: 'seams', type: 'line', source: 'cov', paint: { 'line-color': '#000', 'line-width': 1, 'line-opacity': .45 } });
+  map.addLayer({ id: 'glow', type: 'line', source: 'cov', paint: { 'line-color': ['get', 'color'], 'line-width': 10, 'line-blur': 10, 'line-opacity': .4 } });
+  map.addLayer({ id: 'covl', type: 'line', source: 'cov', paint: { 'line-color': ['get', 'color'], 'line-width': 1.5 } });
+  grow = () => {
+    const last = ['==', ['get', 'i'], ['-', ['get', 'n'], 1]], here = ['==', ['get', 'city'], city], upTo = city && step != null;
+    const seen = upTo ? ['any', ['!', here], ['<=', ['get', 'i'], step]] : true, edge = upTo ? ['any', ['all', ['!', here], last], ['all', here, ['==', ['get', 'i'], step]]] : last;
+    map.setFilter('cov', ['all', seen]); map.setFilter('seams', ['all', seen]); map.setFilter('glow', edge); map.setFilter('covl', edge);
+  };
+  grow();
   const spots = [];
-  const pick = city => {
-    list.press(city);
+  const pick = name => {
+    city = name; step = null; list.press(city); drawKey(); grow();
     const f = areas.find(a => a.properties.city === city), c = D.robotaxi.cities.find(a => a.name === city);
-    if (f) map.fitBounds(span(f.geometry), { padding: 60, maxZoom: 10.6, duration: still ? 0 : 1600 });
+    if (f) map.fitBounds(span(f.geometry), { padding: { top: 50, left: 40, right: 50, bottom: growthOf(city).length > 1 ? 150 : 90 }, maxZoom: 10.6, duration: still ? 0 : 1600 });
     else if (c?.lat) map.flyTo({ center: [c.lon, c.lat], zoom: 9, duration: still ? 0 : 1600 });
     else map.fitBounds(start, { padding: 30, duration: still ? 0 : 1200 });
   };
@@ -57,9 +92,10 @@ async function coverageMap(root) {
     spots.push(b); new maplibregl.Marker({ element: b, anchor: west ? 'right' : 'left', offset: [west ? s / 2 : -s / 2, 0] }).setLngLat([c.lon, c.lat]).addTo(map);
   });
   const vis = () => spots.forEach(s => { s.style.display = map.getZoom() < 7.6 ? '' : 'none'; }); map.on('zoom', vis); vis();
-  const pop = new maplibregl.Popup({ closeButton: false });
-  map.on('click', 'cov', e => { const p = e.features[0].properties; pop.setLngLat(e.lngLat).setText(`${p.city}: ${num(p.area_sq_mi)} square miles, area updated ${day(p.as_of)}`).addTo(map); });
-  map.on('mousemove', 'cov', () => { map.getCanvas().style.cursor = 'pointer'; }); map.on('mouseleave', 'cov', () => { map.getCanvas().style.cursor = ''; });
+  const pop = new maplibregl.Popup({ closeButton: false, closeOnClick: false, className: 'lite', maxWidth: '260px' });
+  const tell = e => { const p = e.features[0].properties, box = document.createElement('div'), b = document.createElement('b'); b.textContent = addedOn(p); box.append(b, document.createElement('br'), p.before ? `${p.city} grew from ${num(Math.round(p.before))} to ${miles(p.area_sq_mi)}` : `${p.city}’s first area, ${miles(p.area_sq_mi)}`); pop.setLngLat(e.lngLat).setDOMContent(box).addTo(map); map.getCanvas().style.cursor = 'pointer'; };
+  map.on('mousemove', 'cov', tell); map.on('click', 'cov', tell); map.on('mouseleave', 'cov', () => { pop.remove(); map.getCanvas().style.cursor = ''; });
+  map.on('click', e => { if (!map.queryRenderedFeatures(e.point, { layers: ['cov'] }).length) pop.remove(); });
   list.go = pick; if (list.want != null) pick(list.want);
 }
 async function sitesMap(root) {

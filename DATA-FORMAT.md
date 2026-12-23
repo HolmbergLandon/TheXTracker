@@ -28,6 +28,8 @@ The site is static HTML/CSS/JS. Everything that changes lives in `data/*.json`; 
 | `falcon_fleet.json` | `{as_of, src, boosters:[{id, flights, landings, last_flight}]}`, active boosters only | daily |
 | `launch_sites.json` | array of pads: `{id, name, site, lat, lon, vehicles, status, note, as_of, src}`; status is `active`, `idle` or `construction` | on news |
 | `launch_history.json` | `{as_of, src, columns, rows:[[date, vehicle, pad id, result, mission]]}`, oldest first, one row per SpaceX launch, dates in UTC. Feeds the calendar, the pace chart, the month chart and the launches per pad | add a row when a launch flies |
+| `coverage_history.json` | GeoJSON, every robotaxi outline each city has had, oldest first: `{city, added, date_kind, area_sq_mi}`; date_kind is `announced` (Tesla gave the date) or `recorded` (a tracker first saw it then). Never edit by hand: `python3 tools/update_coverage.py data` writes it and `robotaxi_coverage.json` together | daily |
+| `promises.json` | `{as_of, items:[promise]}`. Musk's predictions and the companies' open plans, see below | daily |
 | `robotaxi_coverage.json` | GeoJSON: one current outline per city | when an area changes |
 | `robotaxi_miles.json` | `{miles, read_at, src, pace, pace_from, tesla_pace, history:[[time, miles]]}`. `pace` is measured over the last 24 hours and `tesla_pace` is the one Tesla states; each has `minute, hour, day, week, month, year`. The page uses `pace`, or `tesla_pace` while `pace` is null, to keep the counter moving for up to 36 hours | daily, 6 AM Central |
 | `safety_report.json` | Tesla's safety report: miles by city and week, conditions, and results. City miles must add up to `total` | when Tesla updates it |
@@ -50,3 +52,13 @@ News titles are at most 48 characters and the text at most 90, in one or two sho
 
 ## Photos
 `img/photos.json` lists every photo with its credit, license and source page. The daily agent does not add photos. A photo named `vehicle-<id>` in lower case, such as `vehicle-s44`, is shown for that ship or booster in place of the stand-in for its stage.
+
+## Promises
+Each item in `promises.json`: `{id, company, title, quote, said, target, target_text, state, stage, done, text, said_src:{name,url}, src:{name,url}, as_of}`.
+- `state`: `open`, `on-time` (happened by `target`), `late` (happened after it) or `missed` (target passed and it has not happened, or it was dropped). `done` is the date it happened, else `null`.
+- `stage` is for open items: `planned`, `testing`, `review` (awaiting approval), `construction` or `ramping`.
+- `quote`: his exact words, one short sentence, or `null` for a plan he has not put a date on. Settled items need one, because the guessing card shows it.
+- `target` is the last day of the period he named; `target_text` is how he put it ("2027", "Early 2027"). No date: `null` and "No date yet".
+- `title` up to 60 characters. `text` up to 110: where it stands now, or what happened. It must not give the answer away in `title`.
+- `said_src` is where he said it, `src` backs up `text`, `as_of` is the date of `src`.
+- The page sorts, counts days left and flags passed targets by itself.
