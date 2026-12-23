@@ -228,5 +228,20 @@
   "name": "Tesla Robotaxi safety report",
   "url": "https://www.tesla.com/robotaxi/safety",
   "kind": "primary"
+ },
+ "teslarati-cybercab": {
+  "name": "Teslarati",
+  "url": "https://www.teslarati.com/tesla-cybercab-deliveries-starting-autonomous-vehicle-makes-its-way-first-customer/",
+  "kind": "press"
+ },
+ "starlust-reflown": {
+  "name": "Starlust",
+  "url": "https://starlust.org/starship-flight-16-historic-double-catch-ship-43-booster-43-in-good-shape-to-be-reflown-elon-musk/",
+  "kind": "press"
+ },
+ "starshipdesk-b25": {
+  "name": "Starship Desk",
+  "url": "https://starshipdesk.com/v/B25/",
+  "kind": "tracker"
  }
 }

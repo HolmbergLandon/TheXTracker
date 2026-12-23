@@ -1,72 +1,100 @@
 [
- {
-  "date": "2026-12-22",
-  "topic": "launch",
-  "title": "Ship 43 caught",
-  "text": "First flight with both stages caught.",
-  "src": "teslarati-16"
- },
- {
-  "date": "2026-12-22",
-  "topic": "spacex",
-  "title": "SpaceX stock down 0.9%",
-  "text": "SPCX closed at $150.35 as tech shares fell.",
-  "src": "fool-spcx"
- },
- {
-  "date": "2026-12-21",
-  "topic": "robotaxi",
-  "title": "Texas robotaxis reach 2,446",
-  "text": "1,712 Cybercabs and 734 Model Ys registered.",
-  "src": "rr23"
- },
- {
-  "date": "2026-12-21",
-  "topic": "other",
-  "title": "Vegas Loop line cleared",
-  "text": "Two Paradise tunnels, 2 miles. No opening date.",
-  "src": "fox5"
- },
- {
-  "date": "2026-12-19",
-  "topic": "launch",
-  "title": "Falcon 9 flies Amazon Leo LF-04",
-  "text": "Launched from Cape Canaveral.",
-  "src": "kt-week"
- },
- {
-  "date": "2026-12-16",
-  "topic": "robotaxi",
-  "title": "Tesla seeks California driverless test",
-  "text": "Under DMV review. Paid rides need two more permits.",
-  "src": "rr23"
- },
- {
-  "date": "2026-12-15",
-  "topic": "robotaxi",
-  "title": "Empty Cybercab hits a barrier",
-  "text": "Round Rock, Texas. No one was hurt.",
-  "src": "qz-crash"
- },
- {
-  "date": "2026-12-15",
-  "topic": "robotaxi",
-  "title": "NHTSA file grows to 66 reports",
-  "text": "23 new ones. Reports show involvement, not fault.",
-  "src": "teslant"
- },
- {
-  "date": "2026-12-10",
-  "topic": "robotaxi",
-  "title": "Cybercab rides start in Miami",
-  "text": "Flat $5 inside the service area.",
-  "src": "tn-guide"
- },
- {
-  "date": "2026-12-07",
-  "topic": "filing",
-  "title": "Tesla and SpaceX end merger talks",
-  "text": "They could not agree on terms, including value.",
-  "src": "tsla-8k-1207"
- }
+  {
+    "date": "2026-12-23",
+    "topic": "robotaxi",
+    "title": "Texas robotaxis reach 2,862",
+    "text": "416 more Cybercabs registered since December 22.",
+    "src": "dmv-tesla"
+  },
+  {
+    "date": "2026-12-23",
+    "topic": "tesla",
+    "title": "First private Cybercab delivery due",
+    "text": "An Austin buyer says Tesla planned the handover for December 23.",
+    "src": "teslarati-cybercab"
+  },
+  {
+    "date": "2026-12-23",
+    "topic": "launch",
+    "title": "Booster 25 moves to the test site",
+    "text": "It arrived for its first cold-propellant test. No test recorded yet.",
+    "src": "starshipdesk-b25"
+  },
+  {
+    "date": "2026-12-22",
+    "topic": "launch",
+    "title": "Both Flight 16 stages set to fly again",
+    "text": "Musk says the ship and booster are in good shape.",
+    "src": "starlust-reflown"
+  },
+  {
+    "date": "2026-12-22",
+    "topic": "launch",
+    "title": "Ship 43 caught",
+    "text": "First flight with both stages caught.",
+    "src": "teslarati-16"
+  },
+  {
+    "date": "2026-12-22",
+    "topic": "spacex",
+    "title": "SpaceX stock down 0.9%",
+    "text": "SPCX closed at $150.35 as tech shares fell.",
+    "src": "fool-spcx"
+  },
+  {
+    "date": "2026-12-21",
+    "topic": "robotaxi",
+    "title": "Texas robotaxis reach 2,446",
+    "text": "1,712 Cybercabs and 734 Model Ys registered.",
+    "src": "rr23"
+  },
+  {
+    "date": "2026-12-21",
+    "topic": "other",
+    "title": "Vegas Loop line cleared",
+    "text": "Two Paradise tunnels, 2 miles. No opening date.",
+    "src": "fox5"
+  },
+  {
+    "date": "2026-12-19",
+    "topic": "launch",
+    "title": "Falcon 9 flies Amazon Leo LF-04",
+    "text": "Launched from Cape Canaveral.",
+    "src": "kt-week"
+  },
+  {
+    "date": "2026-12-16",
+    "topic": "robotaxi",
+    "title": "Tesla seeks California driverless test",
+    "text": "Under DMV review. Paid rides need two more permits.",
+    "src": "rr23"
+  },
+  {
+    "date": "2026-12-15",
+    "topic": "robotaxi",
+    "title": "Empty Cybercab hits a barrier",
+    "text": "Round Rock, Texas. No one was hurt.",
+    "src": "qz-crash"
+  },
+  {
+    "date": "2026-12-15",
+    "topic": "robotaxi",
+    "title": "NHTSA file grows to 66 reports",
+    "text": "23 new ones. Reports show involvement, not fault.",
+    "src": "teslant"
+  },
+  {
+    "date": "2026-12-10",
+    "topic": "robotaxi",
+    "title": "Cybercab rides start in Miami",
+    "text": "Flat $5 inside the service area.",
+    "src": "tn-guide"
+  },
+  {
+    "date": "2026-12-07",
+    "topic": "filing",
+    "title": "Tesla and SpaceX end merger talks",
+    "text": "They could not agree on terms, including value.",
+    "src": "tsla-8k-1207"
+  }
 ]

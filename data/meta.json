@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "updated": "2026-12-23T03:50:00Z",
+ "updated": "2026-12-23T15:11:00Z",
  "headline": {
-  "title": "Both halves of Starship came back",
-  "text": "Flight 16 reached orbit with 24 Starlink V3 satellites. The tower then caught the booster and the ship.",
-  "src": "teslarati-16",
-  "theme": "starship-catch"
+  "title": "416 more Cybercabs registered in Texas",
+  "text": "The state now lists 2,862 Tesla robotaxis. Registered does not mean on the road.",
+  "src": "dmv-tesla",
+  "theme": "tesla"
  },
- "notes": "First version, seeded by hand."
+ "notes": "Updated by the daily agent."
 }

@@ -200,7 +200,7 @@
    "target_text": "2020",
    "state": "missed",
    "done": null,
-   "text": "Texas, Tesla’s main robotaxi state, had 2,446 registered in December 2026.",
+   "text": "Texas, Tesla’s main robotaxi state, had 2,862 registered in December 2026.",
    "said_src": {
     "name": "Video",
     "url": "https://www.youtube.com/watch?v=Ucp0TTmvqOE"
@@ -453,16 +453,16 @@
    "state": "open",
    "stage": "ramping",
    "done": null,
-   "text": "A few this month, then more during 2027.",
+   "text": "First private handover was planned for December 23 in Austin. Not confirmed yet.",
    "said_src": {
     "name": "Video",
     "url": "https://www.youtube.com/watch?v=HuN0vGI3xok&t=4161s"
    },
    "src": {
-    "name": "Not a Tesla App",
-    "url": "https://www.notateslaapp.com/news/5131/2026-tesla-shareholder-meeting-recap-optimus-fsd-cybercab-more"
+    "name": "Teslarati",
+    "url": "https://www.teslarati.com/tesla-cybercab-deliveries-starting-autonomous-vehicle-makes-its-way-first-customer/"
    },
-   "as_of": "2026-12-03"
+   "as_of": "2026-12-23"
   },
   {
    "id": "dozen-states",
@@ -547,10 +547,10 @@
     "url": "https://x.com/elonmusk/status/2130100684318290370"
    },
    "src": {
-    "name": "Tech Insider",
-    "url": "https://tech-insider.org/spacex-starship-florida-launch-date-2026/"
+    "name": "Shattered",
+    "url": "https://shattered.io/starship-florida-debut-lc-39a-44-launches-year-no-faa-license-dec-23/"
    },
-   "as_of": "2026-12-22"
+   "as_of": "2026-12-23"
   },
   {
    "id": "fsd-eu",

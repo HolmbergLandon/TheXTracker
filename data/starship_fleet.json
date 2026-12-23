@@ -22,11 +22,11 @@
    "id": "S43",
    "kind": "ship",
    "stage": "recovered",
-   "note": "Caught December 22 after reaching orbit on Flight 16.",
-   "location": "Starbase (exact spot not confirmed)",
-   "as_of": "2026-12-22",
+   "note": "Caught December 22 after reaching orbit on Flight 16. Musk says it will fly again.",
+   "location": "Mega Bay 2, Starbase",
+   "as_of": "2026-12-23",
    "flights": 1,
-   "src": "starlust-f16",
+   "src": "starshipdesk",
    "url": "https://starshipdesk.com/v/S43/"
   },
   {
@@ -99,9 +99,9 @@
    "id": "B25",
    "kind": "booster",
    "stage": "stacked",
-   "note": "Stacking finished December 4. No tests recorded yet.",
-   "location": "Mega Bay 1, Starbase",
-   "as_of": "2026-12-04",
+   "note": "Moved to the test site on December 23. No tests recorded yet.",
+   "location": "Massey’s test site, Starbase",
+   "as_of": "2026-12-23",
    "flights": 0,
    "src": "starshipdesk",
    "url": "https://starshipdesk.com/v/B25/"
@@ -228,5 +228,5 @@
    "url": "https://starshipdesk.com/v/S39/"
   }
  ],
- "as_of": "2026-12-22"
+ "as_of": "2026-12-23"
 }
