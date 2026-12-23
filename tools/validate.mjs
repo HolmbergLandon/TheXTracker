@@ -71,6 +71,13 @@ function checkMore() {
   [...A.users, ...A.customers].forEach(x => { past('xai ' + (x.label || x.name), x.as_of); src('xai', x.src); });
   [...A.models, ...A.power, ...A.story].forEach(x => { past('xai ' + (x.name || x.title), x.date); src('xai', x.src); });
   const inOrder = (w, a) => a.every((x, i) => !i || a[i - 1].date <= x.date) || err(w, 'dates are out of order'); inOrder('xai.models', A.models); inOrder('xai.power', [...A.power].reverse()); inOrder('xai.story', [...A.story].reverse());
+  const upBy = (w, a, k) => a.every((r, i) => (r[k] > 0 || err(w, `${k} must be a number above zero`)) && (!i || a[i - 1][k] <= r[k] || err(w, `${k} went down`)));
+  inOrder('xai.growth', A.growth.rows); ['gpus_k', 'mw', 'cost_b'].forEach(k => upBy('xai.growth', A.growth.rows, k)); src('xai.growth', A.growth.src);
+  if (!A.growth.rows.some(r => r.date <= A.as_of)) err('xai.growth', 'needs a row that has already happened');
+  past('xai.sites', A.sites.as_of); src('xai.sites', A.sites.src); A.sites.rows.forEach(r => { r.now_mw > 0 || r.plan_mw > 0 || err('xai site ' + r.name, 'needs now_mw or plan_mw'); if (r.plan_mw && !r.plan_by) err('xai site ' + r.name, 'plan_mw needs plan_by'); });
+  A.rivals.forEach(v => { past('xai rivals ' + v.id, v.as_of); v.src.forEach(x => src('xai rivals', x)); v.rows.some(r => r.who === 'SpaceX') || err('xai rivals ' + v.id, 'Grok is missing'); v.rows.forEach(r => r.n > 0 || err('xai rivals ' + v.id, `${r.name} needs n`)); });
+  src('xai.money', A.money.src); { const all = A.money.rows.reduce((t, r) => t + r.m, 0), said = D.spacex.quarters.find(q => q.q === A.money.q)?.ai_m; if (said && Math.abs(all - said) > 10) err('xai.money', `adds up to ${all}, but AI revenue for ${A.money.q} is ${said}`); }
+  A.ahead.forEach(v => { v.src.forEach(x => src('xai ahead', x)); v.rows.forEach(r => r.n > 0 || err('xai ahead ' + v.id, `${r.name} needs n`)); }); src('xai terafab size', A.terafab.size.src);
   A.colossus.forEach(c => { oneOf('xai ' + c.name, c.status, ['active', 'construction', 'planned']); c.gpus > 0 || err('xai ' + c.name, 'needs gpus'); src('xai', c.src); });
   [...A.next, ...A.terafab.steps, ...A.views].forEach(x => { x.text?.trim() || err('xai ' + (x.name || x.title), 'text is empty'); src('xai', x.src); }); A.terafab.src.forEach(x => src('xai', x));
   const H = D.launch_history, pads = D.launch_sites.map(s => s.id); past('launch_history', H.as_of); src('launch_history', H.src);

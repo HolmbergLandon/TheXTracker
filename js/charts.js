@@ -6,6 +6,7 @@
 // Lines can also take: a series with dash or fill; total, the key the big number reads; at in a row, an exact time; calendar, month and week ticks;
 // live, true when the last point is the running mile counter; fact, a line beside the big number.
 // bare: true draws the chart without its own tile, title and table, for use inside another tile.
+// c1 to c5 are the chart colours, in a fixed order and checked for colour blindness. Tesla is c2 (gold), SpaceX c1 (blue) and AI c4 (violet) everywhere. down: true paints a loss in c5.
 // Colours are CSS custom properties, so a theme switch needs no redraw. The big number always shows the point under the pointer, or the newest one.
 const charts = {};
 const tone = c => `var(--${c})`;
@@ -51,8 +52,6 @@ function readout(fig) {
   fig.querySelector('[data-legend]').innerHTML = v.series.length > 1 ? v.series.map(s => v.total ? `<span><i class="${s.dash ? 'dashed' : 'solid'}" style="--c:${tone(s.color)}"></i>${esc(s.name)}</span>` : `<span><i style="background:${tone(s.color)}"></i>${esc(s.name)} <b>${v.fmt(r[s.key])}</b></span>`).join('') : '';
 }
 
-// Earlier periods step back: grey for the ink series, a lighter shade for the others.
-const past = c => c === 'ink' ? 'var(--past)' : `color-mix(in srgb,${tone(c)} ${c === 'mute' ? 28 : 45}%,var(--tile))`;
 const niceStep = m => { const s = (m || 1) / 3.6, p = 10 ** Math.floor(Math.log10(s)); return [1, 2, 2.5, 5, 10].map(k => k * p).find(k => k >= s); };
 const shortLabel = (s, tight) => tight ? s.replace(/ 20(\d\d)$/, ' ’$1') : s;
 // A bar with rounded corners only at the end away from the zero line.
@@ -74,24 +73,24 @@ function draw(svg) {
     const L = direct ? 0 : 46, step = (W - L) / n, bw = v.group ? Math.min(44, (step * .74 - 3 * (m - 1)) / m) : Math.min(56, step * .56);
     lines.forEach(q => { o += rule(y(q), L); if (!direct) o += text(L - 8, y(q) + 4, v.fmt(q), '', 'end'); });
     a.forEach((r, i) => {
-      const cx = L + step * (i + .5), on = i === lit; let bits = ''; const paint = s => on ? tone(s.color) : past(s.color);
+      const cx = L + step * (i + .5), on = i === lit, dim = c.hot != null && !on; let bits = ''; const paint = (s, q) => tone(v.down && q < 0 ? 'c5' : s.color);
       if (v.group) {
         const left = cx - (bw * m + 3 * (m - 1)) / 2;
         v.series.forEach((s, j) => {
           const x = left + j * (bw + 3), q = r[s.key]; if (q == null) { if (direct) o += text(x + bw / 2, y(0) - 8, 'n/a'); return; }
           const h = Math.max(1.5, Math.abs(y(q * k) - y(0)));
-          bits += `<path d="${bar(x, q < 0 ? y(0) : y(0) - h, bw, h, 4, q >= 0)}" style="fill:${paint(s)}"/>`;
+          bits += `<path d="${bar(x, q < 0 ? y(0) : y(0) - h, bw, h, 4, q >= 0)}" style="fill:${paint(s, q)}"/>`;
           if (direct) o += text(x + bw / 2, q < 0 ? y(0) + h + 17 : y(0) - h - 8, v.fmt(q), on ? 'on' : '');
         });
       } else {
         const x = cx - bw / 2, total = totalOf(v, r), live = v.series.filter(s => r[s.key]); let acc = 0;
         live.forEach((s, j) => {
           const q = r[s.key] * k, h = Math.max(1.5, Math.abs(y(acc + q) - y(acc))), up = q >= 0, at = up ? y(acc) - h : y(acc), last = j === live.length - 1;
-          bits += `<path d="${last ? bar(x, at, bw, h, 4, up) : `M${x} ${at + (h > 4 ? 2 : 0)}h${bw}v${h - (h > 4 ? 2 : 0)}h${-bw}z`}" style="fill:${paint(s)}"/>`; acc += q;
+          bits += `<path d="${last ? bar(x, at, bw, h, 4, up) : `M${x} ${at + (h > 4 ? 2 : 0)}h${bw}v${h - (h > 4 ? 2 : 0)}h${-bw}z`}" style="fill:${paint(s, q)}"/>`; acc += q;
         });
         if (direct || on) o += text(cx, total == null ? y(0) - 8 : total < 0 ? y(total * k) + 17 : y(total * k) - 8, v.fmt(total), on ? 'on' : '');
       }
-      o += `${bits}${text(cx, H - 6, shortLabel(r.label, step < 74), on ? 'on' : '')}`;
+      o += `<g${dim ? ' opacity=".45"' : ''}>${bits}</g>${text(cx, H - 6, shortLabel(r.label, step < 74), on ? 'on' : '')}`;
     });
     o += rule(y(0), L, 'base');
     c.at = px => Math.max(0, Math.min(n - 1, (px - L) / step | 0));
@@ -181,21 +180,21 @@ const milesView = () => {
     fact: `<strong>Half of all miles</strong> came in the last ${plural(halfAgo(a), 'day')}.`, note: `Counted miles run to ${shortDay(end)} and cover cars with no safety monitor. After that, Tesla’s counter estimates the total, and Tesla corrects it from time to time.`,
     series: [{ key: 'c', name: 'Confirmed count', color: 'cab', fill: true }, { key: 'e', name: 'Tesla’s estimate', color: 'ink', dash: true }] };
 };
-const quarterView = (tab, title, key, q, fmt, color, note) => ({ tab, title, note, kind: 'bars', fmt, series: [{ key, name: tab, color }], rows: q.map(r => ({ ...r, label: qName(r.q) })) });
+const quarterView = (tab, title, key, q, fmt, color, note) => ({ tab, title, note, kind: 'bars', fmt, series: [{ key, name: tab, color }], down: q.some(r => r[key] < 0), rows: q.map(r => ({ ...r, label: qName(r.q) })) });
 const segmentView = (q, series, src, note) => ({ title: 'Revenue by segment', note, kind: 'bars', fmt: usd, src, series, rows: q.map(r => ({ ...r, label: qName(r.q) })) });
 function paceChart() {
   const y = thisYear(), p = String(y - 1), cum = yr => { const m = {}; let n = 0; D.launch_history.rows.forEach(r => { if (r[0].startsWith(yr)) m[r[0].slice(5)] = ++n; }); return m; }, a = cum(y), b = cum(p), out = []; let ca = 0, cb = 0;
   const upTo = D.launch_history.as_of.startsWith(y) ? D.launch_history.as_of.slice(5) : '12-31';
   for (let i = 0; i < 365; i++) { const d = new Date(2025, 0, 1 + i), k = `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; ca = a[k] ?? ca; cb = b[k] ?? cb; const f = `2025-${k}`; out.push({ date: f, label: shortDay(f), a: k <= upTo ? ca : null, b: cb }); }
-  return chart('pace', [{ title: `Launches so far, ${y} against ${p}`, note: 'Falcon 9, Falcon Heavy and Starship.', kind: 'lines', fmt: num, src: D.launch_history.src, rows: out, tableRows: out.filter((r, i) => i === 364 || out[i + 1].date.endsWith('-01')), series: [{ key: 'b', name: p, color: 'mute' }, { key: 'a', name: y, color: 'blue' }] }]);
+  return chart('pace', [{ title: `Launches so far, ${y} against ${p}`, note: 'Falcon 9, Falcon Heavy and Starship.', kind: 'lines', fmt: num, src: D.launch_history.src, rows: out, tableRows: out.filter((r, i) => i === 364 || out[i + 1].date.endsWith('-01')), series: [{ key: 'b', name: p, color: 'c2' }, { key: 'a', name: y, color: 'c1' }] }]);
 }
 function monthChart() {
   const y = thisYear(), last = D.launch_history.as_of.startsWith(y) ? +D.launch_history.as_of.slice(5, 7) : 12, out = [...Array(last)].map((_, i) => ({ label: new Date(2025, i, 1).toLocaleDateString('en-US', { month: 'short' }), west: 0, cape: 0, base: 0 }));
   D.launch_history.rows.filter(r => r[0].startsWith(y)).forEach(r => { out[+r[0].slice(5, 7) - 1][r[2].startsWith('starbase') ? 'base' : /Vandenberg/.test(D.launch_sites.find(s => s.id === r[2])?.site) ? 'west' : 'cape']++; });
-  return chart('months', [{ title: `Launches by month, ${y}`, note: 'Counted by launch day in UTC.', kind: 'bars', flat: true, fmt: num, src: D.launch_history.src, rows: out, series: [{ key: 'west', name: 'Vandenberg', color: 'blue' }, { key: 'cape', name: 'Florida', color: 'ink' }, { key: 'base', name: 'Starbase', color: 'mute' }] }]);
+  return chart('months', [{ title: `Launches by month, ${y}`, note: 'Counted by launch day in UTC.', kind: 'bars', flat: true, fmt: num, src: D.launch_history.src, rows: out, series: [{ key: 'west', name: 'Vandenberg', color: 'c1' }, { key: 'cape', name: 'Florida', color: 'c2' }, { key: 'base', name: 'Starbase', color: 'c3' }] }]);
 }
 function versusCharts() {
   const [a, b] = [D.tesla.quarters, D.spacex.quarters], all = [...new Set([...a, ...b].map(r => r.q))].sort(), src = [...new Set([...a, ...b].map(r => r.src))];
-  const one = (id, title, key, note) => chart(id, [{ title, note, kind: 'bars', group: true, fmt: usd, src, rows: all.map(q => ({ label: qName(q), t: a.find(r => r.q === q)?.[key], s: b.find(r => r.q === q)?.[key] })), series: [{ key: 't', name: 'Tesla', color: 'ink' }, { key: 's', name: 'SpaceX', color: 'blue' }] }]);
+  const one = (id, title, key, note) => chart(id, [{ title, note, kind: 'bars', group: true, fmt: usd, src, rows: all.map(q => ({ label: qName(q), t: a.find(r => r.q === q)?.[key], s: b.find(r => r.q === q)?.[key] })), series: [{ key: 't', name: 'Tesla', color: 'c2' }, { key: 's', name: 'SpaceX', color: 'c1' }] }]);
   return `<div class="grid two">${one('vs-revenue', 'Revenue', 'revenue_m', 'All sales in the quarter.')}${one('vs-profit', 'Net income', 'net_income_m', 'A minus sign is a loss.')}</div>`;
 }

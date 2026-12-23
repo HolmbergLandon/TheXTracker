@@ -160,6 +160,9 @@ const pace = () => D.robotaxi_miles.pace || D.robotaxi_miles.tesla_pace;
 const milesAt = () => { const t = +new Date(D.robotaxi_miles.read_at); return Math.min(t + 36 * 36e5, Math.max(t, Date.now())); };
 const milesNow = () => Math.floor(D.robotaxi_miles.miles + (milesAt() - new Date(D.robotaxi_miles.read_at)) / 864e5 * pace().day);
 // The Cybercab on a dark floor: the photo, its reflection, and a pool of light behind it.
+// The Cybercab as a page header: a 3D render made for this site, with a closer crop for phones.
+const carRender = () => `<picture><source media="(max-width:759px)" srcset="img/cybercab-render-s.webp" width="1200" height="788">${photo('cybercab-render', 'fetchpriority="high"')}</picture>`;
+const RENDER_NOTE = 'The car is a 3D render made for this site, not a Tesla image.';
 const car = () => `<div class="stage">${photo('cybercab', '')}<img class="mirror" src="${esc(IMG.cybercab.file)}" width="${+IMG.cybercab.w}" height="${+IMG.cybercab.h}" alt="" aria-hidden="true"></div>`;
 
 /* Figures count up once, the first time a page is opened */

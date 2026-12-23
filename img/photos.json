@@ -108,5 +108,15 @@
   "license": "free to use with credit",
   "url": "https://dataspace.copernicus.eu/",
   "changes": "Cropped, sharpened"
+ },
+ "cybercab-render": {
+  "file": "img/cybercab-render.webp",
+  "w": 2560,
+  "h": 1110,
+  "alt": "3D render of a gold Tesla Cybercab on a dark floor",
+  "credit": "TheXTracker, made in Blender",
+  "license": "Made for this site, not a Tesla image",
+  "url": "https://github.com/HolmbergLandon/TheXTracker",
+  "changes": "Modeled from photos, so details may differ from the real car"
  }
 }

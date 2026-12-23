@@ -50,6 +50,304 @@
   "by": "2026-12-31",
   "src": "spcx-q3-call"
  },
+ "growth": {
+  "src": "epoch-colossus",
+  "rows": [
+   {
+    "date": "2025-10-19",
+    "gpus_k": 278,
+    "mw": 239,
+    "cost_b": 9.1
+   },
+   {
+    "date": "2026-04-06",
+    "gpus_k": 556,
+    "mw": 490,
+    "cost_b": 18.6
+   },
+   {
+    "date": "2026-06-15",
+    "gpus_k": 1112,
+    "mw": 946,
+    "cost_b": 35.8
+   },
+   {
+    "date": "2026-09-16",
+    "gpus_k": 1324,
+    "mw": 1119,
+    "cost_b": 42.4
+   },
+   {
+    "date": "2026-10-28",
+    "gpus_k": 1475,
+    "mw": 1246,
+    "cost_b": 47.2
+   },
+   {
+    "date": "2027-02-05",
+    "gpus_k": 1799,
+    "mw": 1511,
+    "cost_b": 57.2
+   },
+   {
+    "date": "2027-03-05",
+    "gpus_k": 2122,
+    "mw": 1776,
+    "cost_b": 67.3
+   }
+  ]
+ },
+ "sites": {
+  "as_of": "2026-12-22",
+  "src": "epoch-rank",
+  "rows": [
+   {
+    "name": "Colossus 2",
+    "who": "SpaceX",
+    "now_mw": 1246,
+    "plan_mw": 1776,
+    "plan_by": "2027"
+   },
+   {
+    "name": "New Carlisle",
+    "who": "Anthropic and Amazon",
+    "now_mw": 1037,
+    "plan_mw": 1925,
+    "plan_by": "2028"
+   },
+   {
+    "name": "Prometheus",
+    "who": "Meta",
+    "now_mw": 833,
+    "plan_mw": null,
+    "plan_by": null
+   },
+   {
+    "name": "Stargate Abilene",
+    "who": "OpenAI",
+    "now_mw": 824,
+    "plan_mw": null,
+    "plan_by": null
+   },
+   {
+    "name": "Fairwater Atlanta",
+    "who": "Microsoft",
+    "now_mw": 636,
+    "plan_mw": null,
+    "plan_by": null
+   },
+   {
+    "name": "Fairwater Wisconsin",
+    "who": "Microsoft",
+    "now_mw": null,
+    "plan_mw": 2347,
+    "plan_by": "2030"
+   },
+   {
+    "name": "Hyperion",
+    "who": "Meta",
+    "now_mw": null,
+    "plan_mw": 2064,
+    "plan_by": "2029"
+   },
+   {
+    "name": "Stargate New Mexico",
+    "who": "OpenAI",
+    "now_mw": null,
+    "plan_mw": 1750,
+    "plan_by": "2028"
+   }
+  ]
+ },
+ "rivals": [
+  {
+   "id": "score",
+   "tab": "Smarts",
+   "unit": "",
+   "as_of": "2026-09-21",
+   "src": [
+    "aa-grok47",
+    "datacamp-grok"
+   ],
+   "text": "Score on a set of hard tests by Artificial Analysis. Higher is better.",
+   "rows": [
+    {
+     "name": "GPT-6",
+     "who": "OpenAI",
+     "n": 53
+    },
+    {
+     "name": "Claude Fable 5.1",
+     "who": "Anthropic",
+     "n": 53
+    },
+    {
+     "name": "Grok 4.7",
+     "who": "SpaceX",
+     "n": 46
+    },
+    {
+     "name": "Grok 4.6",
+     "who": "SpaceX",
+     "n": 44
+    }
+   ]
+  },
+  {
+   "id": "price",
+   "tab": "Price",
+   "unit": "$",
+   "as_of": "2026-09-21",
+   "src": [
+    "datacamp-grok"
+   ],
+   "text": "Cost for developers per million tokens written, about 750,000 words. Lower is cheaper.",
+   "rows": [
+    {
+     "name": "GPT-6 Astra",
+     "who": "OpenAI",
+     "n": 50
+    },
+    {
+     "name": "Claude Fable 5.1",
+     "who": "Anthropic",
+     "n": 50
+    },
+    {
+     "name": "Grok 4.7",
+     "who": "SpaceX",
+     "n": 6
+    },
+    {
+     "name": "Muse Spark 1.3",
+     "who": "Meta",
+     "n": 4.25
+    }
+   ]
+  },
+  {
+   "id": "share",
+   "tab": "Users",
+   "unit": "%",
+   "as_of": "2026-11-29",
+   "src": [
+    "fps-share"
+   ],
+   "text": "Share of people using chatbots in the U.S. each month, an estimate. Grok inside X is not clearly counted.",
+   "rows": [
+    {
+     "name": "ChatGPT",
+     "who": "OpenAI",
+     "n": 51.6
+    },
+    {
+     "name": "Gemini",
+     "who": "Google",
+     "n": 26.4
+    },
+    {
+     "name": "Claude",
+     "who": "Anthropic",
+     "n": 11.9
+    },
+    {
+     "name": "Grok",
+     "who": "SpaceX",
+     "n": 3.3
+    },
+    {
+     "name": "Perplexity",
+     "who": "Perplexity",
+     "n": 1.8
+    },
+    {
+     "name": "Copilot",
+     "who": "Microsoft",
+     "n": 1.4
+    }
+   ]
+  }
+ ],
+ "money": {
+  "q": "2026-Q3",
+  "src": "unite-si",
+  "rows": [
+   {
+    "name": "Rented computing, Grok and the rest",
+    "m": 6414
+   },
+   {
+    "name": "Cursor",
+    "m": 608
+   },
+   {
+    "name": "Ads on X",
+    "m": 538
+   }
+  ],
+  "text": "SpaceX reports renting and Grok together. Cursor counts from August 14, 2026."
+ },
+ "ahead": [
+  {
+   "id": "power",
+   "tab": "Computers",
+   "unit": " GW",
+   "text": "Computing power, installed and promised. Circles are to scale.",
+   "src": [
+    "cb-13gw",
+    "spcx-q3-call"
+   ],
+   "rows": [
+    {
+     "n": 1.7,
+     "name": "September 30",
+     "note": "installed",
+     "done": true
+    },
+    {
+     "n": 3,
+     "name": "End of 2026",
+     "note": "goal, 2.5 to 3",
+     "done": false
+    },
+    {
+     "n": 13,
+     "name": "End of 2027",
+     "note": "goal, at least",
+     "done": false
+    }
+   ]
+  },
+  {
+   "id": "grok",
+   "tab": "Grok",
+   "unit": "T",
+   "text": "Trillions of parameters, a rough measure of a model’s size. Circles are to scale.",
+   "src": [
+    "tn-grok48"
+   ],
+   "rows": [
+    {
+     "n": 1.7,
+     "name": "Grok 4.8",
+     "note": "due this week",
+     "done": false
+    },
+    {
+     "n": 1.8,
+     "name": "Grok 4.9",
+     "note": "January 2027",
+     "done": false
+    },
+    {
+     "n": 3.6,
+     "name": "The next one",
+     "note": "training from Dec 24",
+     "done": false
+    }
+   ]
+  }
+ ],
  "users": [
   {
    "label": "Grok",
@@ -220,14 +518,16 @@
    "value": "$1.25B",
    "note": "a month, to May 2029, for about 325,000 GPUs",
    "src": "fourweek-compute",
-   "as_of": "2026-10-26"
+   "as_of": "2026-10-26",
+   "monthly_m": 1250
   },
   {
    "name": "Google",
    "value": "$920M",
    "note": "a month",
    "src": "tc-google",
-   "as_of": "2026-06-05"
+   "as_of": "2026-06-05",
+   "monthly_m": 920
   },
   {
    "name": "New GPUs to lease",
@@ -336,7 +636,40 @@
     "done": false,
     "src": "electrek-terafab-dec"
    }
-  ]
+  ],
+  "size": {
+   "sqft_m": 100,
+   "src": "newsweek-terafab",
+   "rows": [
+    {
+     "name": "Giga Texas",
+     "many": "Giga Texas factories",
+     "sqft_m": 10
+    },
+    {
+     "name": "Pentagon",
+     "many": "Pentagons",
+     "sqft_m": 6.6,
+     "shape": "penta"
+    },
+    {
+     "name": "Mall of America",
+     "many": "Malls of America",
+     "sqft_m": 5.6
+    },
+    {
+     "name": "Boeing Everett",
+     "many": "Boeing Everett factories",
+     "sqft_m": 4.28
+    },
+    {
+     "name": "Apple Park",
+     "many": "Apple Parks",
+     "sqft_m": 2.8,
+     "shape": "round"
+    }
+   ]
+  }
  },
  "views": [
   {

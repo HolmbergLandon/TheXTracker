@@ -451,5 +451,33 @@
  "copernicus": {
   "name": "Copernicus Sentinel-2",
   "url": "https://dataspace.copernicus.eu/"
+ },
+ "epoch-rank": {
+  "name": "Epoch AI (CC BY 4.0)",
+  "url": "https://epoch.ai/graphs/largest-ai-data-centers-by-power-capacity"
+ },
+ "fps-share": {
+  "name": "First Page Sage",
+  "url": "https://firstpagesage.com/reports/top-generative-ai-chatbots/"
+ },
+ "aa-grok47": {
+  "name": "Artificial Analysis",
+  "url": "https://artificialanalysis.ai/articles/benchmarking-grok-4-7"
+ },
+ "datacamp-grok": {
+  "name": "DataCamp",
+  "url": "https://www.datacamp.com/blog/grok-4-7"
+ },
+ "cb-13gw": {
+  "name": "Crypto Briefing, from the Q3 call",
+  "url": "https://cryptobriefing.com/musk-13-gigawatts-ai-compute-2027/"
+ },
+ "newsweek-terafab": {
+  "name": "Newsweek",
+  "url": "https://www.newsweek.com/elon-musk-terafab-how-worlds-new-largest-building-compares-others-12318676"
+ },
+ "unite-si": {
+  "name": "Unite.AI, from SpaceX Q3 results",
+  "url": "https://www.unite.ai/spacex-q3-revenue-rises-161-as-super-intelligence-swings-to-profit/"
  }
 }

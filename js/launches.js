@@ -100,8 +100,10 @@ function yearCounts() {
 const yearsTile = () => `<div class="tile night" data-theme="dark" id="yearsbox"><div class="figs"><div class="lead"><b></b><span></span></div><p></p></div><svg role="img" tabindex="0"></svg><div class="years" role="group" aria-label="Year"></div><p class="note">Falcon 1, Falcon 9, Falcon Heavy and Starship. Early Starship test hops are not counted. Source: ${sourcesOf([D.launch_years.src])}, ${nearDay(D.launch_history.as_of)}.</p></div>`;
 function wireYears() {
   const box = document.getElementById('yearsbox'), svg = box.querySelector('svg'), all = yearCounts(), names = Object.keys(all).sort(), sum = y => all[y].reduce((a, n) => a + (n || 0), 0), MON = [...Array(12)].map((_, m) => new Date(2025, m, 1).toLocaleDateString('en-US', { month: 'long' }));
+  // One colour a year, in rainbow order. The busy recent years, whose lines stand apart, get most of the range.
+  const RAMP = [[139, 123, 255], [79, 155, 255], [44, 201, 192], [111, 211, 95], [242, 214, 75], [255, 154, 61], [255, 93, 115]], hue = y => { const p = (names.indexOf(y) / (names.length - 1 || 1)) ** 1.7 * (RAMP.length - 1), i = Math.min(RAMP.length - 2, p | 0); return `rgb(${RAMP[i].map((c, k) => Math.round(c + (RAMP[i + 1][k] - c) * (p - i))).join(' ')})`; };
   let on = all[UI.bigYear] ? UI.bigYear : names.at(-1), how = 'total', lines = {};
-  box.querySelector('.years').innerHTML = names.map(y => `<button type="button" data-y="${y}"><b>${y}</b><span>${sum(y)}</span></button>`).join('');
+  box.querySelector('.years').innerHTML = names.map(y => `<button type="button" data-y="${y}" style="--y:${hue(y)}"><b>${y}</b><span>${sum(y)}</span></button>`).join('');
   const draw = () => {
     const W = svg.clientWidth, H = svg.clientHeight; if (!W) return; svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     const L = 36, R = W < 560 ? 40 : 92, T = 14, B = 28, run = y => { let t = 0; return [0, ...all[y].map(n => n == null ? null : t += n)]; }, top = how === 'total' ? Math.max(...names.map(sum)) : Math.max(...names.flatMap(y => all[y]).map(n => n || 0)), g = niceStep(top), yy = n => T + (1 - n / top) * (H - T - B), text = (x, y, t, c = '', a = 'middle') => `<text x="${x}" y="${y}" class="${c}" text-anchor="${a}">${t}</text>`;
@@ -111,19 +113,19 @@ function wireYears() {
       const x = m => L + m / 12 * (W - L - R), path = y => run(y).map((n, m) => n == null ? null : [x(m), yy(n)]).filter(Boolean);
       MON.forEach((m, i) => { if (W > 700 || i % 2 === 0) o += text(x(i + .5), H - 6, m.slice(0, 3)); });
       const order = names.filter(y => y !== on).concat(on), taken = [];
-      order.forEach(y => { const p = lines[y] = path(y), i = names.indexOf(y); o += `<polyline points="${p.map(q => q.map(z => z.toFixed(1)).join()).join(' ')}" style="stroke:${y === on ? 'var(--cab)' : 'var(--ink)'};stroke-width:${y === on ? 3.5 : 1.5}" opacity="${y === on ? 1 : (.16 + .5 * i / names.length).toFixed(2)}"/>`; });
-      [on, ...names.filter(y => y !== on).reverse()].forEach(y => { const e = lines[y].at(-1), ty = Math.max(T + 4, e[1]); if (taken.some(t => Math.abs(t - ty) < 15)) return; taken.push(ty); o += text(e[0] + 8, ty + 4, W < 560 ? y : `${y}: ${sum(y)}`, y === on ? 'on' : '', 'start'); });
-      const e = lines[on].at(-1); o += `<circle cx="${e[0]}" cy="${e[1]}" r="5" style="fill:var(--cab)"/>`;
+      order.forEach(y => { const p = lines[y] = path(y); o += `<polyline points="${p.map(q => q.map(z => z.toFixed(1)).join()).join(' ')}" style="stroke:${hue(y)};stroke-width:${y === on ? 5 : 2}" opacity="${y === on ? 1 : .85}"/>`; });
+      [on, ...names.filter(y => y !== on).reverse()].forEach(y => { const e = lines[y].at(-1), ty = Math.max(T + 4, e[1]); if (taken.some(t => Math.abs(t - ty) < 15)) return; taken.push(ty); o += text(e[0] + 8, ty + 4, W < 560 ? y : `${y}: ${sum(y)}`, y === on ? 'on' : '', 'start').replace('<text', `<text style="fill:${hue(y)}"`); });
+      const e = lines[on].at(-1); o += `<circle cx="${e[0]}" cy="${e[1]}" r="6" style="fill:${hue(on)}"/>`;
     } else {
       const step = (W - L - 8) / 12, bw = Math.min(64, step * .62), before = names[names.indexOf(on) - 1];
-      all[on].forEach((n, m) => { const cx = L + step * (m + .5); o += text(cx, H - 6, W < 560 ? MON[m][0] : MON[m].slice(0, 3)); if (before && all[before][m]) o += `<path d="${bar(cx - bw / 2, yy(all[before][m]), bw, yy(0) - yy(all[before][m]), 4, true)}" style="fill:var(--ink)" opacity=".14"/>`; if (n) o += `<path d="${bar(cx - bw / 2 + 5, yy(n), bw - 10, yy(0) - yy(n), 4, true)}" style="fill:var(--cab)"/>${text(cx, yy(n) - 7, n, 'on')}`; });
+      all[on].forEach((n, m) => { const cx = L + step * (m + .5); o += text(cx, H - 6, W < 560 ? MON[m][0] : MON[m].slice(0, 3)); if (before && all[before][m]) o += `<path d="${bar(cx - bw / 2, yy(all[before][m]), bw, yy(0) - yy(all[before][m]), 4, true)}" style="fill:${hue(before)}" opacity=".38"/>`; if (n) o += `<path d="${bar(cx - bw / 2 + 5, yy(n), bw - 10, yy(0) - yy(n), 4, true)}" style="fill:${hue(on)}"/>${text(cx, yy(n) - 7, n, 'on')}`; });
     }
     svg.innerHTML = o + `<rect width="${W}" height="${H}" fill="transparent"/>`;
   };
   const say = () => {
     const a = all[on], n = sum(on), top = Math.max(...a.map(x => x || 0)), i = names.indexOf(on), was = names[i - 1], best = a.findIndex(x => x === top);
     box.querySelector('.lead b').textContent = n; box.querySelector('.lead span').textContent = `${n === 1 ? 'launch' : 'launches'} in ${on}${on === D.launch_history.as_of.slice(0, 4) ? ' so far' : ''}`;
-    box.querySelector('.figs>p').textContent = !n ? 'No launches that year.' : `${n > 9 ? `Busiest month: ${MON[best]}, with ${top}. ` : ''}${was && sum(was) ? `The year before had ${sum(was)}.` : ''}${how === 'month' && was ? ` The grey bars are ${was}.` : ''}`;
+    box.querySelector('.figs>p').textContent = !n ? 'No launches that year.' : `${n > 9 ? `Busiest month: ${MON[best]}, with ${top}. ` : ''}${was && sum(was) ? `The year before had ${sum(was)}.` : ''}${how === 'month' && was ? ` The faded bars are ${was}.` : ''}`;
     box.querySelectorAll('[data-y]').forEach(b => b.setAttribute('aria-pressed', b.dataset.y === on)); svg.setAttribute('aria-label', `${on}: ${a.map((x, m) => x == null ? '' : `${MON[m]} ${x}`).filter(Boolean).join(', ')}. Use the arrow keys to change the year.`);
   };
   const pick = y => { if (y === on) return; on = UI.bigYear = y; say(); draw(); };
