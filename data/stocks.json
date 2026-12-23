@@ -1,0 +1,26 @@
+{
+ "TSLA": {
+  "name": "Tesla",
+  "exchange": "NASDAQ",
+  "close": 392.16,
+  "prev_close": 391.54,
+  "as_of": "2026-12-22",
+  "src": "yahoo-tsla",
+  "market_cap": 1550000000000.0,
+  "market_cap_as_of": "2026-12-21",
+  "market_cap_src": "massive-tsla",
+  "note": null
+ },
+ "SPCX": {
+  "name": "SpaceX",
+  "exchange": "NASDAQ",
+  "close": 150.35,
+  "prev_close": 151.77,
+  "as_of": "2026-12-22",
+  "src": "fool-spcx",
+  "market_cap": 2060000000000.0,
+  "market_cap_as_of": "2026-12-22",
+  "market_cap_src": "fool-spcx",
+  "note": "Listed June 12, 2026 at $135 a share."
+ }
+}

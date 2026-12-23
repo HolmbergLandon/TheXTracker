@@ -1,0 +1,318 @@
+{
+ "quarters": [
+  {
+   "q": "2025-Q2",
+   "ai_m": 737,
+   "connectivity_m": 2588,
+   "space_m": 746,
+   "revenue_m": 4071,
+   "net_income_m": -1008,
+   "launches": 46,
+   "src": "spcx-q2"
+  },
+  {
+   "q": "2025-Q3",
+   "ai_m": 813,
+   "connectivity_m": 3097,
+   "space_m": 1666,
+   "revenue_m": 5576,
+   "net_income_m": -1050,
+   "launches": 44,
+   "src": "spcx-q3"
+  },
+  {
+   "q": "2025-Q4",
+   "ai_m": null,
+   "connectivity_m": null,
+   "space_m": null,
+   "revenue_m": null,
+   "net_income_m": null,
+   "launches": null,
+   "src": null
+  },
+  {
+   "q": "2026-Q1",
+   "ai_m": 818,
+   "connectivity_m": 3257,
+   "space_m": 619,
+   "revenue_m": 4694,
+   "net_income_m": -4276,
+   "launches": 40,
+   "src": "spcx-q2"
+  },
+  {
+   "q": "2026-Q2",
+   "ai_m": 2561,
+   "connectivity_m": 4291,
+   "space_m": 962,
+   "revenue_m": 7814,
+   "net_income_m": -541,
+   "launches": 38,
+   "src": "spcx-q2"
+  },
+  {
+   "q": "2026-Q3",
+   "ai_m": 7560,
+   "connectivity_m": 5248,
+   "space_m": 1767,
+   "revenue_m": 14575,
+   "net_income_m": 4404,
+   "launches": 35,
+   "src": "spcx-fin"
+  }
+ ],
+ "latest": [
+  {
+   "id": "revenue",
+   "label": "Revenue, Q3 2026",
+   "value": 14575000000.0,
+   "unit": "USD",
+   "display": "$14.6 billion",
+   "as_of": "2026-09-30",
+   "src": "spcx-q3",
+   "note": "Up 161% from a year earlier."
+  },
+  {
+   "id": "subs",
+   "label": "Starlink consumer subscribers",
+   "value": 13600000,
+   "unit": "subscribers",
+   "display": "13.6 million",
+   "as_of": "2026-09-30",
+   "src": "spcx-q3",
+   "note": "Up from 7.2 million a year earlier."
+  },
+  {
+   "id": "sats",
+   "label": "Starlink satellites in orbit",
+   "value": 11150,
+   "unit": "satellites",
+   "display": "about 11,150",
+   "as_of": "2026-10-31",
+   "src": "starlink-wiki",
+   "note": "Counts vary by tracker."
+  },
+  {
+   "id": "launches",
+   "label": "Launches in 2026 so far",
+   "value": 140,
+   "unit": "launches",
+   "display": "140",
+   "as_of": "2026-12-21",
+   "src": "ll2",
+   "note": "132 Falcon 9, 3 Falcon Heavy and 5 Starship."
+  },
+  {
+   "id": "landings",
+   "label": "Booster landings, all time",
+   "value": 675,
+   "unit": "landings",
+   "display": "675 of 688",
+   "as_of": "2026-11-12",
+   "src": "f9-wiki",
+   "note": "Falcon family, landings per attempt."
+  },
+  {
+   "id": "capex",
+   "label": "Capital spending, Q3 2026",
+   "value": 19590000000.0,
+   "unit": "USD",
+   "display": "$19.6 billion",
+   "as_of": "2026-09-30",
+   "src": "spcx-q3",
+   "note": "Up from $6.9 billion a year earlier."
+  }
+ ],
+ "rollouts": [
+  {
+   "name": "Starship V3",
+   "status": "testing",
+   "text": "Carrying Starlink V3 satellites to orbit. Flight 16 was the first to recover both stages.",
+   "as_of": "2026-12-22",
+   "src": "teslarati-16"
+  },
+  {
+   "name": "Starship from Florida",
+   "status": "planned",
+   "text": "A booster is at pad 39A. SpaceX still needs an FAA vehicle operator licence. Expected early 2027.",
+   "as_of": "2026-12-22",
+   "src": "ti-florida"
+  },
+  {
+   "name": "Starlink V3 satellites",
+   "status": "ramping",
+   "text": "24 deployed on Flight 16. They fly only on Starship so far.",
+   "as_of": "2026-12-21",
+   "src": "teslarati-16"
+  },
+  {
+   "name": "Starlink broadband",
+   "status": "live",
+   "text": "Available in about 160 countries and territories.",
+   "as_of": "2026-10-31",
+   "src": "starlink-wiki"
+  }
+ ],
+ "starship": [
+  {
+   "n": 1,
+   "date": "2023-04-20",
+   "booster": "B7",
+   "ship": "S24",
+   "launch": "failure",
+   "booster_result": "none",
+   "ship_result": "none",
+   "src": "ss-wiki"
+  },
+  {
+   "n": 2,
+   "date": "2023-11-18",
+   "booster": "B9",
+   "ship": "S25",
+   "launch": "failure",
+   "booster_result": "lost",
+   "ship_result": "none",
+   "src": "ss-wiki"
+  },
+  {
+   "n": 3,
+   "date": "2024-03-14",
+   "booster": "B10",
+   "ship": "S28",
+   "launch": "success",
+   "booster_result": "lost",
+   "ship_result": "lost",
+   "src": "ss-wiki"
+  },
+  {
+   "n": 4,
+   "date": "2024-06-06",
+   "booster": "B11",
+   "ship": "S29",
+   "launch": "success",
+   "booster_result": "splashdown",
+   "ship_result": "splashdown",
+   "src": "ss-wiki"
+  },
+  {
+   "n": 5,
+   "date": "2024-10-13",
+   "booster": "B12",
+   "ship": "S30",
+   "launch": "success",
+   "booster_result": "caught",
+   "ship_result": "splashdown",
+   "src": "ss-wiki"
+  },
+  {
+   "n": 6,
+   "date": "2024-11-19",
+   "booster": "B13",
+   "ship": "S31",
+   "launch": "success",
+   "booster_result": "splashdown",
+   "ship_result": "splashdown",
+   "src": "ss-wiki"
+  },
+  {
+   "n": 7,
+   "date": "2025-01-16",
+   "booster": "B14",
+   "ship": "S33",
+   "launch": "failure",
+   "booster_result": "caught",
+   "ship_result": "none",
+   "src": "ss-wiki"
+  },
+  {
+   "n": 8,
+   "date": "2025-03-06",
+   "booster": "B15",
+   "ship": "S34",
+   "launch": "failure",
+   "booster_result": "caught",
+   "ship_result": "none",
+   "src": "ss-wiki"
+  },
+  {
+   "n": 9,
+   "date": "2025-05-27",
+   "booster": "B14",
+   "ship": "S35",
+   "launch": "failure",
+   "booster_result": "lost",
+   "ship_result": "lost",
+   "src": "ss-wiki"
+  },
+  {
+   "n": 10,
+   "date": "2025-08-26",
+   "booster": "B16",
+   "ship": "S37",
+   "launch": "success",
+   "booster_result": "splashdown",
+   "ship_result": "splashdown",
+   "src": "ss-wiki"
+  },
+  {
+   "n": 11,
+   "date": "2025-10-13",
+   "booster": "B15",
+   "ship": "S38",
+   "launch": "success",
+   "booster_result": "splashdown",
+   "ship_result": "splashdown",
+   "src": "ss-wiki"
+  },
+  {
+   "n": 12,
+   "date": "2026-05-22",
+   "booster": "B19",
+   "ship": "S39",
+   "launch": "success",
+   "booster_result": "lost",
+   "ship_result": "splashdown",
+   "src": "ss-wiki"
+  },
+  {
+   "n": 13,
+   "date": "2026-07-24",
+   "booster": "B20",
+   "ship": "S40",
+   "launch": "success",
+   "booster_result": "lost",
+   "ship_result": "splashdown",
+   "src": "ss-wiki"
+  },
+  {
+   "n": 14,
+   "date": "2026-09-28",
+   "booster": "B21",
+   "ship": "S41",
+   "launch": "success",
+   "booster_result": "splashdown",
+   "ship_result": "splashdown",
+   "src": "tn-starship"
+  },
+  {
+   "n": 15,
+   "date": "2026-11-13",
+   "booster": "B22",
+   "ship": "S42",
+   "launch": "success",
+   "booster_result": "splashdown",
+   "ship_result": "caught",
+   "src": "tn-starship"
+  },
+  {
+   "n": 16,
+   "date": "2026-12-21",
+   "booster": "B23",
+   "ship": "S43",
+   "launch": "success",
+   "booster_result": "caught",
+   "ship_result": "caught",
+   "src": "teslarati-16"
+  }
+ ]
+}

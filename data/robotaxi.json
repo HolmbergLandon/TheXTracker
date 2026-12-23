@@ -1,0 +1,348 @@
+{
+ "cities": [
+  {
+   "name": "Austin",
+   "state": "TX",
+   "status": "driverless",
+   "since": "2025-06-22",
+   "vehicles": [
+    "Cybercab",
+    "Model Y"
+   ],
+   "note": "Service area about 690 sq mi. Some faster roads and parts of Round Rock are limited since the December 15 crash.",
+   "as_of": "2026-12-21",
+   "src": "rr23"
+  },
+  {
+   "name": "Dallas",
+   "state": "TX",
+   "status": "driverless",
+   "since": "2026-04-18",
+   "vehicles": [
+    "Cybercab",
+    "Model Y"
+   ],
+   "note": "Cybercabs joined November 19.",
+   "as_of": "2026-12-13",
+   "src": "tn-guide"
+  },
+  {
+   "name": "Houston",
+   "state": "TX",
+   "status": "driverless",
+   "since": "2026-04-18",
+   "vehicles": [
+    "Model Y"
+   ],
+   "note": null,
+   "as_of": "2026-12-13",
+   "src": "rt-wiki"
+  },
+  {
+   "name": "Miami",
+   "state": "FL",
+   "status": "driverless",
+   "since": "2026-07-03",
+   "vehicles": [
+    "Cybercab",
+    "Model Y"
+   ],
+   "note": "Cybercabs joined December 10. Cybercab rides are a flat $5.",
+   "as_of": "2026-12-13",
+   "src": "tn-guide"
+  },
+  {
+   "name": "Orlando",
+   "state": "FL",
+   "status": "driverless",
+   "since": "2026-07-21",
+   "vehicles": [
+    "Model Y"
+   ],
+   "note": null,
+   "as_of": "2026-12-13",
+   "src": "rt-wiki"
+  },
+  {
+   "name": "Tampa",
+   "state": "FL",
+   "status": "driverless",
+   "since": "2026-07-21",
+   "vehicles": [
+    "Model Y"
+   ],
+   "note": null,
+   "as_of": "2026-12-13",
+   "src": "rt-wiki"
+  },
+  {
+   "name": "San Antonio",
+   "state": "TX",
+   "status": "live",
+   "since": "2026-11-09",
+   "vehicles": [
+    "Model Y"
+   ],
+   "note": "Our source does not say if a monitor rides along.",
+   "as_of": "2026-12-13",
+   "src": "tn-guide"
+  },
+  {
+   "name": "Fort Worth",
+   "state": "TX",
+   "status": "live",
+   "since": null,
+   "vehicles": [
+    "Model Y"
+   ],
+   "note": "Our source gives no start date or driver status.",
+   "as_of": "2026-12-13",
+   "src": "tn-guide"
+  },
+  {
+   "name": "San Francisco Bay Area",
+   "state": "CA",
+   "status": "safety-driver",
+   "since": null,
+   "vehicles": [
+    "Model Y"
+   ],
+   "note": "Tesla has applied to test without a driver.",
+   "as_of": "2026-12-21",
+   "src": "rr23"
+  },
+  {
+   "name": "Las Vegas",
+   "state": "NV",
+   "status": "announced",
+   "since": null,
+   "vehicles": [],
+   "note": null,
+   "as_of": "2026-12-15",
+   "src": "rr23"
+  },
+  {
+   "name": "Phoenix",
+   "state": "AZ",
+   "status": "announced",
+   "since": null,
+   "vehicles": [],
+   "note": null,
+   "as_of": "2026-12-15",
+   "src": "rr23"
+  },
+  {
+   "name": "Jacksonville",
+   "state": "FL",
+   "status": "announced",
+   "since": null,
+   "vehicles": [],
+   "note": null,
+   "as_of": "2026-12-15",
+   "src": "rr23"
+  }
+ ],
+ "fleet_history": [
+  {
+   "date": "2026-10-09",
+   "cybercab": 319,
+   "model_y": 420,
+   "unlabeled": 0,
+   "total": 739,
+   "src": "teslamag"
+  },
+  {
+   "date": "2026-10-18",
+   "cybercab": 349,
+   "model_y": 454,
+   "unlabeled": 0,
+   "total": 803,
+   "src": "teslamag"
+  },
+  {
+   "date": "2026-10-22",
+   "cybercab": 351,
+   "model_y": 507,
+   "unlabeled": 0,
+   "total": 858,
+   "src": "teslamag"
+  },
+  {
+   "date": "2026-10-30",
+   "cybercab": 573,
+   "model_y": 507,
+   "unlabeled": 0,
+   "total": 1080,
+   "src": "teslamag"
+  },
+  {
+   "date": "2026-11-06",
+   "cybercab": 573,
+   "model_y": 671,
+   "unlabeled": 0,
+   "total": 1244,
+   "src": "teslamag"
+  },
+  {
+   "date": "2026-11-13",
+   "cybercab": 573,
+   "model_y": 730,
+   "unlabeled": 0,
+   "total": 1303,
+   "src": "teslamag"
+  },
+  {
+   "date": "2026-11-20",
+   "cybercab": 773,
+   "model_y": 734,
+   "unlabeled": 0,
+   "total": 1507,
+   "src": "teslamag"
+  },
+  {
+   "date": "2026-11-27",
+   "cybercab": 1107,
+   "model_y": 734,
+   "unlabeled": 0,
+   "total": 1841,
+   "src": "teslamag"
+  },
+  {
+   "date": "2026-12-04",
+   "cybercab": 1224,
+   "model_y": 734,
+   "unlabeled": 0,
+   "total": 1958,
+   "src": "teslamag"
+  },
+  {
+   "date": "2026-12-13",
+   "cybercab": 1561,
+   "model_y": 734,
+   "unlabeled": 0,
+   "total": 2295,
+   "src": "tn-fleet"
+  },
+  {
+   "date": "2026-12-22",
+   "cybercab": 1712,
+   "model_y": 734,
+   "unlabeled": 0,
+   "total": 2446,
+   "src": "dmv-tesla"
+  }
+ ],
+ "fleet_note": "Counts vehicles registered with the Texas DMV, not vehicles carrying riders. Since November the registry has not named the model, so trackers infer it from each VIN. Florida does not publish an equal count.",
+ "metrics": [
+  {
+   "id": "fleet",
+   "label": "Tesla robotaxis registered in Texas",
+   "value": 2446,
+   "unit": "vehicles",
+   "display": "2,446",
+   "as_of": "2026-12-22",
+   "src": "dmv-tesla",
+   "note": null
+  },
+  {
+   "id": "cybercabs",
+   "label": "Of those, Cybercabs",
+   "value": 1712,
+   "unit": "vehicles",
+   "display": "1,712",
+   "as_of": "2026-12-22",
+   "src": "dmv-tesla",
+   "note": "Inferred from the VIN prefix."
+  },
+  {
+   "id": "active",
+   "label": "Robotaxis seen on the road",
+   "value": 1374,
+   "unit": "vehicles",
+   "display": "about 1,374",
+   "as_of": "2026-12-21",
+   "src": "rr23",
+   "note": "A minimum, from Robotaxi Tracker sightings."
+  },
+  {
+   "id": "miles",
+   "label": "Autonomous miles, by Tesla’s own counter",
+   "value": 12000000,
+   "unit": "miles",
+   "display": "over 12 million",
+   "as_of": "2026-12-13",
+   "src": "tn-fleet",
+   "note": null
+  }
+ ],
+ "safety": [
+  {
+   "id": "reports",
+   "label": "Tesla crash reports in the NHTSA file",
+   "value": 66,
+   "unit": "reports",
+   "display": "66",
+   "as_of": "2026-12-15",
+   "src": "teslant",
+   "note": "Up from 43. Reports record involvement, not fault."
+  },
+  {
+   "id": "injury",
+   "label": "Reports alleging an injury",
+   "value": 4,
+   "unit": "reports",
+   "display": "4",
+   "as_of": "2026-12-21",
+   "src": "rr23",
+   "note": "Up from 2."
+  },
+  {
+   "id": "waymo",
+   "label": "Waymo reports, for scale",
+   "value": 1608,
+   "unit": "reports",
+   "display": "1,608",
+   "as_of": "2026-12-21",
+   "src": "rr23",
+   "note": "Waymo runs a larger fleet over far more miles, so the totals are not a like-for-like comparison."
+  }
+ ],
+ "timeline": [
+  {
+   "date": "2025-06-22",
+   "title": "Austin opens to invited riders",
+   "text": "Model Ys, with a flat $4.20 fare.",
+   "src": "tn-guide"
+  },
+  {
+   "date": "2026-04-18",
+   "title": "Dallas and Houston open",
+   "text": "Both on the same day.",
+   "src": "rt-wiki"
+  },
+  {
+   "date": "2026-07-03",
+   "title": "Miami opens",
+   "text": "Orlando and Tampa follow on July 21.",
+   "src": "rt-wiki"
+  },
+  {
+   "date": "2026-09-03",
+   "title": "Cybercab carries its first riders",
+   "text": "NHTSA opens a query the same day into whether the car meets federal safety standards.",
+   "src": "rt-wiki"
+  },
+  {
+   "date": "2026-11-11",
+   "title": "Service goes to 24 hours",
+   "text": "In every city served.",
+   "src": "tn-guide"
+  },
+  {
+   "date": "2026-12-10",
+   "title": "Cybercab reaches Miami",
+   "text": "After Austin and Dallas.",
+   "src": "tn-guide"
+  }
+ ]
+}

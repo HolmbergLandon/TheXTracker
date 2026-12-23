@@ -1,0 +1,192 @@
+{
+ "tsla-q3-deliveries": {
+  "name": "Tesla investor relations",
+  "url": "https://ir.tesla.com/press-release/tesla-third-quarter-2026-production-deliveries-and-deployments",
+  "kind": "primary"
+ },
+ "tsla-q2-deck": {
+  "name": "Tesla Q2 2026 update",
+  "url": "https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q2-2026-Update.pdf",
+  "kind": "primary"
+ },
+ "tsla-q3-deck": {
+  "name": "Tesla Q3 2026 update, slide summary",
+  "url": "https://inferraai.com/slides/TSLA/537/",
+  "kind": "press"
+ },
+ "electrek-q3": {
+  "name": "Electrek",
+  "url": "https://electrek.co/2026/10/21/tesla-tsla-q3-2026-financial-results/",
+  "kind": "press"
+ },
+ "tsla-quarters": {
+  "name": "Leverage Shares",
+  "url": "https://leverageshares.com/us/insights/tesla-q4-2026-deliveries/",
+  "kind": "press"
+ },
+ "spcx-q2": {
+  "name": "SpaceX Q2 2026 results",
+  "url": "https://s21.q4cdn.com/184289198/files/doc_financials/2026/q2/SpaceX-Reports-Second-Quarter-2026-Results.pdf",
+  "kind": "primary"
+ },
+ "spcx-q3": {
+  "name": "Orbital Alpha, from SpaceX Q3 results",
+  "url": "https://www.orbitalpha.cloud/results/spcx-q3-2026",
+  "kind": "press"
+ },
+ "spcx-fin": {
+  "name": "SpaceX Chart",
+  "url": "https://spacexchart.com/financials",
+  "kind": "reference"
+ },
+ "ipo-wiki": {
+  "name": "Wikipedia, SpaceX IPO",
+  "url": "https://en.wikipedia.org/wiki/Initial_public_offering_of_SpaceX",
+  "kind": "reference"
+ },
+ "spacex-wiki": {
+  "name": "Wikipedia, SpaceX",
+  "url": "https://en.wikipedia.org/wiki/SpaceX",
+  "kind": "reference"
+ },
+ "starlink-wiki": {
+  "name": "Wikipedia, Starlink",
+  "url": "https://en.wikipedia.org/wiki/Starlink",
+  "kind": "reference"
+ },
+ "yahoo-tsla": {
+  "name": "Yahoo Finance",
+  "url": "https://finance.yahoo.com/quote/TSLA/",
+  "kind": "press"
+ },
+ "fool-spcx": {
+  "name": "The Motley Fool",
+  "url": "https://www.fool.com/coverage/stock-market-today/2026/12/22/stock-market-today-dec-22-spacex-falls-as-tech-stocks-sell-off-amid-starship-s-historic-return/",
+  "kind": "press"
+ },
+ "massive-tsla": {
+  "name": "Massive",
+  "url": "https://massive.com/quote/tsla",
+  "kind": "press"
+ },
+ "dmv": {
+  "name": "Texas DMV automated vehicle registry",
+  "url": "https://txmccs.txdmv.gov/automated-vehicles/",
+  "kind": "primary"
+ },
+ "dmv-tesla": {
+  "name": "Texas DMV registry, Tesla Robotaxi",
+  "url": "https://txmccs.txdmv.gov/truckstop/companies/81edcff1-8a6e-4ed0-be1f-60668515e223/automated-motor-vehicles",
+  "kind": "primary"
+ },
+ "ll2": {
+  "name": "Launch Library 2",
+  "url": "https://thespacedevs.com/llapi",
+  "kind": "tracker"
+ },
+ "teslamag": {
+  "name": "Tesla Mag, from Texas DMV",
+  "url": "https://www.tesla-mag.com/en/tesla-robotaxi-fleet/",
+  "kind": "tracker"
+ },
+ "tn-fleet": {
+  "name": "Tesla North, from Texas DMV",
+  "url": "https://teslanorth.com/2026/12/13/tesla-robotaxi-wait-times-cybercab-fleet-expansion/",
+  "kind": "press"
+ },
+ "rr23": {
+  "name": "The RoboTaxi Report",
+  "url": "https://robotaxireport.com/report/issue-23-cybercab-hits-a-barrier-as-tesla-seeks-california-testing/",
+  "kind": "press"
+ },
+ "tn-guide": {
+  "name": "Tesla North city guide",
+  "url": "https://teslanorth.com/tesla-robotaxi-cybercab-guide/",
+  "kind": "press"
+ },
+ "rt-wiki": {
+  "name": "Wikipedia, Tesla Robotaxi",
+  "url": "https://en.wikipedia.org/wiki/Tesla_Robotaxi",
+  "kind": "reference"
+ },
+ "tc-crash": {
+  "name": "TechCrunch",
+  "url": "https://techcrunch.com/2026/12/17/tesla-cybercab-crash-in-texas-comes-amid-robotaxi-expansion/",
+  "kind": "press"
+ },
+ "qz-crash": {
+  "name": "Quartz",
+  "url": "https://qz.com/tesla-robotaxi-cybercab-crash-austin-roads-121826",
+  "kind": "press"
+ },
+ "teslant": {
+  "name": "TeslAnt, from NHTSA data",
+  "url": "https://teslant.com/en/news/tesla-robotaxi-nhtsa-15-driverless-crashes-october-november-airbag-2026-12",
+  "kind": "press"
+ },
+ "basenor-fleet": {
+  "name": "Basenor",
+  "url": "https://www.basenor.com/blogs/news/tesla-austin-robotaxi-fleet-hits-2-295-with-335-cybercabs-added",
+  "kind": "press"
+ },
+ "rl": {
+  "name": "RocketLaunch.org",
+  "url": "https://rocketlaunch.org/launch-schedule/spacex",
+  "kind": "tracker"
+ },
+ "spacebytes": {
+  "name": "SpaceBytes",
+  "url": "https://spacebytes.net/launches/",
+  "kind": "tracker"
+ },
+ "f9-wiki": {
+  "name": "Wikipedia, Falcon launches",
+  "url": "https://en.wikipedia.org/wiki/List_of_Falcon_9_and_Falcon_Heavy_launches",
+  "kind": "reference"
+ },
+ "ss-wiki": {
+  "name": "Wikipedia, Starship launches",
+  "url": "https://en.wikipedia.org/wiki/List_of_Starship_launches",
+  "kind": "reference"
+ },
+ "tn-starship": {
+  "name": "Tesla North flight tracker",
+  "url": "https://teslanorth.com/spacex-starship-flight-tracker/",
+  "kind": "press"
+ },
+ "teslarati-16": {
+  "name": "Teslarati",
+  "url": "https://www.teslarati.com/spacex-completes-first-ever-double-catch-starship-booster-16/",
+  "kind": "press"
+ },
+ "ti-florida": {
+  "name": "Tech Insider",
+  "url": "https://tech-insider.org/spacex-starship-florida-launch-date-2026/",
+  "kind": "press"
+ },
+ "kt-week": {
+  "name": "KeepTrack",
+  "url": "https://keeptrack.space/week-in-review/week-in-review-2026-12-20",
+  "kind": "tracker"
+ },
+ "semi-wiki": {
+  "name": "Wikipedia, Tesla Semi",
+  "url": "https://en.wikipedia.org/wiki/Tesla_Semi",
+  "kind": "reference"
+ },
+ "nl-wiki": {
+  "name": "Wikipedia, Neuralink",
+  "url": "https://en.wikipedia.org/wiki/Neuralink",
+  "kind": "reference"
+ },
+ "fox5": {
+  "name": "FOX5 Las Vegas",
+  "url": "https://www.fox5vegas.com/2026/12/21/clark-county-issues-occupancy-certificate-vegas-loop-paradise-line/",
+  "kind": "press"
+ },
+ "tsla-8k-1207": {
+  "name": "Tesla 8-K",
+  "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026077532/tsla-20261207.htm",
+  "kind": "primary"
+ }
+}

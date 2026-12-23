@@ -1,0 +1,10 @@
+{
+ "schema": 1,
+ "updated": "2026-12-23T03:50:00Z",
+ "headline": {
+  "title": "Starship flew to orbit, and both halves came back",
+  "text": "Flight 16 lifted off December 21 with 24 Starlink V3 satellites. The tower caught the booster minutes later and the ship the next afternoon, the first double catch.",
+  "src": "teslarati-16"
+ },
+ "notes": "First version, seeded by hand."
+}

@@ -1,0 +1,130 @@
+[
+ {
+  "company": "Tesla",
+  "form": "8-K",
+  "filed": "2026-12-07",
+  "title": "Merger talks with SpaceX ended",
+  "summary": "The companies could not agree on terms, including valuation. The special committee was dissolved.",
+  "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026077532/tsla-20261207.htm"
+ },
+ {
+  "company": "SpaceX",
+  "form": "8-K",
+  "filed": "2026-12-07",
+  "title": "Merger talks with Tesla ended",
+  "summary": "The parties could not agree on price and other terms.",
+  "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026077534/spcx-20261207.htm"
+ },
+ {
+  "company": "SpaceX",
+  "form": "8-K",
+  "filed": "2026-12-04",
+  "title": "Equipment lease for data centers",
+  "summary": "A master lease signed December 1 covers GPU pods and related equipment.",
+  "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026077444/spcx-20261201.htm"
+ },
+ {
+  "company": "Tesla",
+  "form": "8-K",
+  "filed": "2026-12-04",
+  "title": "Annual meeting vote results",
+  "summary": "Results from the December 3 shareholder meeting.",
+  "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026077324/tsla-20261203.htm"
+ },
+ {
+  "company": "SpaceX",
+  "form": "8-K",
+  "filed": "2026-11-06",
+  "title": "Director Donald Harrison resigns",
+  "summary": "The filing says it was not due to a disagreement with the company.",
+  "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026071689/spcx-20261104.htm"
+ },
+ {
+  "company": "SpaceX",
+  "form": "8-K",
+  "filed": "2026-10-26",
+  "title": "Other events",
+  "summary": null,
+  "url": "https://www.sec.gov/Archives/edgar/data/1181412/000110465926118614/tm2628247d1_8k.htm"
+ },
+ {
+  "company": "SpaceX",
+  "form": "10-Q",
+  "filed": "2026-10-22",
+  "title": "Quarterly report, Q3 2026",
+  "summary": "Says SpaceX formed a special committee to evaluate combining with Tesla.",
+  "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm"
+ },
+ {
+  "company": "Tesla",
+  "form": "10-Q",
+  "filed": "2026-10-22",
+  "title": "Quarterly report, Q3 2026",
+  "summary": "Says the board formed a special committee to explore closer ties with SpaceX.",
+  "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/tsla-20260930.htm"
+ },
+ {
+  "company": "SpaceX",
+  "form": "8-K",
+  "filed": "2026-10-20",
+  "title": "Third quarter results",
+  "summary": "Revenue of $14.6 billion and net income of $4.4 billion.",
+  "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spcx-20261020.htm"
+ },
+ {
+  "company": "Tesla",
+  "form": "DEF 14A",
+  "filed": "2026-10-19",
+  "title": "Proxy statement for the annual meeting",
+  "summary": "Lists Elon Musk’s holding at 699,580,882 shares.",
+  "url": "https://www.sec.gov/Archives/edgar/data/1318605/000110465926116700/tm267596-1_def14a.htm"
+ },
+ {
+  "company": "SpaceX",
+  "form": "8-K",
+  "filed": "2026-08-14",
+  "title": "Merger with Cursor completed",
+  "summary": null,
+  "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026056945/spcx-20260814.htm"
+ },
+ {
+  "company": "SpaceX",
+  "form": "10-Q",
+  "filed": "2026-08-04",
+  "title": "Quarterly report, Q2 2026",
+  "summary": "The first quarterly report as a public company.",
+  "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026052535/spcx-20260630.htm"
+ },
+ {
+  "company": "SpaceX",
+  "form": "8-K",
+  "filed": "2026-08-04",
+  "title": "Second quarter results",
+  "summary": "Revenue of $7.8 billion and a net loss of $541 million.",
+  "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026052515/spcx-20260804.htm"
+ },
+ {
+  "company": "SpaceX",
+  "form": "8-K",
+  "filed": "2026-06-26",
+  "title": "Senior notes offering closed",
+  "summary": null,
+  "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026045763/spcx-closing8xkjune2026.htm"
+ },
+ {
+  "company": "SpaceX",
+  "form": "8-K",
+  "filed": "2026-06-23",
+  "title": "Senior notes offering priced",
+  "summary": null,
+  "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026044955/spcx-pricing8xk.htm"
+ },
+ {
+  "company": "SpaceX",
+  "form": "424B4",
+  "filed": "2026-06-12",
+  "title": "IPO prospectus",
+  "summary": "Sets the price at $135 a share. Musk holds about 82.4% of the vote after the offering.",
+  "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm"
+ }
+]

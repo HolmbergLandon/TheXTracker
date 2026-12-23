@@ -1,0 +1,164 @@
+{
+ "quarters": [
+  {
+   "q": "2025-Q2",
+   "production": 410244,
+   "deliveries": 384122,
+   "storage_gwh": 9.6,
+   "revenue_m": 22496,
+   "net_income_m": 1172,
+   "src": "tsla-q2-deck"
+  },
+  {
+   "q": "2025-Q3",
+   "production": 447450,
+   "deliveries": 497099,
+   "storage_gwh": 12.5,
+   "revenue_m": 28095,
+   "net_income_m": 1373,
+   "src": "tsla-q2-deck"
+  },
+  {
+   "q": "2025-Q4",
+   "production": 434358,
+   "deliveries": 418227,
+   "storage_gwh": 14.2,
+   "revenue_m": 24901,
+   "net_income_m": 840,
+   "src": "tsla-q2-deck"
+  },
+  {
+   "q": "2026-Q1",
+   "production": 408386,
+   "deliveries": 358023,
+   "storage_gwh": 8.8,
+   "revenue_m": 22387,
+   "net_income_m": 477,
+   "src": "tsla-q2-deck"
+  },
+  {
+   "q": "2026-Q2",
+   "production": 451758,
+   "deliveries": 480126,
+   "storage_gwh": 13.5,
+   "revenue_m": 28236,
+   "net_income_m": 1114,
+   "src": "tsla-q2-deck"
+  },
+  {
+   "q": "2026-Q3",
+   "production": 464391,
+   "deliveries": 486532,
+   "storage_gwh": 13.7,
+   "revenue_m": 28050,
+   "net_income_m": 787,
+   "src": "electrek-q3"
+  }
+ ],
+ "latest": [
+  {
+   "id": "deliveries",
+   "label": "Vehicles delivered, Q3 2026",
+   "value": 486532,
+   "unit": "vehicles",
+   "display": "486,532",
+   "as_of": "2026-09-30",
+   "src": "tsla-q3-deliveries",
+   "note": null
+  },
+  {
+   "id": "storage",
+   "label": "Energy storage deployed, Q3 2026",
+   "value": 13.7,
+   "unit": "GWh",
+   "display": "13.7 GWh",
+   "as_of": "2026-09-30",
+   "src": "tsla-q3-deliveries",
+   "note": null
+  },
+  {
+   "id": "fsd",
+   "label": "Active FSD subscriptions",
+   "value": 1740000,
+   "unit": "subscriptions",
+   "display": "1.74 million",
+   "as_of": "2026-09-30",
+   "src": "tsla-q3-deck",
+   "note": "Up from 1.04 million a year earlier."
+  },
+  {
+   "id": "cash",
+   "label": "Cash and investments",
+   "value": 45400000000.0,
+   "unit": "USD",
+   "display": "$45.4 billion",
+   "as_of": "2026-09-30",
+   "src": "electrek-q3",
+   "note": null
+  },
+  {
+   "id": "capex",
+   "label": "Capital spending, first nine months of 2026",
+   "value": 13010000000.0,
+   "unit": "USD",
+   "display": "$13.0 billion",
+   "as_of": "2026-09-30",
+   "src": "electrek-q3",
+   "note": "Guidance for the year is more than $25 billion."
+  },
+  {
+   "id": "chargers",
+   "label": "Supercharger connectors",
+   "value": 84465,
+   "unit": "connectors",
+   "display": "84,465",
+   "as_of": "2026-09-30",
+   "src": "tsla-q3-deck",
+   "note": "At 8,904 stations."
+  }
+ ],
+ "rollouts": [
+  {
+   "name": "Cybercab",
+   "status": "ramping",
+   "text": "In production at Giga Texas. Carrying riders in Austin, Dallas and Miami.",
+   "as_of": "2026-12-17",
+   "src": "tc-crash"
+  },
+  {
+   "name": "FSD (Supervised)",
+   "status": "live",
+   "text": "More than 75% of new North American deliveries include it. Approved in nine EU countries.",
+   "as_of": "2026-09-30",
+   "src": "tsla-q3-deck"
+  },
+  {
+   "name": "Tesla Semi",
+   "status": "ramping",
+   "text": "Volume production has begun on the Nevada line, with installed capacity of 25,000 a year.",
+   "as_of": "2026-09-30",
+   "src": "tsla-q3-deck"
+  },
+  {
+   "name": "Optimus",
+   "status": "ramping",
+   "text": "Production started in Fremont, listed as early ramp. A Texas line is under construction.",
+   "as_of": "2026-09-30",
+   "src": "tsla-q3-deck"
+  },
+  {
+   "name": "Megafactory Texas",
+   "status": "ramping",
+   "text": "Megapack production has begun. Listed capacity is 50 GWh a year.",
+   "as_of": "2026-09-30",
+   "src": "tsla-q3-deck"
+  },
+  {
+   "name": "Next-generation Roadster",
+   "status": "planned",
+   "text": "Unveiled October 15, 2026. Still listed as design development, with no production site named.",
+   "as_of": "2026-09-30",
+   "src": "tsla-q3-deck"
+  }
+ ]
+}

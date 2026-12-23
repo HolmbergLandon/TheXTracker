@@ -1,0 +1,48 @@
+// Checks data/*.json against DATA-FORMAT.md. Run: node tools/validate.mjs
+import { readFileSync } from 'node:fs';
+const dir = new URL('../data/', import.meta.url), bad = [], D = {};
+const err = (w, m) => bad.push(`${w}: ${m}`);
+for (const f of ['meta', 'sources', 'updates', 'stocks', 'tesla', 'spacex', 'robotaxi', 'launches', 'filings', 'companies']) {
+  try { D[f] = JSON.parse(readFileSync(new URL(f + '.json', dir), 'utf8')); } catch (e) { err(f, e.message); }
+}
+if (!bad.length) {
+  const today = new Date(Date.now() + 864e5).toISOString().slice(0, 10);
+  const isDate = d => /^\d{4}-\d\d-\d\d$/.test(d) && !isNaN(new Date(d));
+  const src = (w, id) => D.sources[id] || err(w, `unknown source "${id}"`);
+  const past = (w, d) => isDate(d) ? d > today && err(w, `date in the future: ${d}`) : err(w, `bad date "${d}"`);
+  const numOrNull = (w, o, ks) => ks.forEach(k => o[k] === null || Number.isFinite(o[k]) || err(w, `${k} must be a number or null`));
+  const text = (w, o, ks) => ks.forEach(k => typeof o[k] === 'string' && o[k].trim() || err(w, `${k} is empty`));
+  const oneOf = (w, v, l) => l.includes(v) || err(w, `"${v}" is not one of ${l.join(', ')}`);
+  const sorted = (w, a, dir) => a.every((x, i) => !i || (dir > 0 ? a[i - 1] <= x : a[i - 1] >= x)) || err(w, dir > 0 ? 'must be oldest first' : 'must be newest first');
+  const uniq = (w, a) => new Set(a).size === a.length || err(w, 'has duplicates');
+  const metric = (w, m) => { text(w, m, ['id', 'label', 'display']); numOrNull(w, m, ['value']); past(w, m.as_of); src(w, m.src); };
+  const roll = (w, r) => { text(w, r, ['name', 'text']); oneOf(w, r.status, ['live', 'ramping', 'testing', 'planned', 'delayed']); past(w, r.as_of); src(w, r.src); };
+
+  if (isNaN(new Date(D.meta.updated))) err('meta', 'bad updated time');
+  text('meta.headline', D.meta.headline ?? {}, ['title', 'text']); src('meta.headline', D.meta.headline?.src);
+  for (const [k, s] of Object.entries(D.sources)) { /^https:\/\//.test(s.url) || err('sources.' + k, 'url must be https'); text('sources.' + k, s, ['name']); }
+  D.updates.forEach((u, i) => { const w = `updates[${i}]`; past(w, u.date); text(w, u, ['title', 'text']); src(w, u.src); oneOf(w, u.topic, ['tesla', 'spacex', 'robotaxi', 'launch', 'filing', 'other']); });
+  sorted('updates', D.updates.map(u => u.date), -1);
+  for (const [k, s] of Object.entries(D.stocks)) { for (const f of ['close', 'prev_close', 'market_cap']) if (!(s[f] > 0)) err('stocks.' + k, `${f} must be above zero`); past('stocks.' + k, s.as_of); past('stocks.' + k, s.market_cap_as_of); src('stocks.' + k, s.src); src('stocks.' + k, s.market_cap_src); if (Math.abs(s.close / s.prev_close - 1) > .3) err('stocks.' + k, 'moved over 30% in a day, check it'); }
+  for (const c of ['tesla', 'spacex']) {
+    D[c].latest.forEach(m => metric(`${c}.latest.${m.id}`, m)); D[c].rollouts.forEach(r => roll(`${c}.rollouts.${r.name}`, r));
+    const q = D[c].quarters.map(x => x.q); sorted(c + '.quarters', q, 1); uniq(c + '.quarters', q);
+    D[c].quarters.forEach(x => { /^\d{4}-Q[1-4]$/.test(x.q) || err(c, `bad quarter ${x.q}`); const { q: _, src: s, ...n } = x; numOrNull(`${c}.${x.q}`, n, Object.keys(n)); if (Object.values(n).some(v => v !== null)) src(`${c}.${x.q}`, s); });
+  }
+  D.spacex.quarters.forEach(x => { if (x.revenue_m !== null && Math.abs(x.ai_m + x.connectivity_m + x.space_m - x.revenue_m) > 5) err('spacex.' + x.q, 'segments do not add up to revenue'); });
+  D.spacex.starship.forEach(f => { const w = 'starship ' + f.n; past(w, f.date); src(w, f.src); oneOf(w, f.launch, ['success', 'failure', 'planned']); for (const k of ['booster_result', 'ship_result']) oneOf(w, f[k], ['caught', 'splashdown', 'lost', 'none', 'planned']); });
+  const R = D.robotaxi;
+  R.cities.forEach(c => { const w = 'city ' + c.name; oneOf(w, c.status, ['driverless', 'safety-driver', 'live', 'announced']); past(w, c.as_of); if (c.since) past(w, c.since); src(w, c.src); Array.isArray(c.vehicles) || err(w, 'vehicles must be a list'); });
+  R.fleet_history.forEach(h => { const w = 'fleet ' + h.date; past(w, h.date); src(w, h.src); if (h.cybercab + h.model_y + h.unlabeled !== h.total) err(w, 'parts do not add up to total'); });
+  sorted('fleet_history', R.fleet_history.map(h => h.date), 1); uniq('fleet_history', R.fleet_history.map(h => h.date));
+  [...R.metrics, ...R.safety].forEach(m => metric('robotaxi.' + m.id, m)); R.timeline.forEach(t => { past('timeline', t.date); src('timeline', t.src); });
+  const L = [...D.launches.upcoming, ...D.launches.recent]; uniq('launches', L.map(l => l.id)); past('launches', D.launches.as_of);
+  L.forEach(l => { const w = 'launch ' + l.id; text(w, l, ['id', 'mission', 'vehicle', 'site']); /^\d{4}-\d\d-\d\dT[\d:]+Z$/.test(l.net) && !isNaN(new Date(l.net)) || err(w, 'net must be UTC time ending in Z'); oneOf(w, l.precision, ['time', 'day', 'month', 'quarter']); src(w, l.src); });
+  const C = D.launches.counts; past('launches.counts', C.as_of); src('launches.counts', C.src); if (C.falcon_9 + C.falcon_heavy + C.starship !== C.total) err('launches.counts', 'parts do not add up to total');
+  D.launches.upcoming.forEach(l => oneOf(l.id, l.status, ['go', 'tbc', 'tbd'])); D.launches.recent.forEach(l => oneOf(l.id, l.status, ['success', 'failure', 'partial']));
+  D.filings.forEach((f, i) => { const w = `filings[${i}]`; oneOf(w, f.company, ['Tesla', 'SpaceX']); past(w, f.filed); text(w, f, ['form', 'title']); f.url?.startsWith('https://www.sec.gov/') || err(w, 'url must be on sec.gov'); });
+  sorted('filings', D.filings.map(f => f.filed), -1); uniq('filings', D.filings.map(f => f.url));
+  D.companies.forEach(c => { text('company', c, ['name', 'what', 'status']); past(c.name, c.as_of); src(c.name, c.src); });
+}
+if (bad.length) { console.error(bad.join('\n')); console.error(`\n${bad.length} problem(s). Do not publish.`); process.exit(1); }
+console.log('All data files are valid.');
