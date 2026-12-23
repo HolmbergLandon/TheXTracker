@@ -34,14 +34,16 @@ const left = l => { const s = Math.max(0, (new Date(l.net) - Date.now()) / 1000 
 const band = (html, cls = '') => `<section class="band ${cls}">${html}</section>`;
 const head = (t, extra = '', lead = '') => `<div class="head"><div><h2>${t}</h2>${lead ? `<p class="lead">${lead}</p>` : ''}</div>${extra}</div>`;
 const strip = a => `<div class="strip">${a.filter(Boolean).map(([label, value, note = '', href]) => `<${href ? `a href="${href}"` : 'div'}><span>${label}</span><b>${value}</b><small>${note}</small></${href ? 'a' : 'div'}>`).join('')}</div>`;
-const facts = a => strip(a.map(m => [esc(m.label), esc(m.display), `${m.note ? esc(m.note) + ' ' : ''}${cite(m.src, m.as_of)}`]));
+const facts = a => strip(a.map(m => [esc(m.label), esc(m.display), `${m.note ? `<i>${esc(m.note)}</i>` : ''}${cite(m.src, m.as_of)}`]));
 const hero = (k, title, text, { extra = '', nums = '', cls = '', cap = credit(k), art = photo(k, 'fetchpriority="high"') } = {}) => `<section class="hero ${cls}">${art}<div class="say"><h1>${title}</h1>${text ? `<p>${text}</p>` : ''}${extra}</div>${nums}<p class="cap">${cap}</p></section>`;
 const car = () => `<div class="car">${photo('cybercab')}${photo('cybercab', 'aria-hidden="true"').replace(/alt="[^"]*"/, 'alt=""')}</div>`;
 // One line style for launches, news, filings and milestones: date, title, one short line, status.
 const rows = a => `<ul class="rows">${a.map(r => `<li><time>${r.date}</time><div><h3>${r.title}</h3>${r.text ? `<p>${r.text}</p>` : ''}</div><div class="end">${r.end || ''}</div></li>`).join('')}</ul>`;
 const TOPIC = { tesla: 'Tesla', spacex: 'SpaceX', robotaxi: 'Robotaxi', launch: 'Launch', filing: 'Filing', other: 'Other' };
 const rowDay = d => d.startsWith(D.meta.updated.slice(0, 4)) ? shortDay(d) : `${shortDay(d)} <small>${d.slice(0, 4)}</small>`;
-const news = a => rows(a.map(u => ({ date: rowDay(u.date), title: esc(u.title), text: esc(u.text), end: `${u.topic ? `<span class="tag">${TOPIC[u.topic]}</span>` : ''}${cite(u.src)}${u.post_url ? ` <a class="src" href="${safe(u.post_url)}">Post</a>` : ''}` })));
+const headline = u => D.sources[u.src] ? `<a href="${safe(D.sources[u.src].url)}">${esc(u.title)}</a>` : esc(u.title);
+const usDay = t => new Date(t).toLocaleDateString('en-CA', { timeZone: 'America/Chicago' });
+const news = a => rows(a.map(u => ({ date: rowDay(u.date), title: headline(u), text: esc(u.text), end: `${u.topic ? `<span class="tag">${TOPIC[u.topic]}</span>` : ''}${cite(u.src)}${u.post_url ? ` <a class="src" href="${safe(u.post_url)}">Post</a>` : ''}` })));
 // Tesla's counter, carried forward at the current pace. It stops after 36 hours without a new reading.
 const pace = () => D.robotaxi_miles.pace || D.robotaxi_miles.tesla_pace;
 const milesNow = () => Math.floor(D.robotaxi_miles.miles + Math.min(36 * 36e5, Math.max(0, Date.now() - new Date(D.robotaxi_miles.read_at))) / 864e5 * pace().day);
@@ -49,5 +51,5 @@ const table = (heads, rows, cls = 'stack', rowAttr = () => '') => `<table class=
 const seg = (name, opts, on) => `<div class="seg" role="group" aria-label="${esc(name)}">${opts.map(([v, t, n]) => `<button type="button" data-v="${esc(v)}" aria-pressed="${v === on}">${esc(t)}${n != null ? `<i>${n}</i>` : ''}</button>`).join('')}</div>`;
 const press = (box, v) => box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
 // Launches per pad this year, counted from the launch history.
-const thisYear = () => D.launch_history.as_of.slice(0, 4);
+const thisYear = () => String(D.launches.counts.year);
 const padCount = id => D.launch_history.rows.filter(r => r[2] === id && r[0].startsWith(thisYear())).length;

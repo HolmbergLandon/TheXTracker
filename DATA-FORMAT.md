@@ -33,7 +33,7 @@ The site is static HTML/CSS/JS. Everything that changes lives in `data/*.json`; 
 | `safety_report.json` | Tesla's safety report: miles by city and week, conditions, and results. City miles must add up to `total` | when Tesla updates it |
 | `tesla_cities.json` | Tesla's own list of available and coming cities. Each available city must be running in `robotaxi.json` | daily |
 
-`launch_history.json` must hold as many rows for the current year as `launches.json` `counts.total`. The validator checks this.
+`launch_history.json` must hold as many rows for the current year as `launches.json` `counts.total`. The validator checks this. On January 1, change `counts.year` and `launch_history.json` `as_of` together, with the new counts at 0.
 
 ## Writing for a glance
 News titles are at most 48 characters and the text at most 90, in one or two short sentences. The home page headline title is at most 40 and its text at most 110. Leave out anything the title already says. The validator checks the news limits.

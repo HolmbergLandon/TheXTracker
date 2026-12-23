@@ -35,23 +35,24 @@ function draw(svg) {
   const t = (x, y, s, cls = '', a = 'middle') => `<text x="${x}" y="${y}" text-anchor="${a}" class="${cls}">${esc(s)}</text>`, k = 1 - (1 - c.t) ** 3;
   const bars = v.kind === 'bars', tot = r => v.kind === 'lines' ? Math.max(...v.series.map(s => r[s.key] || 0)) : v.series.reduce((a, s) => a + (r[s.key] || 0), 0);
   const vals = rows.map(tot), max = Math.max(0, ...vals), min = Math.min(0, ...vals), y = a => T + (max - a) / (max - min || 1) * (H - T - B - (min < 0 ? 22 : 0));
-  let o = `<defs>${v.series.map((s, i) => `<linearGradient id="${id}g${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${COL[s.color]}" stop-opacity=".42"/><stop offset="1" stop-color="${COL[s.color]}" stop-opacity="0"/></linearGradient>`).join('')}<clipPath id="${id}c"><rect x="-10" y="-20" width="${(W + 20) * k}" height="${H + 40}"/></clipPath></defs>`;
+  let o = `<defs>${v.series.map((s, i) => `<linearGradient id="${id}g${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${COL[s.color]}" stop-opacity=".42"/><stop offset="1" stop-color="${COL[s.color]}" stop-opacity="0"/></linearGradient>`).join('')}${v.series.map((s, i) => `<linearGradient id="${id}b${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${COL[s.color]}"/><stop offset="1" stop-color="${COL[s.color]}" stop-opacity=".6"/></linearGradient>`).join('')}<linearGradient id="${id}lit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d79c"/><stop offset="1" stop-color="#b98f42"/></linearGradient><clipPath id="${id}c"><rect x="-10" y="-20" width="${(W + 20) * k}" height="${H + 40}"/></clipPath></defs>`;
   if (bars) {
-    const step = W / n, w = Math.min(46, step * .46), lit = c.hot ?? n - 1;
+    let li = n - 1; while (li > 0 && totalOf(v, rows[li]) == null) li--;
+    const step = W / n, w = Math.min(46, step * .46), lit = c.hot ?? li, one = v.series.length === 1;
     rows.forEach((r, i) => {
       const cx = step * (i + .5), x = cx - w / 2, on = i === lit, none = v.series.every(s => r[s.key] == null); let acc = 0;
-      o += `<rect x="${x}" y="${T}" width="${w}" height="${y(0) - T}" rx="5" fill="#fff" opacity="${on ? .07 : .03}"/>`;
+      if (c.hot === i) o += `<rect x="${x - 8}" y="4" width="${w + 16}" height="${H - 6}" rx="8" fill="#fff" opacity=".05"/>`;
       v.series.forEach((s, j) => {
         const q = (r[s.key] || 0) * k; if (!q) return;
         const a = y(Math.max(acc, acc + q)), h = Math.max(2, Math.abs(y(acc + q) - y(acc)) - (j ? 3 : 0)); acc += q;
-        o += `<rect x="${x}" y="${a}" width="${w}" height="${h}" rx="${Math.min(5, h / 2)}" fill="${q < 0 ? '#e0705c' : COL[s.color]}" opacity="${on ? 1 : .34}"/>`;
+        o += `<rect x="${x}" y="${a}" width="${w}" height="${h}" rx="${Math.min(5, h / 2)}" fill="${q < 0 ? '#e0705c' : one && on ? `url(#${id}lit)` : `url(#${id}b${j})`}" opacity="${on ? 1 : one ? .5 : .62}"/>`;
       });
       o += t(cx, none ? y(0) - 10 : vals[i] < 0 ? y(vals[i]) + 18 : y(vals[i] * k) - 10, none ? 'n/a' : v.fmt(vals[i]), on ? 'v' : '') + t(cx, H - 6, step < 70 ? r.label.replace(/ 20/, ' ’') : r.label, on ? 'v' : '');
     });
     c.at = px => Math.max(0, Math.min(n - 1, px / step | 0));
   } else {
     const t0 = +localDay(rows[0].date), t1 = +localDay(rows[n - 1].date), x = r => (localDay(r.date) - t0) / (t1 - t0 || 1) * (W - 8) + 1, g = niceStep(max);
-    let grid = ''; for (let j = 1; j <= 3; j++) if (g * j < max) { o += `<line x1="0" x2="${W}" y1="${y(g * j)}" y2="${y(g * j)}" stroke="#fff" opacity=".07"/>`; grid += t(0, y(g * j) - 7, v.fmt(g * j), '', 'start'); }
+    let grid = ''; for (let j = 1; g * j < max; j++) { o += `<line x1="0" x2="${W}" y1="${y(g * j)}" y2="${y(g * j)}" stroke="#fff" opacity=".07"/>`; grid += t(0, y(g * j) - 7, v.fmt(g * j), '', 'start'); }
     o += `<g clip-path="url(#${id}c)">`; const base = rows.map(() => 0), ends = [];
     v.series.forEach((s, i) => {
       const p = rows.map((r, j) => [r, j]).filter(([r]) => r[s.key] != null), low = base.slice(); if (!p.length) return;
@@ -67,7 +68,7 @@ function draw(svg) {
   }
   svg.innerHTML = o + `<rect width="${W}" height="${H}" fill="transparent"/>`;
 }
-const niceStep = m => { const s = m / 3, p = 10 ** Math.floor(Math.log10(s || 1)); return [1, 2, 5, 10].map(k => k * p).filter(k => k <= s).at(-1) || p; };
+const niceStep = m => { const s = (m || 1) / 4, p = 10 ** Math.floor(Math.log10(s)); return [1, 2, 5, 10].map(k => k * p).find(k => k >= s); };
 // Each chart draws itself in the first time it is seen.
 const seenOnce = new IntersectionObserver(es => es.forEach(e => {
   const c = charts[e.target.dataset.chart]; if (!e.isIntersecting || !c || c.seen) return; c.seen = true; seenOnce.unobserve(e.target); if (still) return;
@@ -78,12 +79,14 @@ const showTip = (e, text) => { tip.textContent = text; tip.hidden = false; tip.s
 let hotSvg = null;
 const point = (svg, i) => { const c = charts[svg.dataset.chart]; if (!c || c.hot === i) return; c.hot = i; draw(svg); readout(svg.closest('figure')); };
 const hideTip = () => { tip.hidden = true; if (hotSvg) point(hotSvg, null); hotSvg = null; };
-document.addEventListener('pointermove', e => {
+const touch = e => {
   const svg = e.target.closest?.('svg[data-chart]'), el = e.target.closest?.('[data-tip]');
   if (el) { hideTip(); return showTip(e, el.dataset.tip); }
   if (svg !== hotSvg) hideTip(); if (!svg) return;
   const i = charts[svg.dataset.chart].at?.(e.clientX - svg.getBoundingClientRect().left); if (i != null) { hotSvg = svg; point(svg, i); }
-});
+};
+document.addEventListener('pointermove', touch); document.addEventListener('pointerdown', touch);
+document.addEventListener('focusin', e => { const el = e.target.closest?.('[data-tip]'), r = el?.getBoundingClientRect(); if (el && el.matches(':focus-visible')) showTip({ clientX: r.left, clientY: r.top }, el.dataset.tip); });
 document.addEventListener('keydown', e => { const svg = e.target.closest?.('svg[data-chart]'), d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!svg || !d) return; e.preventDefault(); const c = charts[svg.dataset.chart], n = rowsOf(c).length; hotSvg = svg; point(svg, Math.max(0, Math.min(n - 1, (c.hot ?? (d > 0 ? -1 : n)) + d))); });
 addEventListener('scroll', () => { tip.hidden = true; }, { passive: true });
 

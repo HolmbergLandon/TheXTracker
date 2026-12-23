@@ -57,6 +57,7 @@ function checkMore() {
   D.launch_sites.forEach(s => { spot(s.id, s); oneOf(s.id, s.status, ['active', 'idle', 'construction']); past(s.id, s.as_of); src(s.id, s.src); });
   const H = D.launch_history, pads = D.launch_sites.map(s => s.id); past('launch_history', H.as_of); src('launch_history', H.src);
   H.rows.forEach((r, i) => { const w = `launch_history.rows[${i}]`; past(w, r[0]); oneOf(w, r[1], ['Falcon 9', 'Falcon Heavy', 'Starship']); oneOf(w, r[2], pads); oneOf(w, r[3], ['success', 'failure', 'partial']); r[4] || err(w, 'mission is empty'); if (i && H.rows[i - 1][0] > r[0]) err(w, 'must be oldest first'); });
+  if (String(D.launches.counts.year) !== H.as_of.slice(0, 4)) err('launch_history', 'as_of year and launches.json counts.year must change together');
   const n = H.rows.filter(r => r[0].startsWith(D.launches.counts.year)).length; if (n !== D.launches.counts.total) err('launch_history', `has ${n} launches for ${D.launches.counts.year}, but launches.json counts ${D.launches.counts.total}`);
   D.robotaxi.cities.forEach(c => spot('city ' + c.name, c));
   D.robotaxi_coverage.features.forEach(f => { const p = f.properties, w = 'coverage ' + p.city; D.robotaxi.cities.some(c => c.name === p.city) || err(w, 'no such city in robotaxi.json'); oneOf(w, p.shape, ['outline']); past(w, p.as_of); src(w, p.src); oneOf(w, f.geometry.type, ['Polygon', 'MultiPolygon']); if (!(p.area_sq_mi > 0)) err(w, 'area_sq_mi must be above zero'); });
