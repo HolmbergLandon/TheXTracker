@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 const dir = new URL('../data/', import.meta.url), bad = [], D = {};
 const err = (w, m) => bad.push(`${w}: ${m}`);
-for (const f of ['meta', 'sources', 'updates', 'stocks', 'tesla', 'spacex', 'robotaxi', 'launches', 'filings', 'companies', 'starship_fleet', 'falcon_fleet', 'launch_sites', 'launch_history', 'robotaxi_coverage', 'coverage_history', 'robotaxi_miles', 'safety_report', 'tesla_cities', 'promises', '../img/photos.json']) {
+for (const f of ['meta', 'sources', 'updates', 'stocks', 'tesla', 'spacex', 'robotaxi', 'launches', 'filings', 'companies', 'starship_fleet', 'falcon_fleet', 'launch_sites', 'launch_history', 'robotaxi_coverage', 'coverage_history', 'robotaxi_miles', 'miles_past', 'safety_report', 'tesla_cities', 'promises', '../img/photos.json']) {
   try { D[f.replace(/^.*\/|\.\w+$/g, '')] = JSON.parse(readFileSync(new URL(/\.\w+$/.test(f) ? f : f + '.json', dir), 'utf8')); } catch (e) { err(f, e.message); }
 }
 if (!bad.length) {
@@ -84,6 +84,7 @@ function checkMore() {
   for (const k of ['pace', 'tesla_pace']) if (M[k]) spans.forEach(u => M[k][u] >= 0 || err('robotaxi_miles.' + k, `${u} is missing`));
   M.history.forEach((h, i) => { if (i && (h[0] <= M.history[i - 1][0] || h[1] < M.history[i - 1][1])) err('robotaxi_miles.history', `entry ${i} goes backwards`); });
   src('tesla_cities', T.src); past('tesla_cities', T.as_of); T.available.forEach(c => D.robotaxi.cities.some(r => r.name.endsWith(c.name) && r.status !== 'announced') || err('tesla_cities', `${c.name} is available but not running in robotaxi.json`));
+  D.miles_past.readings.forEach(([d, m, id], i, all) => { past('miles_past', d); src('miles_past ' + d, id); if (i && (d <= all[i - 1][0] || m < all[i - 1][1])) err('miles_past', `${d} goes backwards`); });
   src('safety_report', S.src); past('safety_report', S.as_of); if (S.cities.reduce((a, c) => a + c.miles, 0) !== S.total) err('safety_report', 'cities do not add up to total');
   D.updates.forEach((u, i) => { if (u.title.length > 48) err(`updates[${i}]`, 'title is over 48 characters'); if (u.text.length > 90) err(`updates[${i}]`, 'text is over 90 characters'); });
   for (const [k, p] of Object.entries(D.photos)) ['file', 'alt', 'credit', 'license', 'url'].forEach(x => p[x] || err('photo ' + k, `${x} is empty`));
