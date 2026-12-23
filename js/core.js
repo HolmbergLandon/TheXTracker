@@ -79,7 +79,7 @@ const grouped = (a, name) => [...new Set(a.map(name))].map(g => `<h3 class="grou
 
 /* Table: the first column is the title, `st` marks the status column. On phones each row becomes a title, its status, then label and value pairs. */
 function table(heads, body, { st = -1, ids = [], cls = '' } = {}) {
-  return `<table class="${cls}"><thead><tr>${heads.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${body.map((r, n) => `<tr ${ids[n] ? `data-id="${esc(ids[n])}"` : ''}>${r.map((c, i) => `<td class="${i ? i === st ? 'st' : c ? '' : 'none' : 'name'}" data-l="${heads[i]}">${i && i !== st ? `<span>${c}</span>` : c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  return `<table class="${cls}"><thead><tr>${heads.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${body.map((r, n) => `<tr ${ids[n] ? `data-id="${esc(ids[n])}"` : ''}>${r.map((c, i) => `<td class="${i ? i === st ? 'st' : c ? '' : 'none' : 'name'}" data-l="${esc(heads[i].replace(/<[^>]+>/g, ''))}">${i && i !== st ? `<span>${c}</span>` : c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 }
 
 /* Photo card, progress steps and directory tile */

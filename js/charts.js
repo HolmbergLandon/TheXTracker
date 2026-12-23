@@ -40,7 +40,7 @@ function readout(fig) {
   let change = '';
   if (p != null && n != null) change = p > 0 && n > 0 ? `, ${n >= p ? 'up' : 'down'} ${Math.abs((n - p) / p * 100).toFixed(0)}% on ${esc(a[i - 1].label)}` : `, from ${v.fmt(p)} in ${esc(a[i - 1].label)}`;
   fig.querySelector('[data-big]').textContent = v.group ? r.label : v.fmt(n);
-  fig.querySelector('[data-period]').innerHTML = v.group ? 'Tesla and SpaceX, same quarter' : name + change;
+  fig.querySelector('[data-period]').innerHTML = v.group ? '' : name + change;
   fig.querySelector('[data-legend]').innerHTML = v.series.length > 1 ? v.series.map(s => `<span><i style="background:${tone(s.color)}"></i>${esc(s.name)} <b>${v.fmt(r[s.key])}</b></span>`).join('') : '';
 }
 
@@ -65,24 +65,24 @@ function draw(svg) {
     const L = direct ? 0 : 46, step = (W - L) / n, bw = v.group ? Math.min(44, (step * .74 - 3 * (m - 1)) / m) : Math.min(56, step * .56);
     lines.forEach(q => { o += rule(y(q), L); if (!direct) o += text(L - 8, y(q) + 4, v.fmt(q), '', 'end'); });
     a.forEach((r, i) => {
-      const cx = L + step * (i + .5), on = i === lit; let bits = '';
+      const cx = L + step * (i + .5), on = i === lit; let bits = ''; const paint = s => on ? tone(s.color) : `color-mix(in srgb,${tone(s.color)} 45%,var(--tile))`;
       if (v.group) {
         const left = cx - (bw * m + 3 * (m - 1)) / 2;
         v.series.forEach((s, j) => {
           const x = left + j * (bw + 3), q = r[s.key]; if (q == null) { if (direct) o += text(x + bw / 2, y(0) - 8, 'n/a'); return; }
           const h = Math.max(1.5, Math.abs(y(q * k) - y(0)));
-          bits += `<path d="${bar(x, q < 0 ? y(0) : y(0) - h, bw, h, 4, q >= 0)}" style="fill:${tone(s.color)}"/>`;
+          bits += `<path d="${bar(x, q < 0 ? y(0) : y(0) - h, bw, h, 4, q >= 0)}" style="fill:${paint(s)}"/>`;
           if (direct) o += text(x + bw / 2, q < 0 ? y(0) + h + 17 : y(0) - h - 8, v.fmt(q), on ? 'on' : '');
         });
       } else {
         const x = cx - bw / 2, total = totalOf(v, r), live = v.series.filter(s => r[s.key]); let acc = 0;
         live.forEach((s, j) => {
           const q = r[s.key] * k, h = Math.max(1.5, Math.abs(y(acc + q) - y(acc))), up = q >= 0, at = up ? y(acc) - h : y(acc), last = j === live.length - 1;
-          bits += `<path d="${last ? bar(x, at, bw, h, 4, up) : `M${x} ${at + (h > 4 ? 2 : 0)}h${bw}v${h - (h > 4 ? 2 : 0)}h${-bw}z`}" style="fill:${tone(s.color)}"/>`; acc += q;
+          bits += `<path d="${last ? bar(x, at, bw, h, 4, up) : `M${x} ${at + (h > 4 ? 2 : 0)}h${bw}v${h - (h > 4 ? 2 : 0)}h${-bw}z`}" style="fill:${paint(s)}"/>`; acc += q;
         });
         if (direct || on) o += text(cx, total == null ? y(0) - 8 : total < 0 ? y(total * k) + 17 : y(total * k) - 8, v.fmt(total), on ? 'on' : '');
       }
-      o += `<g opacity="${on ? 1 : .45}">${bits}</g>${text(cx, H - 6, shortLabel(r.label, step < 74), on ? 'on' : '')}`;
+      o += `${bits}${text(cx, H - 6, shortLabel(r.label, step < 74), on ? 'on' : '')}`;
     });
     o += rule(y(0), L, 'base');
     c.at = px => Math.max(0, Math.min(n - 1, (px - L) / step | 0));
@@ -100,7 +100,7 @@ function draw(svg) {
       ends.push({ at: at(p.at(-1)), s, name: v.series.length > 1 ? `${s.name} ${v.fmt(p.at(-1)[0][s.key])}` : v.fmt(p.at(-1)[0][s.key]) });
     });
     o += '</g>';
-    if (c.t === 1 && c.hot == null) ends.sort((p, q) => p.at[1] - q.at[1]).forEach((e, i) => { o += `<circle cx="${e.at[0]}" cy="${e.at[1]}" r="5" style="fill:${tone(e.s.color)}"/>` + text(e.at[0] - 10, i ? e.at[1] + 22 : Math.max(14, e.at[1] - 10), e.name, 'on halo', 'end'); });
+    if (c.t === 1 && c.hot == null) ends.sort((p, q) => p.at[1] - q.at[1]).forEach((e, i) => { o += `<circle cx="${e.at[0]}" cy="${e.at[1]}" r="5" style="fill:${tone(e.s.color)}"/>` + text(i && v.kind === 'lines' ? W : e.at[0] - 10, i ? e.at[1] + (v.kind === 'lines' ? 34 : 22) : Math.max(14, e.at[1] - 10), e.name, 'on halo', 'end'); });
     const ticks = W < 520 ? 3 : 5; for (let j = 0; j < ticks; j++) { const r = a[Math.round(j * (n - 1) / (ticks - 1))]; o += text(j ? j === ticks - 1 ? W : x(r) : L, H - 6, shortDay(r.date), '', j ? j === ticks - 1 ? 'end' : 'middle' : 'start'); }
     if (c.hot != null) { const r = a[c.hot]; let acc = 0; o += `<line class="cursor" x1="${x(r)}" x2="${x(r)}" y1="6" y2="${y(0)}"/>`; v.series.forEach(s => { if (r[s.key] == null) return; acc = v.kind === 'area' ? acc + r[s.key] : r[s.key]; o += `<circle class="dot" cx="${x(r)}" cy="${y(acc)}" r="5.5" style="fill:${tone(s.color)}"/>`; }); }
     c.at = px => { let b = 0; a.forEach((r, i) => { if (Math.abs(x(r) - px) < Math.abs(x(a[b]) - px)) b = i; }); return b; };

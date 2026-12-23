@@ -34,12 +34,12 @@ async function makeMap(el, bounds) {
     queued = false; if (!el.isConnected) return; const taken = [], z = map.getZoom();
     [...map.labels].sort((a, b) => (a.near ? 1 : 0) - (b.near ? 1 : 0)).forEach(l => {
       const off = l.near ? z < 7.4 : l.max && z >= l.max || l.min && z < l.min; if (off) { l.text.style.visibility = 'hidden'; return; }
-      const r = l.text.getBoundingClientRect(), hit = taken.some(t => r.left < t.right + 4 && r.right > t.left - 4 && r.top < t.bottom && r.bottom > t.top); l.text.style.visibility = hit ? 'hidden' : 'visible'; if (!hit) taken.push(r);
+      const r = l.text.getBoundingClientRect(), dots = map.labels.filter(x => x !== l && x.el.className.startsWith('spot') && x.el.style.display !== 'none').map(x => x.el.firstChild.getBoundingClientRect()), hit = taken.concat(dots).some(t => r.left < t.right + 4 && r.right > t.left - 4 && r.top < t.bottom && r.bottom > t.top); l.text.style.visibility = hit ? 'hidden' : 'visible'; if (!hit) taken.push(r);
     });
   }); };
   map.on('move', map.tidy);
   onTheme.push(() => { const q = basePaint(); for (const [layer, paint] of Object.entries(q)) for (const [k, v] of Object.entries(paint)) map.setPaintProperty(layer, k, v); });
-  await new Promise(r => map.on('load', r)); map.resize(); map.fitBounds(bounds, { padding: 24, duration: 0 });
+  await new Promise(r => map.on('load', r)); map.resize(); map.fitBounds(bounds, { padding: fitPad(), duration: 0 });
   return map;
 }
 // A marker is a 44px button with a dot in it and its name beside the dot.
@@ -67,8 +67,8 @@ const span = g => { const b = new maplibregl.LngLatBounds(); (g.type === 'MultiP
 const shade = (i, n, watched) => { const [a, b] = watched ? [css('--mute'), css('--mute')] : [css('--age-old'), css('--age-new')]; return mix(a, b, n > 1 ? i / (n - 1) : .55); };
 const growthOf = city => D.coverage_history.features.filter(f => f.properties.city === city);
 const addedOn = p => `${p.date_kind === 'announced' ? 'Added' : 'First seen'} ${day(p.added)}`;
-const sqmi = n => num(Math.round(n)) + ' sq mi';
-const US = [[-124.5, 24.6], [-78.5, 41]];
+const sqmi = n => num(Math.round(n)) + '\u00a0sq\u00a0mi';
+const US = [[-124.5, 24.6], [-78.5, 41]], fitPad = () => innerWidth < 760 ? { top: 16, bottom: 20, left: 14, right: 44 } : { top: 24, bottom: 24, left: 24, right: 48 };
 
 function coverageMap(root) {
   const list = listFirst(root), el = root.querySelector('.map'), key = root.querySelector('.growth'), areas = D.robotaxi_coverage.features;
@@ -83,7 +83,7 @@ function coverageMap(root) {
     key.querySelector('[data-now]').innerHTML = `<b>${sqmi(p.area_sq_mi)}</b> ${addedOn(p)}${extra > 0 ? `, +${num(Math.round(extra))}` : ''}`;
     key.querySelectorAll('[data-i]').forEach((b, n) => { b.setAttribute('aria-pressed', n === i); b.classList.toggle('off', n > i); });
   };
-  const play = () => { const n = growthOf(city).length; stop(); if (still || n < 2) return setStep(Math.max(0, n - 1)); setStep(0); label(true); timer = setInterval(() => { if (step < n - 1) setStep(step + 1); if (step === n - 1) stop(); }, 900); };
+  const play = (from = 0) => { const n = growthOf(city).length; stop(); if (still || n < 2) return setStep(Math.max(0, n - 1)); setStep(from); label(true); timer = setInterval(() => { if (step < n - 1) setStep(step + 1); if (step === n - 1) stop(); }, 900); };
   const drawKey = () => {
     stop(); const g = growthOf(city), n = g.length;
     if (!city) { key.innerHTML = `<div class="key"><span>Opened first</span><i class="ramp" aria-hidden="true"></i><span>Newest</span></div><div class="key"><i class="sw" style="background:var(--mute)" aria-hidden="true"></i><span>Safety driver on board</span></div>`; return; }
@@ -106,7 +106,7 @@ function coverageMap(root) {
     map.addLayer({ id: 'cov', type: 'fill', source: 'cov', layout: { 'fill-sort-key': ['-', ['get', 'i']] }, paint: { 'fill-color': ['get', 'color'], 'fill-opacity': .88, 'fill-antialias': false } }, 'roads');
     map.addLayer({ id: 'seams', type: 'line', source: 'cov', paint: { 'line-color': css('--tile'), 'line-width': 1, 'line-opacity': .7 } });
     map.addLayer({ id: 'edge', type: 'line', source: 'cov', paint: { 'line-color': css('--ink'), 'line-width': 1.25 } });
-    onTheme.push(() => { map.getSource('cov').setData(stages()); map.setPaintProperty('seams', 'line-color', css('--tile')); map.setPaintProperty('edge', 'line-color', css('--ink')); const s = step; drawKey(); if (s != null && growthOf(city).length) setStep(s); });
+    onTheme.push(() => { map.getSource('cov').setData(stages()); map.setPaintProperty('seams', 'line-color', css('--tile')); map.setPaintProperty('edge', 'line-color', css('--ink')); const s = step, on = timer; drawKey(); if (s != null && growthOf(city).length) on ? play(s) : setStep(s); });
     grow = () => {
       const last = ['==', ['get', 'i'], ['-', ['get', 'n'], 1]], here = ['==', ['get', 'city'], city], upTo = city && step != null;
       const seen = upTo ? ['any', ['!', here], ['<=', ['get', 'i'], step]] : true, edge = upTo ? ['any', ['all', ['!', here], last], ['all', here, ['==', ['get', 'i'], step]]] : last;
@@ -114,14 +114,14 @@ function coverageMap(root) {
     };
     grow();
     const pick = name => {
-      city = name; step = null; list.press(city); drawKey(); grow();
+      city = name; step = null; list.press(city); drawKey(); grow(); el.querySelectorAll('.town').forEach(t => { t.style.opacity = t.textContent === city ? 0 : ''; });
       const f = areas.find(a => a.properties.city === city), c = D.robotaxi.cities.find(a => a.name === city), ms = still ? 0 : 1100;
       if (f) map.fitBounds(span(f.geometry), { padding: 36, maxZoom: 10.6, duration: ms });
       else if (c?.lat) map.flyTo({ center: [c.lon, c.lat], zoom: 8.5, duration: ms });
-      else map.fitBounds(US, { padding: 24, duration: ms });
+      else map.fitBounds(US, { padding: fitPad(), duration: ms });
     };
     [...D.robotaxi.cities].sort((a, b) => (a.status === 'announced') - (b.status === 'announced')).filter(c => c.lat).forEach(c => {
-      const west = ['Fort Worth', 'San Antonio', 'Tampa', 'Jacksonville'].includes(c.name), b = spot(map, { name: c.name, label: `${c.name}, ${STATUS[c.status][1].toLowerCase()}`, lon: c.lon, lat: c.lat, size: c.status === 'announced' ? 9 : 13, color: c.status === 'announced' ? 'soft' : c.status === 'safety-driver' ? 'mute' : 'blue', side: west ? 'left' : 'right', nudge: c.name === 'Austin' ? -8 : 0, max: 7.4, onclick: () => pick(c.name) });
+      const west = ['Fort Worth', 'Austin', 'San Antonio', 'Tampa', 'Jacksonville', ...(el.clientWidth < 500 ? ['Miami'] : [])].includes(c.name), b = spot(map, { name: c.name, label: `${c.name}, ${STATUS[c.status][1].toLowerCase()}`, lon: c.lon, lat: c.lat, size: c.status === 'announced' ? 9 : 13, color: c.status === 'announced' ? 'soft' : c.status === 'safety-driver' ? 'mute' : 'blue', side: west ? 'left' : 'right', nudge: { Dallas: -7, 'Fort Worth': -7, Austin: el.clientWidth < 500 ? -10 : -6, 'San Antonio': 10, Houston: 7, Orlando: -3, Miami: 4 }[c.name] || 0, max: 7.4, onclick: () => pick(c.name) });
       const vis = () => { b.style.display = map.getZoom() < 7.4 ? '' : 'none'; }; map.on('zoom', vis); vis();
     });
     map.tidy();
@@ -141,7 +141,7 @@ function sitesMap(root) {
   const ready = async () => {
     const map = await makeMap(root.querySelector('.map'), start); if (!map) return;
     const max = Math.max(1, ...D.launch_sites.map(s => padCount(s.id))), tones = { active: 'blue', idle: 'mute', construction: 'soft' };
-    const pick = id => { const s = D.launch_sites.find(x => x.id === id); list.press(id); s ? map.flyTo({ center: [s.lon, s.lat], zoom: 10.4, duration: still ? 0 : 1300 }) : map.fitBounds(start, { padding: 24, duration: still ? 0 : 1100 }); };
+    const pick = id => { const s = D.launch_sites.find(x => x.id === id); list.press(id); s ? map.flyTo({ center: [s.lon, s.lat], zoom: 10.4, duration: still ? 0 : 1300 }) : map.fitBounds(start, { padding: fitPad(), duration: still ? 0 : 1100 }); };
     // Zoomed out, pads at one site overlap, so one label stands for each place.
     const place = { Vandenberg: [-120.61, 34.61], Starbase: [-97.157, 25.996], 'Cape Canaveral': [-80.59, 28.57] };
     for (const [name, [lon, lat]] of Object.entries(place)) { const e = document.createElement('div'); e.className = 'place'; e.textContent = name; e.setAttribute('role', 'presentation'); new maplibregl.Marker({ element: e, anchor: 'bottom', offset: [name === 'Cape Canaveral' ? -34 : name === 'Vandenberg' ? 22 : 0, -20] }).setLngLat([lon, lat]).addTo(map); e.removeAttribute('aria-label'); map.labels.push({ el: e, text: e, max: 8.5 }); }

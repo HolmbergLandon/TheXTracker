@@ -1,12 +1,5 @@
 'use strict';
 // One function per page. Each returns the page's HTML; WIRE[page] then connects its controls and returns the element a deep link points at.
-const GROUPS = {
-  tesla: [['tesla', 'Overview', 'Tesla'], ['robotaxi', 'Robotaxi']],
-  spacex: [['spacex', 'Overview', 'SpaceX'], ['launches', 'Launches'], ['starship', 'Starship'], ['falcon', 'Falcon'], ['sites', 'Launch sites']],
-  money: [['stocks', 'Stocks'], ['filings', 'Filings']],
-  promises: [['promises', 'Promises']], companies: [['companies', 'Companies']]
-};
-const pageName = id => { const p = Object.values(GROUPS).flat().find(x => x[0] === id); return p ? p[2] || p[1] : id === 'credits' ? 'Credits' : 'Home'; };
 
 const moveOf = s => { const p = (s.close - s.prev_close) / s.prev_close * 100; return `<span class="${p >= 0 ? 'up' : 'down'}">${p >= 0 ? '+' : '−'}${Math.abs(p).toFixed(1)}%</span>`; };
 const stockCell = k => { const s = D.stocks[k]; return { label: `${esc(s.name)} stock`, value: `$${s.close.toFixed(2)}`, note: `${moveOf(s)} on ${shortDay(s.as_of)}`, href: '#stocks' }; };
@@ -19,7 +12,8 @@ const coverage = () => Object.fromEntries(D.robotaxi_coverage.features.map(f => 
 
 /* What the company pages end with: latest news, latest filing, promises */
 const filingId = f => f.url.split('/').at(-2);
-const filingRow = f => ({ iso: f.filed, id: filingId(f), title: `<a href="${safe(f.url)}">${esc(f.title)}</a>`, line: f.summary ? esc(f.summary) : '', meta: `<span class="tag">${esc(f.company)}</span><span>${esc(f.form)}</span>` });
+const filingRow = f => ({ iso: f.filed, id: filingId(f), title: `<span class="tag">${esc(f.company)}</span> <a href="${safe(f.url)}">${esc(f.title)}</a>`, line: f.summary ? esc(f.summary) : '', meta: `<span>${esc(f.form)}${FORMS[f.form] ? `, ${FORMS[f.form]}` : ''}</span>` });
+const FORMS = { '8-K': 'event report', '10-Q': 'quarterly report', '10-K': 'yearly report', 'DEF 14A': 'proxy statement', '424B4': 'prospectus' };
 function latest(name) {
   const news = newsOf(name).slice(0, 4), f = D.filings.find(x => x.company === name), p = bySoonest(open().filter(x => x.company === name)).slice(0, 3), n = open().filter(x => x.company === name).length;
   return section('Latest', `<div class="grid two"><div class="tile list">${tileHead('News')}${rows(news.map(newsRow))}</div><div class="stack"><div class="tile list">${tileHead('Latest filing', more('#filings', 'All filings'))}${f ? rows([filingRow(f)]) : ''}</div><div class="tile list">${tileHead('Promises', more('#promises', `All ${n}`))}${rows(p.map(promiseShort))}</div></div></div>`);
@@ -59,7 +53,7 @@ const VIEWS = {
       section('Explore', directory(['robotaxi', 'launches', 'starship', 'falcon', 'sites', 'stocks', 'filings', 'promises'])) +
       `<section class="wrap block"><div class="grid news"><div><div class="head"><h2>What’s new</h2><div class="side">${seg('topic', 'Topic', [['all', 'All'], ...[...new Set(D.updates.map(u => u.topic))].map(t => [t, TOPIC[t][0]])])}</div></div><div class="tile list" id="nout"></div></div><div><div class="head"><h2>Next launches</h2></div><div class="tile list">${rows(upcoming().slice(0, 5).map(l => ({ ...launchRow(l), line: '' })))}${more('#launches', 'Full schedule')}</div>${foot(utcNote)}</div></div></section>` +
       section('Robotaxi miles', `<div class="well car"><div class="say"><div class="lead"><b data-miles data-live>${num(milesNow())}</b><span>miles driven autonomously, and counting</span></div><dl><dt>Every minute</dt><dd>+${num(pace().minute)}</dd><dt>Every day</dt><dd>+${num(pace().day)}</dd><dt>Driverless areas</dt><dd>${driverless().length}</dd></dl>${button('#robotaxi', 'See where it runs')}</div>${car()}</div>${foot(`The counter is an estimate from ${cite('tesla-robotaxi')}. ${credit('cybercab')}, background removed.`)}`) +
-      section('Tesla and SpaceX, last quarter', matchTile(), { side: more('#stocks', 'Every quarter') }) +
+      section('Tesla vs SpaceX', matchTile(), { side: more('#stocks', 'Every quarter') }) +
       section('Promises', promiseDuo(), { side: more('#promises', 'All promises') }) +
       section('Other companies', `<div class="cards c3">${companyCards()}</div>`, { side: more('#companies', 'All companies') });
   },
@@ -109,13 +103,13 @@ const VIEWS = {
   stocks() {
     const x = lastQuarter();
     const company = (k, page, all) => { const v = D.stocks[k], r = lastOf(all, 'revenue_m'); return `<article class="tile company">${tileHead(`<a href="#${page}">${esc(v.name)}</a>`, `<span class="tag">${esc(v.exchange)}: ${esc(k)}</span>`)}<div class="lead"><b>$${v.close.toFixed(2)}</b><span>${moveOf(v)} from the day before. Close on ${shortDay(v.as_of)}, ${cite(v.src)}</span></div><dl><dt>Market value</dt><dd>$${(v.market_cap / 1e12).toFixed(2)}T ${cite(v.market_cap_src, v.market_cap_as_of)}</dd><dt>Revenue, ${qName(r.q)}</dt><dd>${usd(r.revenue_m)} ${cite(r.src)}</dd><dt>Net income, ${qName(r.q)}</dt><dd>${usd(r.net_income_m)} ${cite(r.src)}</dd></dl>${v.note ? foot(esc(v.note)) : ''}</article>`; };
-    return pageTop({ title: 'Stocks', text: 'Tesla and SpaceX, side by side.' }) + `<section class="wrap close" aria-label="Prices"><div class="grid two">${company('TSLA', 'tesla', D.tesla.quarters)}${company('SPCX', 'spacex', D.spacex.quarters)}</div></section>` +
+    return pageTop({ title: 'Stocks', text: 'Tesla and SpaceX, side by side.' }) + `<section class="wrap close" aria-label="Prices"><h2 class="vh">Prices</h2><div class="grid two">${company('TSLA', 'tesla', D.tesla.quarters)}${company('SPCX', 'spacex', D.spacex.quarters)}</div></section>` +
       section('Price charts', `<div class="grid two">${Object.entries(D.stocks).map(([k, v]) => tile(`${tileHead(esc(v.name), `<span class="tag">${esc(k)}</span>`)}<div class="tv" data-tv="${esc(v.exchange)}:${esc(k)}"></div>`)).join('')}</div>`, { note: 'Live from TradingView.' }) +
       section('Quarter by quarter', versusCharts()) +
       (x ? section(`${qName(x.q)} compared`, tile(table(['Measure', '<a href="#tesla">Tesla</a>', '<a href="#spacex">SpaceX</a>'], [['Revenue', usd(x.t[0].revenue_m), usd(x.s[0].revenue_m)], ['Change on the quarter before', growth(x.t), growth(x.s)], ['Net income', usd(x.t[0].net_income_m), usd(x.s[0].net_income_m)]], { cls: 'versus' }) + foot(`Source: ${sourcesOf([x.t[0].src, x.s[0].src])}.`), 'list')) : '');
   },
   filings() {
-    const f = D.filings, forms = [...new Set(f.map(x => x.form))].sort((a, b) => f.filter(x => x.form === b).length - f.filter(x => x.form === a).length), cell = (c, form) => { const x = f.find(y => y.company === c && (!form || y.form === form)); return x && { label: form ? `${c} quarterly report` : `Latest from ${c}`, value: shortDay(x.filed), note: esc(x.title), href: safe(x.url) }; }, by = c => f.filter(x => x.company === c).length;
+    const f = D.filings, forms = [...new Set(f.map(x => x.form))].sort((a, b) => f.filter(x => x.form === b).length - f.filter(x => x.form === a).length), cell = (c, form) => { const x = f.find(y => y.company === c && (!form || y.form === form)); return x && { label: form ? `${c}, quarterly` : `${c}, latest`, value: shortDay(x.filed), note: esc(x.title), href: safe(x.url) }; }, by = c => f.filter(x => x.company === c).length;
     return pageTop({ title: 'SEC filings', text: 'What Tesla and SpaceX have told the regulator, newest first.', lead: shortDay(f[0].filed), label: `latest filing, ${esc(f[0].title.charAt(0).toLowerCase() + f[0].title.slice(1))}`, pic: 'b24-mono', cells: [cell('Tesla'), cell('SpaceX'), cell('Tesla', '10-Q'), cell('SpaceX', '10-Q')] }) +
       section('All filings', `<div class="filters">${seg('company', 'Company', [['all', 'Both', f.length], ['Tesla', 'Tesla', by('Tesla')], ['SpaceX', 'SpaceX', by('SpaceX')]])}${seg('form', 'Form', [['all', 'All forms'], ...forms.map(x => [x, x])])}<input id="f-q" type="search" placeholder="Search filings" aria-label="Search filings"></div><div class="tile list" id="f-out"></div>${foot('A selection. Full lists on EDGAR: <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1318605">Tesla</a>, <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1181412">SpaceX</a>.')}`);
   },
@@ -125,7 +119,7 @@ const VIEWS = {
       a.map(c => { const news = newsOf(c.name).slice(0, 4), p = bySoonest(companyPromises(c)); return section(esc(c.name), `<div class="grid three">${tile(`${tileHead('About')}<p class="said">${esc(c.status)}</p><dl><dt>What</dt><dd>${esc(c.what)}</dd>${c.name.startsWith('xAI') ? '<dt>Owner</dt><dd><a href="#spacex">SpaceX</a></dd>' : ''}<dt>Site</dt><dd><a href="${safe(c.link)}">${esc(c.link.replace(/^https:\/\/(www\.)?/, ''))}</a></dd><dt>Source</dt><dd>${cite(c.src, c.as_of)}</dd></dl>`)}<div class="tile list">${tileHead('Promises')}${rows(p.map(promiseShort), 'No open promise on our list.')}</div><div class="tile list">${tileHead('News')}${rows(news.map(newsRow), 'No news in the last few weeks.')}</div></div>`, { id: 'c-' + slug(c.name) }); }).join('');
   },
   credits() {
-    return pageTop({ title: 'Credits', text: 'Photos are cropped and compressed. NASA photos do not imply NASA endorses this site.' }) + `<section class="wrap close">${tile(table(['Photo', 'By', 'License', 'Changes'], Object.values(IMG).map(p => [`<a href="${safe(p.url)}">${esc(p.alt)}</a>`, esc(p.credit), esc(p.license), esc(p.changes)])), 'list')}</section>` +
+    return pageTop({ title: 'Credits', text: 'Photos are cropped, toned and compressed. NASA photos do not imply NASA endorses this site.' }) + `<section class="wrap close">${tile(table(['Photo', 'By', 'License', 'Changes'], Object.values(IMG).map(p => [`<a href="${safe(p.url)}">${esc(p.alt)}</a>`, esc(p.credit), esc(p.license), esc(p.changes)])), 'list')}</section>` +
       section('Data and tools', tile(table(['What', 'From', 'Terms'], [['Robotaxi outlines', '<a href="https://github.com/EwoutH/robotaxi_stats">EwoutH/robotaxi_stats</a> and <a href="https://robotaxitracker.com">Robotaxi Tracker</a>', '<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (Robotaxi Tracker)'], ['Starship status', '<a href="https://starshipdesk.com/vehicles/">Starship Desk</a>', ''], ['Launch data', '<a href="https://thespacedevs.com/">The Space Devs</a>', ''], ['Base map', '<a href="https://www.naturalearthdata.com/">Natural Earth</a>, drawn with MapLibre', 'Public domain'], ['Most promise quotes', '<a href="https://twoweeks.lol">twoweeks.lol</a>, shortened', '<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>'], ['Typeface', 'Geist, by Vercel', '']]), 'list'));
   }
 };
@@ -158,7 +152,7 @@ const WIRE = {
     const root = document.getElementById('covmap'), list = coverageMap(root), cov = coverage(), say = document.getElementById('found'), hint = say.textContent;
     wireSeg('cities', k => {
       const a = D.robotaxi.cities.filter(c => k === 'all' || c.status === k || (k === 'cab' && c.vehicles.includes('Cybercab')));
-      document.getElementById('cities').innerHTML = table(['Area', 'Status', 'Size', 'Open since', 'Latest expansion', 'Vehicles', 'Notes'], a.map(c => { const g = growthOf(c.name).at(-1)?.properties, n = growthOf(c.name).length; return [`${esc(c.name)}, ${esc(c.state)}`, status(c.status), cov[c.name] ? sqmi(cov[c.name].area_sq_mi) : '', c.since ? day(c.since) : '', n > 1 ? day(g.added) : '', c.vehicles.map(esc).join(', '), esc(c.note)]; }), { st: 1, ids: a.map(c => slug(c.name)) });
+      document.getElementById('cities').innerHTML = table(['Area', 'Status', 'Size', 'Open since', 'Latest expansion', 'Vehicles', 'Notes'], a.map(c => { const g = growthOf(c.name).at(-1)?.properties, n = growthOf(c.name).length; return [`${esc(c.name)}, ${esc(c.state)}`, status(c.status), cov[c.name] ? sqmi(cov[c.name].area_sq_mi) : '', c.since ? day(c.since).replace(' ', '\u00a0') : '', n > 1 ? day(g.added).replace(' ', '\u00a0') : '', c.vehicles.map(esc).join(', '), esc(c.note)]; }), { st: 1, ids: a.map(c => slug(c.name)) });
     });
     const show = c => { UI.city = c; list.pick(c); };
     const find = document.getElementById('findcity'); let wait;
@@ -189,7 +183,7 @@ const WIRE = {
     const sort = { flights: (a, b) => b.flights - a.flights, last: (a, b) => (b.last_flight || '') < (a.last_flight || '') ? -1 : 1, id: (a, b) => a.id < b.id ? -1 : 1 };
     const draw = () => {
       const a = [...all].sort(sort[UI.falcons || 'flights']), n = UI.allFalcons || want && a.indexOf(want) > 9 ? a.length : 10;
-      box.innerHTML = `<div class="fleet head"><span>Booster</span><span>Flights</span><span></span><span>Landings</span><span>Last flight</span></div>${a.slice(0, n).map(b => `<div class="fleet" data-id="${esc(b.id)}"><b>${esc(b.id)}</b><b class="n">${+b.flights}</b><i><s style="width:${b.flights / max * 100}%"></s></i><span class="l">${+b.landings}<em> landings</em></span><span class="d">${b.last_flight ? day(b.last_flight) : 'Not flown yet'}</span></div>`).join('')}${a.length > n ? `<button type="button" class="btn alt all">Show all ${a.length}</button>` : ''}`;
+      box.innerHTML = `<div class="fleet head"><span>Booster</span><span>Flights</span><span></span><span>Landings</span><span>Last flight</span></div>${a.slice(0, n).map(b => `<div class="fleet" data-id="${esc(b.id)}"><b>${esc(b.id)}</b><b class="n">${+b.flights}</b><i><s style="width:${b.flights / max * 100}%"></s></i><span class="l">${+b.landings}<em> landings</em></span><span class="date">${b.last_flight ? day(b.last_flight) : 'Not flown yet'}</span></div>`).join('')}${a.length > n ? `<button type="button" class="btn alt all">Show all ${a.length}</button>` : ''}`;
       const b = box.querySelector('.all'); if (b) b.onclick = () => { UI.allFalcons = true; draw(); };
     };
     wireSeg('falcons', k => { UI.falcons = k; draw(); });

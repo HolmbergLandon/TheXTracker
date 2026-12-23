@@ -16,8 +16,8 @@ const spanBar = p => {
 const proof = p => `<details><summary>Sources</summary><p class="src">${p.said_src ? `Said ${day(p.said)}: ${link(p.said_src)}` : ''}${p.said_src?.url === p.src.url ? '' : `${p.said_src ? '<br>' : ''}Status on ${day(p.as_of)}: ${link(p.src)}`}</p></details>`;
 const quoted = p => p.quote ? `<blockquote>“${esc(p.quote)}”</blockquote>` : '';
 const promiseRow = p => p.state === 'open'
-  ? { id: p.id, when: p.target ? [p.target_text, dueIn(p)] : ['No date', ''], title: esc(p.title), line: esc(p.text), extra: quoted(p) + proof(p), meta: `<span>${esc(p.company)}</span>`, status: status(p.stage) }
-  : { id: p.id, when: [p.target_text, 'target'], title: esc(p.title), line: esc(p.text), extra: quoted(p) + spanBar(p) + proof(p), meta: `<span>${esc(p.company)}</span>`, status: status(p.state, lateBy(p)) };
+  ? { id: p.id, when: p.target ? [p.target_text, dueIn(p)] : ['No date', ''], title: esc(p.title), line: esc(p.text), extra: quoted(p), meta: `<span>${esc(p.company)}</span>${proof(p)}`, status: status(p.stage) }
+  : { id: p.id, when: [p.target_text, 'target'], title: esc(p.title), line: esc(p.text), extra: quoted(p) + spanBar(p), meta: `<span>${esc(p.company)}</span>${proof(p)}`, status: status(p.state, lateBy(p)) };
 // A short form for company pages: no quote, linked to the full entry.
 const promiseShort = p => ({ when: p.target ? [p.target_text, dueIn(p)] : ['No date', ''], title: `<a href="#promises-${esc(p.id)}">${esc(p.title)}</a>`, line: esc(p.text), status: status(p.stage) });
 

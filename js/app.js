@@ -7,19 +7,10 @@ try { places = JSON.parse(sessionStorage.getItem('places')) || {}; } catch {}
 const savePlace = () => { if (here == null) return; places[here] = { y: scrollY, ui: UI }; try { sessionStorage.setItem('places', JSON.stringify(places)); } catch {} };
 let saving; addEventListener('scroll', () => { clearTimeout(saving); saving = setTimeout(savePlace, 80); }, { passive: true });
 addEventListener('pagehide', savePlace);
-const route = () => { const h = decodeURIComponent(location.hash.slice(1)).toLowerCase(), i = h.indexOf('-'), id = i < 0 ? h : h.slice(0, i); return Object.hasOwn(VIEWS, id) ? [id, i < 0 ? '' : h.slice(i + 1)] : ['home', '']; };
-
-function drawNav() {
-  const [v] = route(), group = Object.keys(GROUPS).find(g => GROUPS[g].some(p => p[0] === v)) || (v === 'home' ? 'home' : ''), list = GROUPS[group] || [], bar = document.getElementById('pages');
-  document.querySelectorAll('[data-group]').forEach(a => a.dataset.group === group ? a.setAttribute('aria-current', list.length > 1 && v !== a.hash.slice(1) ? 'true' : 'page') : a.removeAttribute('aria-current'));
-  bar.hidden = list.length < 2;
-  bar.innerHTML = list.length < 2 ? '' : `<div class="wrap">${list.map(([id, name]) => `<a href="#${id}" ${id === v ? 'aria-current="page"' : ''}>${name}</a>`).join('')}</div>`;
-  document.title = v === 'home' ? 'TheXTracker' : `${pageName(v)} | TheXTracker`;
-}
 function render(v, arg) {
   leaving.splice(0).forEach(f => { try { f(); } catch (e) { console.error(e); } }); onTheme.length = 0;
   chartSize.disconnect(); segSize.disconnect(); hideTip(); currentView = v;
-  main.innerHTML = VIEWS[v](); document.body.classList.add('ready');
+  main.innerHTML = VIEWS[v](); document.body.classList.add('ready'); document.body.classList.toggle('home', v === 'home');
   wireCharts(); const target = WIRE[v]?.(arg); shownNext = nextLaunch()?.id; tick(); return target;
 }
 let first = true;
@@ -60,7 +51,6 @@ function tick() {
   main.querySelectorAll('[data-clock]').forEach(e => { e.innerHTML = clockHtml(n); });
 }
 
-drawNav();
 const FILES = ['meta', 'sources', 'updates', 'stocks', 'tesla', 'spacex', 'robotaxi', 'launches', 'filings', 'companies', 'starship_fleet', 'falcon_fleet', 'launch_sites', 'launch_history', 'robotaxi_coverage', 'coverage_history', 'robotaxi_miles', 'safety_report', 'tesla_cities', 'promises'];
 const get = async p => { const r = await fetch(p, { cache: 'no-cache' }); if (!r.ok) throw new Error(p); return r.json(); };
 Promise.all([get('img/photos.json').then(p => Object.assign(IMG, p)), get('img/home.json').then(p => Object.assign(HOME, p)), ...FILES.map(async f => { D[f] = await get(`data/${f}.json`); })]).then(() => {
@@ -68,4 +58,4 @@ Promise.all([get('img/photos.json').then(p => Object.assign(IMG, p)), get('img/h
   addEventListener('hashchange', show); show();
   setInterval(tick, 1000);
   setInterval(() => { const m = num(milesNow()); main.querySelectorAll('[data-miles]').forEach(e => { e.textContent = m; }); }, 200);
-}).catch(e => { console.error(e); main.innerHTML = '<p class="wrap loading">The data could not be loaded. Reload the page to try again.</p>'; });
+}).catch(e => { console.error(e); document.body.classList.add('ready'); main.innerHTML = '<p class="wrap loading">The data could not be loaded. Reload the page to try again.</p>'; });
