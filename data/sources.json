@@ -587,5 +587,35 @@
  "token-log": {
   "name": "AI Token Cost",
   "url": "https://aitokencost.dev/ai-api-price-changes/"
+ },
+ "driveca-first": {
+  "name": "Drive Tesla",
+  "url": "https://driveteslacanada.ca/news/first-cybercab-delivery-matt-holm/",
+  "kind": "press"
+ },
+ "electrek-first": {
+  "name": "Electrek",
+  "url": "https://electrek.co/2026/12/23/tesla-first-cybercab-delivery-mkbhd-bet-stunt/",
+  "kind": "press"
+ },
+ "yahoo-spcx-1223": {
+  "name": "Yahoo Finance",
+  "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-23-222900250.html",
+  "kind": "press"
+ },
+ "sdu-tsla-1223": {
+  "name": "Stocks Down Under",
+  "url": "https://stocksdownunder.com/tesla-stock-first-cybercab-delivery-robotaxi/",
+  "kind": "press"
+ },
+ "ab-nvidia": {
+  "name": "The American Bazaar, on a New York Times report",
+  "url": "https://americanbazaaronline.com/2026/12/23/spacex-plans-250b-nvidia-chip-purchase-in-2027-report-says-495232/",
+  "kind": "press"
+ },
+ "tn-emag": {
+  "name": "Tesla North",
+  "url": "https://teslanorth.com/2026/12/23/tesla-emag-germany-optimus-acquisition-approved/",
+  "kind": "press"
  }
 }

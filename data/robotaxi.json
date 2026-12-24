@@ -262,6 +262,14 @@
    "unlabeled": 0,
    "total": 2862,
    "src": "dmv-tesla"
+  },
+  {
+   "date": "2026-12-24",
+   "cybercab": 2128,
+   "model_y": 734,
+   "unlabeled": 0,
+   "total": 2862,
+   "src": "dmv-tesla"
   }
  ],
  "fleet_note": "Registered with the Texas DMV, which is not the same as carrying riders.",
@@ -272,7 +280,7 @@
    "value": 2862,
    "unit": "vehicles",
    "display": "2,862",
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "src": "dmv-tesla",
    "note": null
   },
@@ -282,7 +290,7 @@
    "value": 2128,
    "unit": "vehicles",
    "display": "2,128",
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "src": "dmv-tesla",
    "note": "Worked out from the VIN prefix."
   },
@@ -365,6 +373,12 @@
    "title": "Cybercab reaches Miami",
    "text": "After Austin and Dallas.",
    "src": "tn-guide"
+  },
+  {
+   "date": "2026-12-23",
+   "title": "First private Cybercab delivered",
+   "text": "To a buyer in Austin.",
+   "src": "driveca-first"
   }
  ]
 }

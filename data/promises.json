@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-23",
+ "as_of": "2026-12-24",
  "items": [
   {
    "id": "falcon-heavy",
@@ -450,17 +450,16 @@
    "said": "2026-12-03",
    "target": "2026-12-31",
    "target_text": "December 2026",
-   "state": "open",
-   "stage": "ramping",
-   "done": null,
-   "text": "First private handover was planned for December 23 in Austin. Not confirmed yet.",
+   "state": "on-time",
+   "done": "2026-12-23",
+   "text": "The first private buyer, in Austin, got one on December 23.",
    "said_src": {
     "name": "Video",
     "url": "https://www.youtube.com/watch?v=HuN0vGI3xok&t=4161s"
    },
    "src": {
-    "name": "Teslarati",
-    "url": "https://www.teslarati.com/tesla-cybercab-deliveries-starting-autonomous-vehicle-makes-its-way-first-customer/"
+    "name": "Drive Tesla",
+    "url": "https://driveteslacanada.ca/news/first-cybercab-delivery-matt-holm/"
    },
    "as_of": "2026-12-23"
   },
