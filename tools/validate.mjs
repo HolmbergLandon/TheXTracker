@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 const dir = new URL('../data/', import.meta.url), bad = [], D = {};
 const err = (w, m) => bad.push(`${w}: ${m}`);
-for (const f of ['meta', 'sources', 'updates', 'stocks', 'tesla', 'spacex', 'robotaxi', 'launches', 'filings', 'companies', 'starship_fleet', 'falcon_fleet', 'launch_sites', 'spacex_sites', 'launch_history', 'launch_years', 'robotaxi_coverage', 'coverage_history', 'robotaxi_miles', 'miles_past', 'scale', 'xai', 'optimus', 'safety_report', 'tesla_cities', 'promises', '../img/photos.json']) {
+for (const f of ['meta', 'sources', 'updates', 'stocks', 'tesla', 'spacex', 'robotaxi', 'launches', 'filings', 'companies', 'starship_fleet', 'falcon_fleet', 'launch_sites', 'spacex_sites', 'launch_history', 'launch_years', 'robotaxi_coverage', 'coverage_history', 'robotaxi_miles', 'miles_past', 'scale', 'xai', 'ai_rank', 'optimus', 'safety_report', 'tesla_cities', 'promises', '../img/photos.json']) {
   try { D[f.replace(/^.*\/|\.\w+$/g, '')] = JSON.parse(readFileSync(new URL(/\.\w+$/.test(f) ? f : f + '.json', dir), 'utf8')); } catch (e) { err(f, e.message); }
 }
 if (!bad.length) {
@@ -66,6 +66,11 @@ function checkMore() {
   F.vehicles.forEach(v => { if (v.location && !X.places.some(p => p.match?.includes(v.location))) err(v.id, `location "${v.location}" matches no place in spacex_sites.json, so it is missing from the map`); });
   const YC = D.launch_years; src('launch_years', YC.src); for (let y = 2006; y < D.launches.counts.year; y++) { const a = YC.years[y]; if (!a && !D.launch_history.rows.some(r => r[0].startsWith(y))) err('launch_years', `${y} is missing`); if (a && (a.length !== 12 || a.some(n => !(n >= 0)))) err('launch_years', `${y} needs 12 monthly counts`); }
   D.tesla.quarters.forEach(q => { if (q.models && ['model_y', 'model_3', 'cybertruck', 'other'].reduce((t, k) => t + q.models[k], 0) !== q.deliveries) err('tesla ' + q.q, 'models do not add up to deliveries'); });
+  const K = D.ai_rank; past('ai_rank', K.as_of); src('ai_rank', K.src); past('ai_rank.arena', K.arena.as_of); src('ai_rank.arena', K.arena.src);
+  if (!(K.arena.place > 0 && K.arena.place <= K.arena.of)) err('ai_rank.arena', 'place must be between 1 and of');
+  K.models.forEach((m, i) => { const w = 'ai_rank ' + m.name; past(w, m.date); if (!m.who || !m.name) err(w, 'needs who and name'); if (!(m.score > 100 && m.score < 300)) err(w, 'score looks wrong'); if (i && m.date < K.models[i - 1].date) err(w, 'dates are out of order'); });
+  if (new Set(K.models.map(m => m.who + m.name + m.date)).size !== K.models.length) err('ai_rank', 'the same model is listed twice');
+  for (const w of ['SpaceX', 'OpenAI', 'Anthropic', 'Google']) if (!K.models.some(m => m.who === w)) err('ai_rank', `${w} is missing`);
   const A = D.xai; past('xai', A.as_of);
   A.quarters.forEach(q => { ['compute_gw', 'capex_m', 'operating_m'].forEach(k => q[k] === null || Number.isFinite(q[k]) || err('xai ' + q.q, `${k} must be a number or null`)); src('xai ' + q.q, q.src); });
   [...A.users, ...A.customers].forEach(x => { past('xai ' + (x.label || x.name), x.as_of); src('xai', x.src); });

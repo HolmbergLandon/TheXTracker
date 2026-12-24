@@ -64,8 +64,8 @@ function draw(svg) {
   const text = (x, y, s, cls = '', anchor = 'middle') => `<text x="${x}" y="${y}" text-anchor="${anchor}" class="${cls}">${esc(s)}</text>`;
   const rule = (y, x = 0, cls = 'grid') => `<line class="${cls}" x1="${x}" x2="${W}" y1="${y}" y2="${y}"/>`;
   const tops = a.map(r => v.kind === 'lines' || v.group ? Math.max(...v.series.map(s => r[s.key] || 0)) : v.series.reduce((t, s) => t + Math.max(0, r[s.key] || 0), 0)), lows = a.flatMap(r => v.series.map(s => r[s.key] || 0));
-  const max = Math.max(0, ...tops), min = bars ? Math.min(0, ...lows) : 0, y = q => T + (max - q) / (max - min || 1) * (H - T - B - (min < 0 ? 20 : 0)), g = niceStep(max - min);
-  const lines = []; for (let q = Math.ceil(min / g) * g; q <= max + g * .02 && lines.length < 5; q += g) if (Math.abs(q) > g / 9) lines.push(q);
+  const max = Math.max(0, ...tops), min = bars ? Math.min(0, ...lows) : v.floor || 0, y = q => T + (max - q) / (max - min || 1) * (H - T - B - (min < 0 ? 20 : 0)), g = niceStep(max - min);
+  const lines = []; for (let q = Math.ceil(min / g) * g; q <= max + g * .02 && lines.length < 5; q += g) if (Math.abs(q - (v.floor || 0)) > g / 9) lines.push(q);
   let o = '';
   if (bars) {
     const m = v.series.length, lit = c.hot ?? lastRow(v, a), sample = Math.max(...a.map(r => Math.max(...(v.group ? v.series.map(s => v.fmt(r[s.key]).length) : [v.fmt(totalOf(v, r)).length])))) * 7.6;
@@ -97,15 +97,16 @@ function draw(svg) {
   } else {
     const L = 48, R = 8, when = r => r.at ?? +localDay(r.date), t0 = when(a[0]), t1 = when(a[n - 1]), xt = t => L + (t - t0) / (t1 - t0 || 1) * (W - L - R), x = r => xt(when(r)), id = svg.dataset.chart;
     lines.forEach(q => { o += rule(y(q), L) + text(L - 8, y(q) + 4, (v.axis || v.fmt)(q), '', 'end'); });
-    o += rule(y(0), L, 'base') + `<clipPath id="${id}-clip"><rect x="0" y="-20" width="${L + (W - L + 10) * k}" height="${H + 40}"/></clipPath><g clip-path="url(#${id}-clip)">`;
+    o += rule(y(min), L, 'base') + (v.floor ? text(L - 8, y(min) + 4, String(min), '', 'end') : '') + `<clipPath id="${id}-clip"><rect x="0" y="-20" width="${L + (W - L + 10) * k}" height="${H + 40}"/></clipPath><g clip-path="url(#${id}-clip)">`;
     const stack = a.map(() => 0), ends = [];
     v.series.forEach(s => {
       const p = a.map((r, j) => [r, j]).filter(([r]) => r[s.key] != null), under = stack.slice(); if (!p.length) return;
       if (v.kind === 'area') p.forEach(([r, j]) => { stack[j] += r[s.key]; });
-      const at = ([r, j]) => [x(r), y(v.kind === 'area' ? stack[j] : r[s.key])], line = p.map(q => at(q).map(z => z.toFixed(1)).join(','));
+      const at = ([r, j]) => [x(r), y(v.kind === 'area' ? stack[j] : r[s.key])], line = p.flatMap((q, j) => { const [px, py] = at(q); return (v.step && j ? [[px, at(p[j - 1])[1]]] : []).concat([[px, py]]).map(z => z.map(n => n.toFixed(1)).join(',')); });
       if (v.kind === 'area' || s.fill) o += `<polygon points="${line.concat(p.map(([r, j]) => `${x(r).toFixed(1)},${y(under[j]).toFixed(1)}`).reverse()).join(' ')}" style="fill:${tone(s.color)}" opacity=".18"/>`;
       o += `<polyline points="${line.join(' ')}" ${s.dash ? 'class="dash"' : ''} style="stroke:${tone(s.color)}"/>`;
-      if (!v.total || s === v.series.at(-1)) ends.push({ at: at(p.at(-1)), s, name: v.live ? num(milesNow()) : v.series.length > 1 && !v.total ? `${s.name} ${v.fmt(p.at(-1)[0][s.key])}` : v.fmt(p.at(-1)[0][s.key]) });
+      if (v.plain) o += `<circle cx="${at(p.at(-1))[0]}" cy="${at(p.at(-1))[1]}" r="5" style="fill:${tone(s.color)}"/>`;
+      else if (!v.total || s === v.series.at(-1)) ends.push({ at: at(p.at(-1)), s, name: v.live ? num(milesNow()) : v.series.length > 1 && !v.total ? `${s.name} ${v.fmt(p.at(-1)[0][s.key])}` : v.fmt(p.at(-1)[0][s.key]) });
     });
     o += '</g>';
     if (c.t === 1 && c.hot == null) ends.sort((p, q) => p.at[1] - q.at[1]).forEach((e, i) => { o += `<circle cx="${e.at[0]}" cy="${e.at[1]}" r="5" style="fill:${tone(e.s.color)}"/>` + text(i && v.kind === 'lines' ? W : e.at[0] - 10, i ? e.at[1] + (v.kind === 'lines' ? 34 : 22) : Math.max(14, e.at[1] - 10), e.name, 'on halo', 'end').replace('<text', v.live ? '<text data-miles' : '<text'); });
@@ -120,7 +121,7 @@ function draw(svg) {
     } else {
       const ticks = W < 520 ? 3 : 5; for (let j = 0; j < ticks; j++) { const r = a[Math.round(j * (n - 1) / (ticks - 1))]; o += text(j ? j === ticks - 1 ? W : x(r) : L, H - 6, shortDay(r.date), '', j ? j === ticks - 1 ? 'end' : 'middle' : 'start'); }
     }
-    if (c.hot != null) { const r = a[c.hot]; let acc = 0; o += `<line class="cursor" x1="${x(r)}" x2="${x(r)}" y1="6" y2="${y(0)}"/>`; v.series.forEach(s => { if (r[s.key] == null || v.total && s !== v.series.find(z => r[z.key] != null)) return; acc = v.kind === 'area' ? acc + r[s.key] : r[s.key]; o += `<circle class="dot" cx="${x(r)}" cy="${y(acc)}" r="5.5" style="fill:${tone(s.color)}"/>`; }); }
+    if (c.hot != null) { const r = a[c.hot]; let acc = 0; o += `<line class="cursor" x1="${x(r)}" x2="${x(r)}" y1="6" y2="${y(min)}"/>`; v.series.forEach(s => { if (r[s.key] == null || v.total && s !== v.series.find(z => r[z.key] != null)) return; acc = v.kind === 'area' ? acc + r[s.key] : r[s.key]; o += `<circle class="dot" cx="${x(r)}" cy="${y(acc)}" r="5.5" style="fill:${tone(s.color)}"/>`; }); }
     c.at = px => { let b = 0; a.forEach((r, i) => { if (Math.abs(x(r) - px) < Math.abs(x(a[b]) - px)) b = i; }); return b; };
   }
   svg.innerHTML = o + `<rect width="${W}" height="${H}" fill="transparent"/>`;

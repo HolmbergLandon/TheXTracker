@@ -460,14 +460,6 @@
   "name": "First Page Sage",
   "url": "https://firstpagesage.com/reports/top-generative-ai-chatbots/"
  },
- "aa-grok47": {
-  "name": "Artificial Analysis",
-  "url": "https://artificialanalysis.ai/articles/benchmarking-grok-4-7"
- },
- "datacamp-grok": {
-  "name": "DataCamp",
-  "url": "https://www.datacamp.com/blog/grok-4-7"
- },
  "cb-13gw": {
   "name": "Crypto Briefing, from the Q3 call",
   "url": "https://cryptobriefing.com/musk-13-gigawatts-ai-compute-2027/"
@@ -579,5 +571,21 @@
   "name": "The sign in the photo",
   "url": "https://commons.wikimedia.org/wiki/File:Optimus_bot_at_Tesla_showroom_-_20251118_-_01.jpg",
   "kind": "press"
+ },
+ "epoch-eci": {
+  "name": "Epoch AI, Epoch Capabilities Index (CC BY 4.0)",
+  "url": "https://epoch.ai/eci"
+ },
+ "arena-data": {
+  "name": "Arena (CC BY 4.0)",
+  "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+ },
+ "opus-price": {
+  "name": "Anthropic",
+  "url": "https://www.anthropic.com/claude/opus"
+ },
+ "token-log": {
+  "name": "AI Token Cost",
+  "url": "https://aitokencost.dev/ai-api-price-changes/"
  }
 }

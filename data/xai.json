@@ -161,67 +161,40 @@
  },
  "rivals": [
   {
-   "id": "score",
-   "tab": "Smarts",
-   "unit": "",
-   "as_of": "2026-09-21",
-   "src": [
-    "aa-grok47",
-    "datacamp-grok"
-   ],
-   "text": "Score on a set of hard tests by Artificial Analysis. Higher is better.",
-   "rows": [
-    {
-     "name": "GPT-6",
-     "who": "OpenAI",
-     "n": 53
-    },
-    {
-     "name": "Claude Fable 5.1",
-     "who": "Anthropic",
-     "n": 53
-    },
-    {
-     "name": "Grok 4.7",
-     "who": "SpaceX",
-     "n": 46
-    },
-    {
-     "name": "Grok 4.6",
-     "who": "SpaceX",
-     "n": 44
-    }
-   ]
-  },
-  {
    "id": "price",
    "tab": "Price",
    "unit": "$",
-   "as_of": "2026-09-21",
+   "as_of": "2026-12-23",
    "src": [
-    "datacamp-grok"
+    "opus-price",
+    "token-log"
    ],
    "text": "Cost for developers per million tokens written, about 750,000 words. Lower is cheaper.",
    "rows": [
     {
-     "name": "GPT-6 Astra",
+     "name": "GPT-6.3 Astra",
      "who": "OpenAI",
-     "n": 50
+     "n": 40
     },
     {
-     "name": "Claude Fable 5.1",
+     "name": "Claude Opus 5.6",
      "who": "Anthropic",
-     "n": 50
+     "n": 20
+    },
+    {
+     "name": "Muse Wonder",
+     "who": "Meta",
+     "n": 20
+    },
+    {
+     "name": "Gemini 4 Neon",
+     "who": "Google",
+     "n": 15
     },
     {
      "name": "Grok 4.7",
      "who": "SpaceX",
      "n": 6
-    },
-    {
-     "name": "Muse Spark 1.3",
-     "who": "Meta",
-     "n": 4.25
     }
    ]
   },
