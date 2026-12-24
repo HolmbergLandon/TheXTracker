@@ -73,44 +73,52 @@ const US = [[-124.5, 24.6], [-78.5, 41]], fitPad = () => innerWidth < 760 ? { to
 
 function coverageMap(root) {
   const list = listFirst(root, 'city'), el = root.querySelector('.map'), key = root.querySelector('.growth'), areas = D.robotaxi_coverage.features;
-  let step = null, timer, city = '', grow = () => {}, size = () => {};
+  let step = null, timer, city = '', tour = null, grow = () => {}, look = () => {}, flash = () => {};
   const watched = c => D.robotaxi.cities.find(x => x.name === c)?.status === 'safety-driver';
   const label = on => { document.getElementById('grow').textContent = on ? 'Stop' : `Watch ${growthOf(city).length ? city.replace('San Francisco ', '') : 'every city'} grow`; };
-  const stop = () => { clearInterval(timer); timer = null; label(false); };
-  leaving.push(() => clearInterval(timer));
-  // One frame per outline for a city, one per date for the whole country. Both come from the data, so a new city or expansion plays by itself.
-  const frames = () => {
-    if (city) return growthOf(city).map((f, i, g) => { const p = f.properties, extra = i ? p.area_sq_mi - g[i - 1].properties.area_sq_mi : 0; return { date: p.added, area: p.area_sq_mi, text: `<b>${sqmi(p.area_sq_mi)}</b> ${addedOn(p)}${extra > 0 ? `, +${num(Math.round(extra))}` : ''}`, name: `${addedOn(p)}, ${sqmi(p.area_sq_mi)}` }; });
-    const now = {}, all = D.coverage_history.features.map(f => f.properties);
-    return [...new Set(all.map(p => p.added))].sort().map(date => {
-      const said = all.filter(p => p.added === date).map(p => { const old = now[p.city]; now[p.city] = p.area_sq_mi; return `${esc(p.city)} ${old ? 'grows to' : p.date_kind === 'announced' ? 'opens with' : 'first seen at'} ${sqmi(p.area_sq_mi)}`; });
-      const total = Object.values(now).reduce((a, n) => a + n, 0);
-      return { date, sizes: { ...now }, text: `<b>${day(date)}</b> ${said.join(', ')}. <b>${sqmi(total)}</b> in ${plural(Object.keys(now).length, 'area')}`, name: `${day(date)}, ${sqmi(total)}` };
-    });
-  };
+  const stop = () => { clearTimeout(timer); timer = null; tour = null; label(false); };
+  leaving.push(() => clearTimeout(timer));
+  // One frame per outline. It comes from the data, so a new city or expansion plays by itself.
+  const frames = () => growthOf(city).map((f, i, g) => { const p = f.properties, extra = i ? p.area_sq_mi - g[i - 1].properties.area_sq_mi : 0; return { date: p.added, text: `<b>${sqmi(p.area_sq_mi)}</b> ${addedOn(p)}${extra > 0 ? `, +${num(Math.round(extra))}` : ''}`, name: `${addedOn(p)}, ${sqmi(p.area_sq_mi)}` }; });
   // Step -1 is the empty map before the first area opened.
   const setStep = i => {
-    const g = frames(); step = i; grow(); size(g[i]?.sizes || (city ? null : {})); if (!g.length) return;
-    key.querySelector('[data-now]').innerHTML = i < 0 ? `Before ${day(g[0].date)}: no service` : g[i].text;
+    const g = frames(); step = i; grow(); if (!g.length) return;
+    key.querySelector('[data-now]').innerHTML = i < 0 ? `Before ${day(g[0].date)}${g[0].text.includes('Added') ? ': no service' : ''}` : g[i].text;
     key.querySelectorAll('[data-i]').forEach((b, n) => { b.setAttribute('aria-pressed', n === i); b.classList.toggle('off', n > i); });
   };
-  const play = (from = -1) => { const n = frames().length; stop(); if (!city) drawSteps(); if (still) return setStep(n - 1); setStep(from); label(true); timer = setInterval(() => { if (step < n - 1) setStep(step + 1); if (step >= n - 1) stop(); }, city ? 900 : 1100); };
+  // Plays the city on screen from a step to its newest outline, waiting `first` before it starts.
+  const run = (from, first, done) => {
+    const n = frames().length, next = () => { if (step >= n - 1) return done(); setStep(step + 1); flash(); if (step < n - 1) timer = setTimeout(next, tour ? 750 : 900); else done(); };
+    setStep(from); label(true); timer = setTimeout(next, first);
+  };
+  const play = (from = -1) => { const n = frames().length; if (!n) return startTour(); stop(); if (still) return setStep(n - 1); run(from, 700, stop); };
+  // The tour flies to every city in the order they opened and plays each one, then zooms back out.
+  const startTour = () => { stop(); const first = c => growthOf(c)[0].properties.added; tour = { at: 0, seen: [], order: [...new Set(D.coverage_history.features.map(f => f.properties.city))].sort((a, b) => first(a).localeCompare(first(b))) }; visit(0); };
+  const visit = k => {
+    clearTimeout(timer); if (k >= tour.order.length) return endTour();
+    if (k) tour.seen.push(city); tour.at = k; city = tour.order[k]; UI.city = city; list.press(city); drawSteps();
+    const hold = () => { timer = setTimeout(() => visit(k + 1), still ? 2600 : 1500); };
+    if (still) { setStep(frames().length - 1); label(true); look(0); hold(); } else { look(1900); run(-1, 2000, hold); }
+  };
+  const endTour = () => { const n = tour.order.length, all = tour.order.reduce((a, c) => a + growthOf(c).at(-1).properties.area_sq_mi, 0); stop(); list.pick(''); key.insertAdjacentHTML('afterbegin', `<p><b>${sqmi(all)}</b> in ${n} areas so far</p>`); };
   const drawSteps = () => {
     const g = frames(), n = g.length;
-    key.innerHTML = `<p>${city ? `<strong>${esc(city)}</strong> ` : ''}<span data-now aria-live="polite"></span></p>${n > 1 ? `<div class="ages" role="group" aria-label="Expansions, oldest first">${g.map((f, i) => `<button type="button" data-i="${i}" style="--c:${shade(i, n, city && watched(city))}" aria-label="${esc(f.name)}"></button>`).join('')}</div><div class="ends"><span>${monthYear(g[0].date)}</span><span>${monthYear(g.at(-1).date)}</span></div>` : ''}`;
-    key.querySelectorAll('[data-i]').forEach(b => { b.onclick = () => { stop(); setStep(+b.dataset.i); }; });
+    key.innerHTML = `<p><strong>${esc(city)}</strong> <span data-now aria-live="polite"></span></p>${tour ? `<div class="turn"><span>${tour.at + 1} of ${tour.order.length}</span><button type="button" class="btn alt" data-next>${tour.at + 1 < tour.order.length ? 'Next city' : 'Finish'}</button></div>` : ''}${n > 1 || tour ? `<div class="ages" role="group" aria-label="Expansions, oldest first">${g.map((f, i) => `<button type="button" data-i="${i}" style="--c:${shade(i, n, watched(city))}" aria-label="${esc(f.name)}"></button>`).join('')}</div><div class="ends"><span>${monthYear(g[0].date)}</span><span>${n > 1 ? monthYear(g.at(-1).date) : ''}</span></div>` : ''}`;
+    key.querySelectorAll('[data-i]').forEach(b => { b.onclick = () => { const was = tour; stop(); if (was) drawSteps(); setStep(+b.dataset.i); }; });
+    const skip = key.querySelector('[data-next]'); if (skip) skip.onclick = () => visit(tour.at + 1);
   };
   const drawKey = () => {
-    stop(); size(null); const n = growthOf(city).length;
+    stop(); const n = growthOf(city).length;
     if (!city) { key.innerHTML = `<div class="key"><span>Opened first</span><i class="ramp" aria-hidden="true"></i><span>Newest</span></div><div class="key"><i class="sw" style="background:var(--mute)" aria-hidden="true"></i><span>Safety driver on board</span></div>`; return; }
     if (!n) { key.innerHTML = `<p><b>${esc(city)}</b> Announced. No service area yet.</p>`; return; }
     drawSteps(); setStep(n - 1);
   };
   drawKey();
-  // The heading button plays the city on screen, or the whole country when none is picked.
+  // The heading button plays the city on screen, or tours them all when none is picked. Stopping a tour stays on that city.
   document.getElementById('grow').onclick = () => {
+    if (tour) return list.pick(city);
     if (timer) return stop();
-    if (city && !growthOf(city).length) { list.pick(''); setTimeout(() => city || play(), still ? 0 : 1200); } else play();
+    play();
     if (innerWidth < 900) el.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
   };
   const ready = async () => {
@@ -120,29 +128,33 @@ function coverageMap(root) {
     map.addLayer({ id: 'cov', type: 'fill', source: 'cov', layout: { 'fill-sort-key': ['-', ['get', 'i']] }, paint: { 'fill-color': ['get', 'color'], 'fill-opacity': .88, 'fill-antialias': false } }, 'roads');
     map.addLayer({ id: 'seams', type: 'line', source: 'cov', paint: { 'line-color': css('--tile'), 'line-width': 1, 'line-opacity': .7 } });
     map.addLayer({ id: 'edge', type: 'line', source: 'cov', paint: { 'line-color': css('--ink'), 'line-width': 1.25 } });
-    onTheme.push(() => { map.getSource('cov').setData(stages()); map.setPaintProperty('seams', 'line-color', css('--tile')); map.setPaintProperty('edge', 'line-color', css('--ink')); const s = step, on = timer; drawKey(); if (s != null) { if (!city) drawSteps(); on ? play(s) : setStep(s); } });
+    onTheme.push(() => { map.getSource('cov').setData(stages()); map.setPaintProperty('seams', 'line-color', css('--tile')); map.setPaintProperty('edge', 'line-color', css('--ink')); map.setPaintProperty('flash', 'fill-color', css('--ink')); const s = step, on = timer; if (tour) { drawSteps(); return setStep(s); } drawKey(); if (s != null) on ? play(s) : setStep(s); });
+    map.addLayer({ id: 'flash', type: 'fill', source: 'cov', filter: false, paint: { 'fill-color': css('--ink'), 'fill-opacity': 0, 'fill-antialias': false } });
+    // On the tour a city shows up once it has had its turn.
     grow = () => {
-      const last = ['==', ['get', 'i'], ['-', ['get', 'n'], 1]], here = ['==', ['get', 'city'], city], upTo = city && step != null;
-      if (!city && step != null) { const f = ['<=', ['get', 'added'], frames()[step]?.date || '']; map.setFilter('cov', f); map.setFilter('seams', f); map.setFilter('edge', ['==', ['get', 'i'], -1]); return; }
-      const seen = upTo ? ['any', ['!', here], ['<=', ['get', 'i'], step]] : true, edge = upTo ? ['any', ['all', ['!', here], last], ['all', here, ['==', ['get', 'i'], step]]] : last;
+      const last = ['==', ['get', 'i'], ['-', ['get', 'n'], 1]], here = ['==', ['get', 'city'], city], upTo = city && step != null, others = tour ? ['in', ['get', 'city'], ['literal', tour.seen]] : ['!', here];
+      const seen = upTo ? ['any', others, ['all', here, ['<=', ['get', 'i'], step]]] : true, edge = upTo ? ['any', ['all', others, last], ['all', here, ['==', ['get', 'i'], step]]] : last;
       map.setFilter('cov', ['all', seen]); map.setFilter('seams', ['all', seen]); map.setFilter('edge', edge);
     };
-    // While the whole country plays, each dot is as big as its area, and a city is not there before it opens.
-    const dots = {}, most = Math.max(...areas.map(a => a.properties.area_sq_mi));
-    size = now => Object.entries(dots).forEach(([name, [b, usual]]) => { const px = now ? 10 + 30 * Math.sqrt((now[name] || 0) / most) : usual, off = now && !now[name], i = b.firstChild; i.style.width = i.style.height = px + 'px'; b.lastChild.style.setProperty('--gap', `${px / 2 + 6}px`); b.style.opacity = off ? 0 : ''; b.inert = !!off; });
+    // Each new outline lights up and fades.
+    flash = () => {
+      map.setFilter('flash', ['all', ['==', ['get', 'city'], city], ['==', ['get', 'i'], step]]); map.setPaintProperty('flash', 'fill-opacity-transition', { duration: 0 }); map.setPaintProperty('flash', 'fill-opacity', .45);
+      requestAnimationFrame(() => requestAnimationFrame(() => { if (!el.isConnected) return; map.setPaintProperty('flash', 'fill-opacity-transition', { duration: 650 }); map.setPaintProperty('flash', 'fill-opacity', 0); }));
+    };
     grow();
-    const pick = name => {
-      city = name; step = null; drawKey(); grow(); el.querySelectorAll('.town').forEach(t => { t.style.opacity = t.textContent === city ? 0 : ''; });
-      const f = areas.find(a => a.properties.city === city), c = D.robotaxi.cities.find(a => a.name === city), ms = still ? 0 : 1100;
+    look = ms => {
+      el.querySelectorAll('.town').forEach(t => { t.style.opacity = t.textContent === city ? 0 : ''; });
+      const f = areas.find(a => a.properties.city === city), c = D.robotaxi.cities.find(a => a.name === city);
       if (f) map.fitBounds(span(f.geometry), { padding: 36, maxZoom: 10.6, duration: ms });
       else if (c?.lat) map.flyTo({ center: [c.lon, c.lat], zoom: 8.5, duration: ms });
       else map.fitBounds(US, { padding: fitPad(), duration: ms });
     };
+    const pick = name => { city = name; step = null; drawKey(); grow(); look(still ? 0 : 1100); };
     [...D.robotaxi.cities].sort((a, b) => (a.status === 'announced') - (b.status === 'announced')).filter(c => c.lat).forEach(c => {
       const small = el.clientWidth < 500, side = small && ['San Francisco Bay Area', 'Phoenix', 'Houston'].includes(c.name) ? 'below' : ['Fort Worth', 'Austin', 'San Antonio', 'Tampa', 'Jacksonville', ...(small ? ['Miami'] : [])].includes(c.name) ? 'left' : 'right', b = spot(map, { name: small ? c.name.replace('San Francisco ', '') : c.name, label: `${c.name}, ${STATUS[c.status][1].toLowerCase()}`, lon: c.lon, lat: c.lat, size: c.status === 'announced' ? 9 : 13, color: c.status === 'announced' ? 'soft' : c.status === 'safety-driver' ? 'mute' : 'blue', side, nudge: { ...(small ? { Jacksonville: -10, Tampa: 2 } : { Houston: 7 }), Dallas: -7, 'Fort Worth': -7, Austin: small ? -10 : -6, 'San Antonio': 10, Orlando: -3, Miami: 4 }[c.name] || 0, max: 7.4, onclick: () => list.pick(c.name) });
-      const vis = () => { b.style.display = map.getZoom() < 7.4 ? '' : 'none'; }; map.on('zoom', vis); vis(); dots[c.name] = [b, c.status === 'announced' ? 9 : 13];
+      const vis = () => { b.style.display = map.getZoom() < 7.4 ? '' : 'none'; }; map.on('zoom', vis); vis();
     });
-    map.tidy(); if (!city && step != null) setStep(step);
+    map.tidy(); if (tour) look(0);
     const pop = new maplibregl.Popup({ closeButton: false, closeOnClick: false, className: 'lite', maxWidth: '260px' });
     const tell = e => { const p = e.features[0].properties, box = document.createElement('div'), b = document.createElement('b'); b.textContent = addedOn(p); box.append(b, document.createElement('br'), p.before ? `${p.city} grew from ${num(Math.round(p.before))} to ${sqmi(p.area_sq_mi)}` : `${p.city}’s first area, ${sqmi(p.area_sq_mi)}`); pop.setLngLat(e.lngLat).setDOMContent(box).addTo(map); map.getCanvas().style.cursor = 'pointer'; };
     map.on('mousemove', 'cov', tell); map.on('click', 'cov', tell); map.on('mouseleave', 'cov', () => { pop.remove(); map.getCanvas().style.cursor = ''; });
