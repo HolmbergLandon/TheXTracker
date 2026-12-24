@@ -1,0 +1,666 @@
+{
+ "as_of": "2026-12-23",
+ "goal": {
+  "weekly": 20000,
+  "src": "tsla-q3-call"
+ },
+ "glance": [
+  {
+   "label": "Where it stands",
+   "value": "Ramping up",
+   "note": "first robots built in Fremont",
+   "src": "tsla-q3-deck",
+   "as_of": "2026-10-21"
+  },
+  {
+   "label": "First line",
+   "value": "Installed",
+   "note": "Fremont, designed for 1 million a year",
+   "src": "dt-optimus-line",
+   "as_of": "2026-12-03"
+  },
+  {
+   "label": "On sale",
+   "value": "End of 2027",
+   "note": "Tesla’s estimate, factories first",
+   "src": "tsla-q3-call",
+   "as_of": "2026-10-21"
+  },
+  {
+   "label": "Price goal",
+   "value": "$20K–30K",
+   "note": "from Musk, no list price yet",
+   "src": "wiki-optimus",
+   "as_of": "2026-12-03"
+  }
+ ],
+ "parts": [
+  {
+   "id": "head",
+   "name": "Head",
+   "at": [
+    51.6,
+    9
+   ],
+   "title": "The same AI as the cars",
+   "text": "Tesla says Optimus runs on the same AI technology as its cars. Without a brain, Musk says, it is “essentially just a mannequin”.",
+   "facts": [
+    [
+     "Next chip",
+     "AI5"
+    ],
+    [
+     "Planned for",
+     "around April 2027"
+    ]
+   ],
+   "src": [
+    "optimus-photo",
+    "tn-agm",
+    "tsla-q3-call"
+   ]
+  },
+  {
+   "id": "chest",
+   "name": "Chest",
+   "at": [
+    49.5,
+    35
+   ],
+   "title": "The battery sits here",
+   "text": "The 2022 prototype carried a 2.3 kWh pack in its chest. Tesla said that was enough for about a full day of work. Newer figures are not public.",
+   "facts": [
+    [
+     "Battery",
+     "2.3 kWh in 2022"
+    ],
+    [
+     "Lasts",
+     "about a day of work"
+    ]
+   ],
+   "src": [
+    "nataa-optimus",
+    "tc-optimus-2022"
+   ]
+  },
+  {
+   "id": "forearm",
+   "name": "Forearm",
+   "at": [
+    82.8,
+    57
+   ],
+   "title": "Muscles for the fingers",
+   "text": "The motors that move the fingers sit in the forearm and pull on tendons, like yours do. Tesla plans 25 in each forearm and hand for the next version.",
+   "facts": [
+    [
+     "Motors, both arms",
+     "50 planned"
+    ],
+    [
+     "In the photo",
+     "the black cylinder"
+    ]
+   ],
+   "src": [
+    "packetnebula-v3",
+    "electrek-hand"
+   ]
+  },
+  {
+   "id": "hand",
+   "name": "Hand",
+   "at": [
+    10,
+    69
+   ],
+   "title": "The hardest part",
+   "text": "Musk calls the hand the main hard problem. It has to be as able as yours, and keep working for years without wearing out.",
+   "facts": [
+    [
+     "2022 and 2023 hand",
+     "11 ways to move"
+    ],
+    [
+     "2024 hand",
+     "22 ways to move"
+    ]
+   ],
+   "src": [
+    "tn-agm",
+    "electrek-hand",
+    "nataa-optimus"
+   ]
+  },
+  {
+   "id": "hips",
+   "name": "Hips",
+   "at": [
+    67,
+    61
+   ],
+   "title": "Motors at every joint",
+   "text": "The first prototype had 28 motors in its body, not counting the hands. Tesla designed them itself, and showed one of them lifting a concert grand piano.",
+   "facts": [
+    [
+     "Motors in 2022",
+     "28"
+    ],
+    [
+     "Piano",
+     "about 500 kg"
+    ]
+   ],
+   "src": [
+    "nataa-optimus"
+   ]
+  },
+  {
+   "id": "legs",
+   "name": "Legs",
+   "at": [
+    32,
+    84
+   ],
+   "title": "Walking",
+   "text": "The second version is 10 kg lighter than the first and walks 30 percent faster, by Tesla’s own figures.",
+   "facts": [
+    [
+     "First version",
+     "73 kg"
+    ],
+    [
+     "Second version",
+     "10 kg lighter"
+    ]
+   ],
+   "src": [
+    "electrek-gen2",
+    "tc-optimus-2022"
+   ]
+  }
+ ],
+ "versions": [
+  {
+   "id": "idea",
+   "tab": "2021",
+   "name": "The idea",
+   "date": "2021-08-19",
+   "look": "none",
+   "text": "Announced on stage with a dancer in a robot suit. Tesla planned a robot that could carry 20 kg.",
+   "facts": [
+    [
+     "Height",
+     "173 cm"
+    ],
+    [
+     "Weight",
+     "57 kg planned"
+    ],
+    [
+     "Hand",
+     "not shown"
+    ]
+   ],
+   "src": [
+    "wiki-optimus"
+   ]
+  },
+  {
+   "id": "gen1",
+   "tab": "2022",
+   "name": "First prototypes",
+   "date": "2022-09-30",
+   "look": "optimus-gen1",
+   "text": "Two robots appeared at Tesla’s AI Day. One walked on its own, slowly. The silver one here is that first generation, on display.",
+   "facts": [
+    [
+     "Weight",
+     "73 kg"
+    ],
+    [
+     "Battery",
+     "2.3 kWh"
+    ],
+    [
+     "Hand",
+     "11 ways to move"
+    ]
+   ],
+   "src": [
+    "tc-optimus-2022",
+    "nataa-optimus"
+   ]
+  },
+  {
+   "id": "gen2",
+   "tab": "2023",
+   "name": "Generation 2",
+   "date": "2023-12-13",
+   "look": "optimus",
+   "text": "Slimmer and faster, with a neck that moves and fingers that feel. It is the version most people have seen.",
+   "facts": [
+    [
+     "Weight",
+     "10 kg lighter"
+    ],
+    [
+     "Walking",
+     "30% faster"
+    ],
+    [
+     "Hand",
+     "11 ways to move"
+    ]
+   ],
+   "src": [
+    "electrek-gen2",
+    "wiki-optimus"
+   ]
+  },
+  {
+   "id": "hand",
+   "tab": "2024",
+   "name": "A new hand",
+   "date": "2024-11-28",
+   "look": "optimus",
+   "text": "Tesla showed it catching a tennis ball. A person was steering it from a distance, which Tesla confirmed.",
+   "facts": [
+    [
+     "Hand",
+     "22 ways to move"
+    ],
+    [
+     "Wrist and forearm",
+     "3 more"
+    ],
+    [
+     "Steered by",
+     "a person"
+    ]
+   ],
+   "src": [
+    "electrek-hand"
+   ]
+  },
+  {
+   "id": "gen3",
+   "tab": "Next",
+   "name": "Generation 3",
+   "date": null,
+   "look": "dark",
+   "text": "The version meant for mass production. Tesla has not shown it, and Musk has moved the date several times.",
+   "facts": [
+    [
+     "Shown",
+     "not yet"
+    ],
+    [
+     "Arm and hand motors",
+     "50 planned"
+    ],
+    [
+     "Parts",
+     "about 10,000 of its own"
+    ]
+   ],
+   "src": [
+    "packetnebula-v3",
+    "tn-gen3"
+   ]
+  }
+ ],
+ "rates": [
+  {
+   "id": "past",
+   "tab": "In 2025",
+   "n": 150,
+   "year": 150,
+   "unit": "year",
+   "label": "robots shipped in all of 2025, by an outside estimate",
+   "src": [
+    "axis-optimus"
+   ]
+  },
+  {
+   "id": "fremont",
+   "tab": "Fremont",
+   "year": 1000000,
+   "unit": "hour",
+   "label": "robots every hour, if the Fremont line runs as designed",
+   "src": [
+    "dt-optimus-line"
+   ]
+  },
+  {
+   "id": "texas",
+   "tab": "Texas",
+   "year": 10000000,
+   "unit": "hour",
+   "label": "robots every hour, if the Texas factory is built as planned",
+   "src": [
+    "wiki-optimus",
+    "teslant-optimus"
+   ]
+  }
+ ],
+ "homes_m": {
+  "n": 137.1,
+  "src": "fred-homes"
+ },
+ "steps": [
+  {
+   "when": "2026",
+   "title": "Model S and X make way",
+   "text": "Their space in Fremont was cleared in 46 days.",
+   "src": "dt-optimus-line",
+   "done": true
+  },
+  {
+   "when": "Autumn 2026",
+   "title": "First robots",
+   "text": "Tesla calls it early production.",
+   "src": "tsla-q3-deck",
+   "done": true
+  },
+  {
+   "when": "Dec 2026",
+   "title": "Fremont line ready",
+   "text": "Installed and being tuned. Designed for 1 million a year.",
+   "src": "dt-optimus-line",
+   "done": true
+  },
+  {
+   "when": "Spring 2027",
+   "title": "A stronger chip",
+   "text": "AI5 goes into the robot around April.",
+   "src": "tsla-q3-call",
+   "done": false
+  },
+  {
+   "when": "Summer 2027",
+   "title": "Texas starts",
+   "text": "Planned for 10 million a year. The steel frame is going up.",
+   "src": "tn-optimus-steel",
+   "done": false
+  },
+  {
+   "when": "Late 2027",
+   "title": "20,000 a week",
+   "text": "Musk said at least a year, “maybe a little longer”.",
+   "src": "tsla-q3-call",
+   "done": false
+  },
+  {
+   "when": "End of 2027",
+   "title": "First sales",
+   "text": "Factories first, homes later.",
+   "src": "tsla-q3-call",
+   "done": false
+  }
+ ],
+ "texas": [
+  {
+   "label": "Planned output",
+   "value": "10M",
+   "note": "robots a year",
+   "src": "wiki-optimus",
+   "as_of": "2026-04-22"
+  },
+  {
+   "label": "Size",
+   "value": "5.2M sq ft",
+   "note": "in the permit filing",
+   "src": "teslant-optimus",
+   "as_of": "2026-11-27"
+  },
+  {
+   "label": "Steel frame",
+   "value": "About 60%",
+   "note": "up, by a drone watcher’s estimate",
+   "src": "tn-optimus-steel",
+   "as_of": "2026-11-27"
+  },
+  {
+   "label": "Frame finished",
+   "value": "March 2027",
+   "note": "same estimate",
+   "src": "tn-optimus-steel",
+   "as_of": "2026-11-27"
+  }
+ ],
+ "compare": [
+  {
+   "id": "shipped",
+   "tab": "Shipped in 2025",
+   "text": "Humanoid robots shipped in 2025, by an outside estimate. Chinese makers are far ahead.",
+   "src": [
+    "embodied-2025",
+    "axis-optimus"
+   ],
+   "as_of": "2026-01-31",
+   "rows": [
+    {
+     "name": "AgiBot",
+     "who": "AgiBot",
+     "n": 5168,
+     "label": "5,168"
+    },
+    {
+     "name": "Unitree",
+     "who": "Unitree",
+     "n": 4200,
+     "label": "4,200"
+    },
+    {
+     "name": "UBTech",
+     "who": "UBTech",
+     "n": 1000,
+     "label": "1,000"
+    },
+    {
+     "name": "Tesla Optimus",
+     "who": "Tesla",
+     "n": 150,
+     "label": "150"
+    }
+   ]
+  },
+  {
+   "id": "price",
+   "tab": "Price",
+   "text": "What one costs. The other two take orders today. Tesla’s number is a goal, not a price.",
+   "src": [
+    "layer3-robots",
+    "wiki-optimus"
+   ],
+   "as_of": "2026-12-03",
+   "rows": [
+    {
+     "name": "Unitree G1",
+     "who": "Unitree",
+     "n": 13500,
+     "label": "from $13,500"
+    },
+    {
+     "name": "1X NEO",
+     "who": "1X",
+     "sub": "for homes",
+     "n": 20000,
+     "label": "$20,000"
+    },
+    {
+     "name": "Tesla Optimus",
+     "who": "Tesla",
+     "sub": "Tesla, goal",
+     "n": 30000,
+     "label": "$20,000 to $30,000"
+    }
+   ]
+  }
+ ],
+ "future": {
+  "rows": [
+   {
+    "name": "Optimus",
+    "m": 80,
+    "color": "c1"
+   },
+   {
+    "name": "Cybercab and robotaxi",
+    "m": 15,
+    "color": "c2"
+   },
+   {
+    "name": "Everything else",
+    "m": 5,
+    "color": "c3"
+   }
+  ],
+  "text": "Musk’s own “rough guesses” for the long run, from the December 2026 shareholder meeting.",
+  "src": "tn-agm"
+ },
+ "moved": {
+  "title": "Generation 3, first showing",
+  "rows": [
+   {
+    "said": "2025-10-22",
+    "target": "Early 2026",
+    "state": "missed"
+   },
+   {
+    "said": "2026-04-22",
+    "target": "Middle of 2026",
+    "state": "missed"
+   },
+   {
+    "said": "2026-11-18",
+    "target": "“In a month or two”",
+    "state": "open"
+   }
+  ],
+  "src": [
+   "packetnebula-v3",
+   "tn-gen3"
+  ]
+ },
+ "missed": [
+  {
+   "date": "2025-01-29",
+   "title": "About 10,000 robots in 2025",
+   "text": "An outside estimate says Tesla shipped about 150.",
+   "src": "electrek-10000"
+  },
+  {
+   "date": "2024-06-13",
+   "title": "Over 1,000 at work in Tesla’s factories in 2025",
+   "text": "In January 2026 Musk said they were not used “in a material way”.",
+   "src": "electrek-useful"
+  }
+ ],
+ "hard": [
+  {
+   "label": "The hand",
+   "value": "22",
+   "note": "ways to move, and it must last for years",
+   "src": "tn-agm",
+   "as_of": "2026-12-03"
+  },
+  {
+   "label": "Training",
+   "value": "10K to 20K",
+   "note": "robots needed in the Optimus Academy, where they practice jobs",
+   "src": "tsla-q3-call",
+   "as_of": "2026-10-21"
+  },
+  {
+   "label": "Parts",
+   "value": "About 10K",
+   "note": "made just for this robot",
+   "src": "packetnebula-v3",
+   "as_of": "2026-04-22"
+  },
+  {
+   "label": "Making it",
+   "value": "10 times",
+   "note": "harder than designing it, Musk says",
+   "src": "tn-agm",
+   "as_of": "2026-12-03"
+  }
+ ],
+ "videos": [
+  {
+   "id": "walk",
+   "tab": "Walking",
+   "title": "Finding its own way",
+   "date": "2024-10-18",
+   "text": "Walking around, charging itself and carrying things, with nobody steering, Tesla says.",
+   "youtube": "DrNcXgoFv20"
+  },
+  {
+   "id": "gen2",
+   "tab": "Generation 2",
+   "title": "The second version",
+   "date": "2023-12-13",
+   "text": "Squats, dancing and picking up an egg.",
+   "post_url": "https://x.com/Tesla_Optimus/status/1734756150137225501"
+  }
+ ],
+ "story": [
+  {
+   "date": "2026-12-03",
+   "title": "Fremont line installed",
+   "text": "Musk tells shareholders Optimus could be about 80 percent of Tesla’s revenue one day.",
+   "src": "tn-agm"
+  },
+  {
+   "date": "2026-10-23",
+   "title": "Optimus Academy revealed",
+   "text": "A place where robots practice jobs and learn from their own mistakes.",
+   "src": "teslarati-academy"
+  },
+  {
+   "date": "2026-10-21",
+   "title": "Early production starts",
+   "text": "Tesla says it has built the first production-quality robots.",
+   "src": "tsla-q3-call"
+  },
+  {
+   "date": "2026-01-28",
+   "title": "Not much factory work yet",
+   "text": "Musk says the robots have done “some basic tasks”, but are not used in a material way.",
+   "src": "electrek-useful"
+  },
+  {
+   "date": "2025-06-06",
+   "title": "The head of Optimus leaves",
+   "text": "Milan Kovac goes, and Ashok Elluswamy, who runs Tesla’s self-driving work, takes over.",
+   "src": "wiki-optimus"
+  },
+  {
+   "date": "2024-10-10",
+   "title": "Serving drinks at We, Robot",
+   "text": "The crowd chats with the robots. People were partly steering them from a distance.",
+   "src": "wiki-optimus"
+  },
+  {
+   "date": "2023-12-13",
+   "title": "Generation 2",
+   "text": "Lighter, faster, with fingers that can feel.",
+   "src": "electrek-gen2"
+  },
+  {
+   "date": "2022-09-30",
+   "title": "First walk on stage",
+   "text": "The first prototype takes a few steps at AI Day.",
+   "src": "tc-optimus-2022"
+  },
+  {
+   "date": "2021-08-19",
+   "title": "The announcement",
+   "text": "Musk unveils the plan for a “Tesla Bot”.",
+   "src": "wiki-optimus"
+  }
+ ]
+}

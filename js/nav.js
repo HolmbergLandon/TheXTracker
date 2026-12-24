@@ -2,7 +2,7 @@
 // Routes and the two navigation rows. Loaded right after the header, so the page below never moves.
 /* A route looks like #starship-b22: a page, then an item on it. */
 const GROUPS = {
-  tesla: [['tesla', 'Overview', 'Tesla'], ['robotaxi', 'Robotaxi']],
+  tesla: [['tesla', 'Overview', 'Tesla'], ['robotaxi', 'Robotaxi'], ['optimus', 'Optimus']],
   spacex: [['spacex', 'Overview', 'SpaceX'], ['launches', 'Launches'], ['starship', 'Starship'], ['falcon', 'Falcon'], ['sites', 'Map', 'SpaceX map']],
   xai: [['xai', 'xAI', 'xAI and Terafab']],
   money: [['stocks', 'Stocks'], ['filings', 'Filings']],

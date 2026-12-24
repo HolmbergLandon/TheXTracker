@@ -3,7 +3,7 @@
 const viewFile = (v, n) => `img/sat/${esc(v.id)}-${n}.webp`;
 
 // One colour for each company on this page.
-const WHO = { SpaceX: 'c4', Anthropic: 'c5', 'Anthropic and Amazon': 'c5', OpenAI: 'c3', Meta: 'c1', Google: 'c1', Microsoft: 'c2', Perplexity: 'mute' };
+const WHO = { SpaceX: 'c4', Anthropic: 'c5', 'Anthropic and Amazon': 'c5', OpenAI: 'c3', Meta: 'c1', Google: 'c1', Microsoft: 'c2', Perplexity: 'mute', Tesla: 'c2', AgiBot: 'c1', Unitree: 'c3', UBTech: 'c4', '1X': 'c1' }, OURS = ['SpaceX', 'Tesla'];
 const HOME_KW = 10791 / 8760;   // An average American home, from the EIA.
 const million = k => k >= 1000 ? `${(k / 1000).toFixed(2)}M` : `${k}K`;
 const DOT = 10;   // Thousand chips to a dot.
@@ -15,7 +15,7 @@ function wireDuel(id, views) {
   wireSeg(id, k => {
     const v = views.find(z => z.id === k), top = Math.max(...v.rows.map(r => r.n));
     box.querySelector('.what').textContent = v.text;
-    box.querySelector('.runs').innerHTML = v.rows.map(r => `<div class="${r.who === 'SpaceX' ? 'us' : ''}"><p><b>${esc(r.name)}</b>${r.who === r.name ? '' : `<span>${esc(r.sub ?? r.who)}</span>`}</p><i><s style="--w:${r.n / top * 100}%;background:${tone(WHO[r.who] || 'mute')}"></s></i><b class="n">${esc(r.label)}</b></div>`).join('');
+    box.querySelector('.runs').innerHTML = v.rows.map(r => `<div class="${OURS.includes(r.who) ? 'us' : ''}"><p><b>${esc(r.name)}</b>${r.who === r.name ? '' : `<span>${esc(r.sub ?? r.who)}</span>`}</p><i><s style="--w:${r.n / top * 100}%;background:${tone(WHO[r.who] || 'mute')}"></s></i><b class="n">${esc(r.label)}</b></div>`).join('');
     box.querySelector('.note').innerHTML = `${sourcesOf(v.src)}, ${day(v.as_of)}.`;
   });
 }
@@ -26,9 +26,26 @@ const rivalViews = a => a.map(v => ({ ...v, rows: v.rows.map(r => ({ ...r, label
 const MONTH = 30.4375 * 86400, renters = x => x.customers.filter(c => c.monthly_m);
 const cash = m => m < 1000 ? `$${num(m)}M` : usd(m);
 const RING = ['c4', 'c3', 'c2'];
-function ring(m) {
-  const all = m.rows.reduce((a, r) => a + r.m, 0); let at = 0;
-  return `<div class="ringbox"><svg viewBox="0 0 120 120" role="img" aria-label="${esc(m.rows.map(r => `${r.name} ${cash(r.m)}`).join(', '))}">${m.rows.map((r, i) => { const p = r.m / all * 100, o = `<circle cx="60" cy="60" r="48" pathLength="100" data-tip="${esc(r.name)}: ${cash(r.m)}, ${Math.round(p)}%" style="stroke:${tone(RING[i])};stroke-dasharray:${(p - 1).toFixed(2)} 100;stroke-dashoffset:${-at.toFixed(2)}"/>`; at += p; return o; }).join('')}<text x="60" y="60">${usd(all)}</text><text x="60" y="73" class="s">in three months</text></svg><div class="keys">${m.rows.map((r, i) => `<p><i style="background:${tone(RING[i])}"></i><span>${esc(r.name)}</span><b>${cash(r.m)}</b></p>`).join('')}</div></div>`;
+// rows: [{name, m, color}]. fmt writes one value, big and small are the words in the middle.
+function ring(m, { fmt = cash, big, small = 'in three months' } = {}) {
+  const all = m.rows.reduce((a, r) => a + r.m, 0), paint = (r, i) => tone(r.color || RING[i]); let at = 0;
+  return `<div class="ringbox"><svg viewBox="0 0 120 120" role="img" aria-label="${esc(m.rows.map(r => `${r.name} ${fmt(r.m)}`).join(', '))}">${m.rows.map((r, i) => { const p = r.m / all * 100, o = `<circle cx="60" cy="60" r="48" pathLength="100" data-tip="${esc(r.name)}: ${fmt(r.m)}${fmt === cash ? `, ${Math.round(p)}%` : ''}" style="stroke:${paint(r, i)};stroke-dasharray:${(p - 1).toFixed(2)} 100;stroke-dashoffset:${-at.toFixed(2)}"/>`; at += p; return o; }).join('')}<text x="60" y="60">${big || usd(all)}</text><text x="60" y="73" class="s">${small}</text></svg><div class="keys">${m.rows.map((r, i) => `<p><i style="background:${paint(r, i)}"></i><span>${esc(r.name)}</span><b>${fmt(r.m)}</b></p>`).join('')}</div></div>`;
+}
+
+const pathOf = steps => `<ol class="tile path gap">${steps.map((s, i) => `<li class="${s.done ? 'done' : ''}${!s.done && steps[i - 1]?.done ? ' now' : ''}"><i></i><span>${esc(s.when)}</span><b>${esc(s.title)}</b><p>${esc(s.text)}</p>${cite(s.src)}</li>`).join('')}</ol>`;
+
+// Two satellite photos of one place with a slider between them. wireSlide() returns the function that shows a view.
+const slideTile = (side = '') => `<div class="tile night compare-box" data-theme="dark"><div class="compare-head"><div><h3 data-t></h3><p data-p></p></div>${side}</div>
+      <div class="slider"><img data-after alt=""><img data-before alt=""><i></i><span data-b></span><span data-a></span><input type="range" min="0" max="100" value="50" aria-label="Slide between before and after"></div><p class="note" data-s></p></div>`;
+function wireSlide(area) {
+  const $ = s => area.querySelector(s), box = $('.slider'), range = $('input'), at = v => { box.style.setProperty('--at', v + '%'); range.setAttribute('aria-valuetext', `${v}% before`); };
+  range.addEventListener('input', () => at(+range.value));
+  return v => {
+    $('[data-t]').textContent = v.title; $('[data-p]').textContent = v.text; $('[data-b]').textContent = monthYear(v.before); $('[data-a]').textContent = monthYear(v.after);
+    const b = $('[data-before]'), a = $('[data-after]'); b.src = viewFile(v, 1); a.src = viewFile(v, 2); b.alt = `${v.title}, from space on ${day(v.before)}`; a.alt = `${v.title}, from space on ${day(v.after)}`;
+    $('[data-s]').innerHTML = `Satellite photos from ${day(v.before)} and ${day(v.after)}, contain modified <a href="${safe(D.sources.copernicus.url)}">Copernicus Sentinel data</a>. ${cite(v.src)}.`;
+    range.value = v.at[0]; at(v.at[0]);
+  };
 }
 
 function xaiView() {
@@ -39,11 +56,10 @@ function xaiView() {
   return pageTop({ title: 'xAI and Terafab', text: 'Grok, the computers behind it, and the factory meant to make its chips. xAI is part of SpaceX, now called SpaceX Super Intelligence.', lead: gw(last.compute_gw), label: `of AI computers installed, ${qName(last.q)}`, pic: 'terafab', cells: [
     { label: 'Revenue', value: usd(money.ai_m), note: `${qName(money.q)}, the AI unit` }, { label: 'Operating profit', value: usd(last.operating_m), note: `${qName(last.q)}, from ${usd(q.at(-2).operating_m)} in ${qName(q.at(-2).q)}` },
     { label: 'Newest model', value: esc(newest.name), note: nearDay(newest.date), href: '#xai-grok' }, { label: 'Terafab', value: 'Site cleared', note: 'permits under review', href: '#xai-terafab' }] }) +
-    section('Watch them get built', `<div class="tile night compare-box" data-theme="dark"><div class="compare-head"><div><h3 data-t></h3><p data-p></p></div>${seg('site', 'Place', x.views.map(v => [v.id, v.name]))}</div>
-      <div class="slider" id="slider"><img data-after alt=""><img data-before alt=""><i></i><span data-b></span><span data-a></span><input type="range" min="0" max="100" value="50" aria-label="Slide between before and after"></div><p class="note" data-s></p></div>`, { id: 'above', note: 'Drag across the photo to go from before to now.' }) +
+    section('Watch them get built', `${slideTile(seg('site', 'Place', x.views.map(v => [v.id, v.name])))}`, { id: 'above', note: 'Drag across the photo to go from before to now.' }) +
     section('Colossus 2, chip by chip', `<div class="tile night" data-theme="dark" id="growbox"><div class="figs"><div class="lead"><b></b><span></span></div><dl></dl></div><div class="gpus" role="img"></div><div class="stops"><button type="button" class="btn" data-play>Play</button><div role="group" aria-label="Date">${x.growth.rows.map((r, i) => `<button type="button" data-i="${i}" aria-pressed="false"><b>${monthYear(r.date)}</b><span>${r.date > x.as_of ? 'expected' : `${num(r.mw)} MW`}</span></button>`).join('')}</div></div><p class="note">Each dot is ${DOT},000 chips, counted as Nvidia H100s, a common yardstick for AI chips. Estimates. Power is for the chips alone, and an average American home uses ${num(10791)} kWh a year. Sources: ${sourcesOf([x.growth.src, 'eia-home'])}.</p></div>`, { id: 'growth', note: 'How fast the biggest AI data center in the world is filling up.' }) +
     section('Against the rest', `<div class="grid two">${duelTile('race', 'Largest AI data centers', siteViews(x.sites))}${duelTile('versus', 'Grok against the others', rivalViews(x.rivals))}</div>`, { id: 'race-both' }) +
-    section('Terafab', `<div class="tile" id="sizebox"><div class="figs"><div class="lead"><b></b><span></span></div>${seg('size', 'Building', t.size.rows.map(r => [r.name, r.name]))}</div><div class="blocks" role="img"></div><p class="note">The plan is for more than ${t.size.sqft_m} million square feet. One shape is one whole building, and the last may be a part of one. Source: ${cite(t.size.src)}.</p></div><div class="gap">${stats(t.facts, `Sources: ${sourcesOf(t.src)}.`)}</div><ol class="tile path gap">${t.steps.map((s, i) => `<li class="${s.done ? 'done' : ''}${!s.done && t.steps[i - 1]?.done ? ' now' : ''}"><i></i><span>${esc(s.when)}</span><b>${esc(s.title)}</b><p>${esc(s.text)}</p>${cite(s.src)}</li>`).join('')}</ol>`, { id: 'terafab', note: 'A chip factory by SpaceX and Tesla, for robots, cars and computers in orbit.' }) +
+    section('Terafab', `<div class="tile" id="sizebox"><div class="figs"><div class="lead"><b></b><span></span></div>${seg('size', 'Building', t.size.rows.map(r => [r.name, r.name]))}</div><div class="blocks" role="img"></div><p class="note">The plan is for more than ${t.size.sqft_m} million square feet. One shape is one whole building, and the last may be a part of one. Source: ${cite(t.size.src)}.</p></div><div class="gap">${stats(t.facts, `Sources: ${sourcesOf(t.src)}.`)}</div>${pathOf(t.steps)}`, { id: 'terafab', note: 'A chip factory by SpaceX and Tesla, for robots, cars and computers in orbit.' }) +
     section('The numbers', `<div class="grid two">${chart('x-gw', [one('Computing', 'Computing power installed', 'compute_gw', gw, 'c1', `Musk’s target is ${goal.low} to ${goal.high} GW by the end of 2026. This is what is installed, not the power in use.`), one('Spending', 'Spent on building it', 'capex_m', usd, 'c2', 'A quarter with no bar was not reported by itself.')])}${chart('x-rev', [{ tab: 'Revenue', title: 'Revenue from AI', note: 'Includes X, rented computing, and Cursor since August 14, 2026.', kind: 'bars', fmt: usd, series: [{ key: 'ai_m', name: 'AI', color: 'c4' }], rows: D.spacex.quarters.map(r => ({ src: r.src, label: qName(r.q), ai_m: r.ai_m })) }, one('Profit', 'Operating profit or loss', 'operating_m', usd, 'c4', '')])}</div>`, { id: 'numbers' }) +
     section('Where the money comes from', `<div class="grid two"><div class="tile split-money">${tileHead(`AI revenue, ${qName(x.money.q)}`)}${ring(x.money)}<p class="note">${esc(x.money.text)} ${cite(x.money.src)}.</p></div><div class="tile meter">${tileHead('Rent coming in')}<div class="lead"><b data-rent>$0</b><span>from Anthropic and Google since you opened this page</span></div><div class="legend">${renters(x).map(c => `<span><i style="background:${tone(WHO[c.name])}"></i>${esc(c.name)} <b>$${num(Math.round(c.monthly_m * 1e6 / MONTH))} a second</b></span>`).join('')}</div><p class="note">Worked out from the monthly prices SpaceX has disclosed. ${from(renters(x))}</p></div></div>`, { id: 'money' }) +
     section('What Musk says is next', `<div class="tile" id="aheadbox"><div class="tile-head"><p></p>${seg('ahead', 'Show', x.ahead.map(a => [a.id, a.tab]))}</div><div class="orbs"></div><p class="note"></p></div>`, { id: 'ahead', note: 'His dates often slip.' }) +
@@ -55,17 +71,9 @@ function xaiView() {
 }
 
 function wireXai(arg) {
-  const x = D.xai, area = main.querySelector('.compare-box'), box = document.getElementById('slider'), range = box.querySelector('input'), $ = s => area.querySelector(s);
-  const at = v => { box.style.setProperty('--at', v + '%'); range.setAttribute('aria-valuetext', `${v}% before`); };
-  range.addEventListener('input', () => at(+range.value));
+  const x = D.xai, slide = wireSlide(main.querySelector('.compare-box'));
   if (x.views.some(v => v.id === arg)) UI.site = arg;
-  wireSeg('site', id => {
-    const v = x.views.find(z => z.id === id); UI.site = id;
-    $('[data-t]').textContent = v.title; $('[data-p]').textContent = v.text; $('[data-b]').textContent = monthYear(v.before); $('[data-a]').textContent = monthYear(v.after);
-    const b = $('[data-before]'), a = $('[data-after]'); b.src = viewFile(v, 1); a.src = viewFile(v, 2); b.alt = `${v.title}, from space on ${day(v.before)}`; a.alt = `${v.title}, from space on ${day(v.after)}`;
-    $('[data-s]').innerHTML = `Satellite photos from ${day(v.before)} and ${day(v.after)}, contain modified <a href="${safe(D.sources.copernicus.url)}">Copernicus Sentinel data</a>. ${cite(v.src)}.`;
-    range.value = v.at[0]; at(v.at[0]);
-  });
+  wireSeg('site', id => { UI.site = id; slide(x.views.find(z => z.id === id)); });
   wireDuel('race', siteViews(x.sites)); wireDuel('versus', rivalViews(x.rivals)); wireGrowth(x); wireSize(x.terafab.size); wireAhead(x.ahead);
   const rent = main.querySelector('[data-rent]'), rate = renters(x).reduce((a, c) => a + c.monthly_m * 1e6 / MONTH, 0), tick = setInterval(() => { rent.textContent = '$' + num(Math.round((Date.now() - OPENED) / 1000 * rate)); }, still ? 1000 : 100); leaving.push(() => clearInterval(tick));
   const models = document.getElementById('models'), pick = n => { const m = x.models.find(z => z.name === n) || x.models.at(-1), i = x.models.indexOf(m), before = x.models[i - 1]; UI.model = m.name;

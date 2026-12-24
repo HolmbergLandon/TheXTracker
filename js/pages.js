@@ -21,6 +21,7 @@ function latest(name) {
 
 const doors = {
   robotaxi: () => ({ href: '#robotaxi', name: 'Robotaxi', ...(homePhoto() === 'cybercab-front' ? { pic: 'cybercab', stage: true } : { pic: 'cybercab-front' }), fact: `<b>${num(D.robotaxi.fleet_history.at(-1).total)}</b> registered` }),
+  optimus: () => ({ href: '#optimus', name: 'Optimus', pic: 'optimus-card', fact: `<b>${num(D.optimus.goal.weekly)}</b> robots a week is the goal` }),
   launches: () => ({ href: '#launches', name: 'Launches', pic: 'streak', fact: `<b>${num(D.launches.counts.total)}</b> in ${thisYear()}` }),
   starship: () => ({ href: '#starship', name: 'Starship', pic: 'ship-bay', fact: `<b>${D.starship_fleet.vehicles.length}</b> current vehicles` }),
   falcon: () => ({ href: '#falcon', name: 'Falcon', pic: 'falcon-landing', fact: `<b>${Math.max(...D.falcon_fleet.boosters.map(b => b.flights))}</b> flights, the record` }),
@@ -70,6 +71,7 @@ const VIEWS = {
   tesla() {
     const t = D.tesla, q = t.quarters, v = (...a) => quarterView(...a), d = lastOf(q, 'deliveries');
     return pageTop({ title: 'Tesla', text: 'Cars, energy and autonomy, by the quarter.', lead: num(d.deliveries), label: `vehicles delivered, ${qName(d.q)}`, chart: columns(q.slice(-6).map(r => ({ label: qName(r.q).replace(/ 20/, ' ’'), n: r.deliveries, text: fmtK(r.deliveries) })), 'Deliveries by quarter'), ...teslaPhoto(), cells: [quarterCell(q, 'revenue_m', 'Revenue', usd), quarterCell(q, 'net_income_m', 'Net income', usd), quarterCell(q, 'storage_gwh', 'Energy storage', x => `${fmt1(x)} GWh`), stockCell('TSLA')] }) +
+      section('Explore', `<div class="grid two">${['robotaxi', 'optimus'].map(id => door(doors[id](), 'large')).join('')}</div>`) +
       section('By the quarter', `<div class="grid two">${chart('t-del', [modelsView(q)])}${chart('t-rev', [segmentView(q, [{ key: 'automotive_m', name: 'Cars', color: 'c2' }, { key: 'energy_m', name: 'Energy', color: 'c3' }, { key: 'services_m', name: 'Services', color: 'c4' }], ['tsla-q2-deck', 'tsla-10q-q3'], 'Cars includes leasing and regulatory credits. Services includes Supercharging, repairs, used cars and insurance.')])}${chart('t-net', [v('Net income', 'Net income', 'net_income_m', q, usd, 'c2', 'Profit after all costs and taxes.')])}${chart('t-sto', [v('Storage', 'Energy storage, GWh', 'storage_gwh', q, fmt1, 'c3', 'Megapack and Powerwall deployed.')])}</div>`) +
       section('More measures', chart('t-more', [v('Operating income', 'Operating income', 'operating_income_m', q, usd, 'c2'), v('Free cash flow', 'Free cash flow', 'free_cash_flow_m', q, usd, 'c2'), v('FSD', 'FSD subscriptions, millions', 'fsd_subs_m', q, x => x == null ? 'n/a' : x.toFixed(2), 'c4'), v('Production', 'Vehicles built', 'production', q, fmtK, 'c1'), v('Superchargers', 'Supercharger connectors', 'connectors', q, fmtK, 'c3')])) +
       section('Key figures', facts(t.latest.filter(m => !['deliveries', 'storage'].includes(m.id)))) + section('Rollouts', rollouts(t.rollouts, ['cybercab-front', 'cybercab'])) + latest('Tesla');
@@ -106,7 +108,7 @@ const VIEWS = {
     return pageTop({ title: 'Falcon', text: 'Land, check, fly again.', lead: best.flights, label: `flights by ${esc(best.id)}, the most of any active booster`, chart: barsOf([...b].sort((x, y) => y.flights - x.flights).slice(0, 3).map(x => ({ label: x.id, n: x.flights })), 'blue'), pic: 'falcon-landing', cells: [{ label: 'Active boosters', value: b.length }, { label: 'Flights', value: num(sum('flights')), note: 'between them' }, { label: 'Landings', value: num(sum('landings')), note: 'between them' }, { label: 'Latest to fly', value: esc(last.id), note: day(last.last_flight), href: `#falcon-${esc(last.id.toLowerCase())}` }] }) +
       section('Boosters', `<div class="tile list" id="fbars"></div>${foot(`${cite(f.src, f.as_of)}. Boosters with 0 flights are listed as active but have not flown.`)}`, { side: seg('falcons', 'Sort by', [['flights', 'Most flown'], ['last', 'Latest flight'], ['id', 'Serial number']]) });
   },
-  sites: spacexMapView, xai: xaiView,
+  sites: spacexMapView, xai: xaiView, optimus: optimusView,
   stocks() {
     // A percentage only makes sense between two profits; otherwise the earlier figure is given.
     const change = (r, p, k) => p?.[k] == null ? '' : p[k] > 0 && r[k] > 0 ? `<span class="${r[k] >= p[k] ? 'up' : 'down'}">${r[k] >= p[k] ? '+' : '−'}${Math.abs((r[k] - p[k]) / p[k] * 100).toFixed(0)}%</span> on ${qName(p.q)}` : `from ${usd(p[k])} in ${qName(p.q)}`;
@@ -187,7 +189,7 @@ const WIRE = {
     if (typed) { find.value = typed; look().then(() => { if (chosen && !state && UI.city !== chosen) list.pick(chosen); }); } else { UI.cityText = ''; if (chosen) list.pick(chosen); }
     return city || state ? document.getElementById('where') : ['where', 'miles', 'safety'].includes(arg) ? document.getElementById(arg) : null;
   },
-  sites: wireSpacexMap, xai: wireXai,
+  sites: wireSpacexMap, xai: wireXai, optimus: wireOptimus,
   falcon(arg) {
     const all = D.falcon_fleet.boosters, want = arg && all.find(b => b.id.toLowerCase() === arg), kept = want?.id || UI.falcon, max = Math.max(...all.map(b => b.flights)), box = document.getElementById('fbars');
     const sort = { flights: (a, b) => b.flights - a.flights, last: (a, b) => (b.last_flight || '') < (a.last_flight || '') ? -1 : 1, id: (a, b) => a.id < b.id ? -1 : 1 };

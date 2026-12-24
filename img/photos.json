@@ -118,5 +118,35 @@
   "license": "Made for this site, not a Tesla image",
   "url": "https://github.com/HolmbergLandon/TheXTracker",
   "changes": "Modeled from photos, so details may differ from the real car"
+ },
+ "optimus": {
+  "file": "img/optimus.webp",
+  "w": 1000,
+  "h": 2579,
+  "alt": "Tesla Optimus, second generation, in a Tesla showroom",
+  "credit": "Sikander Iqbal",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Optimus_bot_at_Tesla_showroom_-_20251118_-_01.jpg",
+  "changes": "Background removed, toned. This edited version is also CC BY-SA 4.0"
+ },
+ "optimus-gen1": {
+  "file": "img/optimus-gen1.webp",
+  "w": 355,
+  "h": 823,
+  "alt": "The first-generation Tesla Optimus on display in Stockholm",
+  "credit": "Ulf Klingström",
+  "license": "public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:StockholmOptimusLeft01.jpg",
+  "changes": "Background removed, toned"
+ },
+ "optimus-card": {
+  "file": "img/optimus-card.webp",
+  "w": 1200,
+  "h": 800,
+  "alt": "Tesla Optimus, head and shoulders",
+  "credit": "Sikander Iqbal",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Optimus_bot_at_Tesla_showroom_-_20251118_-_01.jpg",
+  "changes": "Background removed, toned, placed on black. This edited version is also CC BY-SA 4.0"
  }
 }

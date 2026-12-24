@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 const dir = new URL('../data/', import.meta.url), bad = [], D = {};
 const err = (w, m) => bad.push(`${w}: ${m}`);
-for (const f of ['meta', 'sources', 'updates', 'stocks', 'tesla', 'spacex', 'robotaxi', 'launches', 'filings', 'companies', 'starship_fleet', 'falcon_fleet', 'launch_sites', 'spacex_sites', 'launch_history', 'launch_years', 'robotaxi_coverage', 'coverage_history', 'robotaxi_miles', 'miles_past', 'scale', 'xai', 'safety_report', 'tesla_cities', 'promises', '../img/photos.json']) {
+for (const f of ['meta', 'sources', 'updates', 'stocks', 'tesla', 'spacex', 'robotaxi', 'launches', 'filings', 'companies', 'starship_fleet', 'falcon_fleet', 'launch_sites', 'spacex_sites', 'launch_history', 'launch_years', 'robotaxi_coverage', 'coverage_history', 'robotaxi_miles', 'miles_past', 'scale', 'xai', 'optimus', 'safety_report', 'tesla_cities', 'promises', '../img/photos.json']) {
   try { D[f.replace(/^.*\/|\.\w+$/g, '')] = JSON.parse(readFileSync(new URL(/\.\w+$/.test(f) ? f : f + '.json', dir), 'utf8')); } catch (e) { err(f, e.message); }
 }
 if (!bad.length) {
@@ -80,6 +80,17 @@ function checkMore() {
   A.ahead.forEach(v => { v.src.forEach(x => src('xai ahead', x)); v.rows.forEach(r => r.n > 0 || err('xai ahead ' + v.id, `${r.name} needs n`)); }); src('xai terafab size', A.terafab.size.src);
   A.colossus.forEach(c => { oneOf('xai ' + c.name, c.status, ['active', 'construction', 'planned']); c.gpus > 0 || err('xai ' + c.name, 'needs gpus'); src('xai', c.src); });
   [...A.next, ...A.terafab.steps, ...A.views].forEach(x => { x.text?.trim() || err('xai ' + (x.name || x.title), 'text is empty'); src('xai', x.src); }); A.terafab.src.forEach(x => src('xai', x));
+  const O = D.optimus, many = (w, a) => a.length ? a.forEach(x => src(w, x)) : err(w, 'needs a source'); past('optimus', O.as_of); O.goal.weekly > 0 || err('optimus.goal', 'weekly must be above zero'); src('optimus.goal', O.goal.src);
+  [...O.glance, ...O.texas, ...O.hard].forEach(m => { const w = 'optimus ' + m.label; m.value?.trim() || err(w, 'value is empty'); past(w, m.as_of); src(w, m.src); });
+  uniq('optimus.parts', O.parts.map(p => p.id)); O.parts.forEach(p => { p.at.length === 2 && p.at.every(n => n >= 0 && n <= 100) || err('optimus part ' + p.id, 'at needs two percentages'); many('optimus part ' + p.id, p.src); });
+  uniq('optimus.versions', O.versions.map(v => v.id)); O.versions.forEach(v => { const w = 'optimus version ' + v.id; if (v.date) past(w, v.date); ['none', 'dark'].includes(v.look) || D.photos[v.look] || err(w, 'look must be none, dark or a photo in photos.json'); many(w, v.src); });
+  O.rates.forEach(r => { r.year > 0 || err('optimus rate ' + r.id, 'year must be above zero'); many('optimus rate ' + r.id, r.src); }); O.homes_m.n > 0 || err('optimus.homes_m', 'n must be above zero'); src('optimus.homes_m', O.homes_m.src);
+  O.steps.forEach((x, i) => { src('optimus step ' + x.title, x.src); if (x.done && i && !O.steps[i - 1].done) err('optimus.steps', 'a finished step comes after an unfinished one'); });
+  O.compare.forEach(v => { past('optimus compare ' + v.id, v.as_of); many('optimus compare ' + v.id, v.src); v.rows.some(r => r.who === 'Tesla') || err('optimus compare ' + v.id, 'Tesla is missing'); v.rows.forEach(r => r.n > 0 && r.label || err('optimus compare ' + v.id, `${r.name} needs n and label`)); });
+  if (O.future.rows.reduce((t, r) => t + r.m, 0) !== 100) err('optimus.future', 'must add up to 100'); src('optimus.future', O.future.src);
+  O.moved.rows.forEach(r => { past('optimus.moved', r.said); oneOf('optimus.moved', r.state, ['missed', 'open']); }); many('optimus.moved', O.moved.src); inOrder('optimus.story', [...O.story].reverse());
+  [...O.missed, ...O.story].forEach(x => { past('optimus ' + x.title, x.date); src('optimus ' + x.title, x.src); });
+  O.videos.forEach(v => { past('optimus video ' + v.id, v.date); /^[\w-]{11}$/.test(v.youtube || '') || /^https:\/\/x\.com\/\w+\/status\/\d+$/.test(v.post_url || '') || err('optimus video ' + v.id, 'needs a youtube id or an x.com post_url'); });
   const H = D.launch_history, pads = D.launch_sites.map(s => s.id); past('launch_history', H.as_of); src('launch_history', H.src);
   H.rows.forEach((r, i) => { const w = `launch_history.rows[${i}]`; past(w, r[0]); oneOf(w, r[1], ['Falcon 9', 'Falcon Heavy', 'Starship']); oneOf(w, r[2], pads); oneOf(w, r[3], ['success', 'failure', 'partial']); r[4] || err(w, 'mission is empty'); if (i && H.rows[i - 1][0] > r[0]) err(w, 'must be oldest first'); });
   if (String(D.launches.counts.year) !== H.as_of.slice(0, 4)) err('launch_history', 'as_of year and launches.json counts.year must change together');

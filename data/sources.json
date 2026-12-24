@@ -479,5 +479,105 @@
  "unite-si": {
   "name": "Unite.AI, from SpaceX Q3 results",
   "url": "https://www.unite.ai/spacex-q3-revenue-rises-161-as-super-intelligence-swings-to-profit/"
+ },
+ "wiki-optimus": {
+  "name": "Wikipedia",
+  "url": "https://en.wikipedia.org/wiki/Optimus_(robot)",
+  "kind": "press"
+ },
+ "tsla-q3-call": {
+  "name": "Tesla Q3 2026 call",
+  "url": "https://www.fool.com/earnings/call-transcripts/2026/10/22/tesla-tsla-q3-2026-earnings-call-transcript/",
+  "kind": "press"
+ },
+ "dt-optimus-line": {
+  "name": "Drive Tesla",
+  "url": "https://driveteslacanada.ca/news/tesla-optimus-fremont-production-line-commissioned/",
+  "kind": "press"
+ },
+ "tn-agm": {
+  "name": "Tesla shareholder meeting",
+  "url": "https://teslanorth.com/2026/12/03/tesla-2026-shareholder-meeting-transcript-what-elon-musk-said/",
+  "kind": "press"
+ },
+ "tn-gen3": {
+  "name": "Tesla North",
+  "url": "https://teslanorth.com/2026/12/04/tesla-optimus-gen-3-humanoids-summit/",
+  "kind": "press"
+ },
+ "tn-optimus-steel": {
+  "name": "Tesla North",
+  "url": "https://teslanorth.com/2026/11/27/tesla-optimus-factory-giga-press-foundations-poured/",
+  "kind": "press"
+ },
+ "teslant-optimus": {
+  "name": "Teslant",
+  "url": "https://teslant.com/en/news/tesla-optimus-10m-factory-giga-texas-5-2-msqft",
+  "kind": "press"
+ },
+ "packetnebula-v3": {
+  "name": "Packet Nebula",
+  "url": "https://packetnebula.com/articles/tesla-optimus-v3-production-unrevealed-robot/",
+  "kind": "press"
+ },
+ "nataa-optimus": {
+  "name": "Not a Tesla App",
+  "url": "https://www.notateslaapp.com/news/1000/everything-we-know-about-optimus-the-tesla-robot",
+  "kind": "press"
+ },
+ "tc-optimus-2022": {
+  "name": "TechCrunch",
+  "url": "https://techcrunch.com/2022/09/30/teslas-robot-is-a-real-robot-now-not-just-a-guy-in-a-suit",
+  "kind": "press"
+ },
+ "electrek-gen2": {
+  "name": "Electrek",
+  "url": "https://electrek.co/2023/12/13/tesla-unveils-optimus-gen-2-next-generation-humanoid-robot/",
+  "kind": "press"
+ },
+ "electrek-hand": {
+  "name": "Electrek",
+  "url": "https://electrek.co/2024/11/29/tesla-unveils-upgraded-optimus-robot-hand-but-impressive-demo-is-again-teleoperated/",
+  "kind": "press"
+ },
+ "electrek-10000": {
+  "name": "Electrek",
+  "url": "https://electrek.co/2025/01/31/elon-musk-says-tesla-aims-to-build-10000-optimus-robots-this-year/",
+  "kind": "press"
+ },
+ "electrek-useful": {
+  "name": "Electrek",
+  "url": "https://electrek.co/2026/01/28/musk-admits-no-optimus-robots-are-doing-useful-work-at-tesla-after-claiming-otherwise/",
+  "kind": "press"
+ },
+ "teslarati-academy": {
+  "name": "Teslarati",
+  "url": "https://www.teslarati.com/tesla-reveals-optimus-academy-where-robots-teach-themselves/",
+  "kind": "press"
+ },
+ "axis-optimus": {
+  "name": "Omdia, via Axis Intelligence",
+  "url": "https://axis-intelligence.com/tesla-optimus-statistics/",
+  "kind": "press"
+ },
+ "embodied-2025": {
+  "name": "Omdia, via Embodied Index",
+  "url": "https://embodiedindex.ai/about/articles/humanoid-volumes-2025-by-source/",
+  "kind": "press"
+ },
+ "layer3-robots": {
+  "name": "Layer3 Labs",
+  "url": "https://www.layer3labs.io/robotics/humanoid-robot-companies",
+  "kind": "press"
+ },
+ "fred-homes": {
+  "name": "U.S. Census, via FRED",
+  "url": "https://fred.stlouisfed.org/data/TTLHH",
+  "kind": "press"
+ },
+ "optimus-photo": {
+  "name": "The sign in the photo",
+  "url": "https://commons.wikimedia.org/wiki/File:Optimus_bot_at_Tesla_showroom_-_20251118_-_01.jpg",
+  "kind": "press"
  }
 }

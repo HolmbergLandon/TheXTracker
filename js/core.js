@@ -100,7 +100,7 @@ const card = c => `<article class="tile card" ${c.id ? `data-id="${esc(c.id)}"` 
 // Photos show only when every card has one and none of them is already on the page.
 function rollouts(list, used = []) {
   const pics = list.every(r => IMG[r.photo] && !used.includes(r.photo));
-  return `<div class="cards c${list.length % 3 ? 4 : 3}">${list.map(r => card({ title: esc(r.name), line: esc(r.text), href: r.name === 'Cybercab' ? '#robotaxi' : r.name.startsWith('Starship') ? '#starship' : '', pic: pics && r.photo, steps: steps(Math.max(0, STEPS.indexOf(r.status)), 4, `${STATUS[r.status][1]}, step ${Math.max(0, STEPS.indexOf(r.status)) + 1} of 4`), status: status(r.status), src: cite(r.src, r.as_of) })).join('')}</div>`;
+  return `<div class="cards c${list.length % 3 ? 4 : 3}">${list.map(r => card({ title: esc(r.name), line: esc(r.text), href: r.name === 'Cybercab' ? '#robotaxi' : r.name === 'Optimus' ? '#optimus' : r.name.startsWith('Starship') ? '#starship' : '', pic: pics && r.photo, steps: steps(Math.max(0, STEPS.indexOf(r.status)), 4, `${STATUS[r.status][1]}, step ${Math.max(0, STEPS.indexOf(r.status)) + 1} of 4`), status: status(r.status), src: cite(r.src, r.as_of) })).join('')}</div>`;
 }
 const door = (d, cls = '') => `<a class="tile door ${cls}" href="${d.href}"><div class="pic${d.stage ? ' stage' : ''}">${photo(d.pic, 'loading="lazy" aria-hidden="true"').replace(/alt="[^"]*"/, 'alt=""')}</div><div class="body"><h3>${d.name}</h3>${arrow}<p>${d.fact}</p></div></a>`;
 
@@ -147,6 +147,7 @@ function newsHref(u) {
   if (/\bStarship\b|\bFlight \d+\b/.test(u.title)) return '#starship';
   if (/\bstock\b|\bshares\b/i.test(u.title)) return '#stocks';
   if (/\bCybercab|\brobotaxi/i.test(u.title)) return '#robotaxi';
+  if (/\bOptimus\b/.test(u.title)) return '#optimus';
   if (u.topic === 'other') { const c = D.companies.find(x => newsOf(x.name).includes(u)); if (c) return `#companies-${slug(c.name)}`; }
   return TOPIC[u.topic][1];
 }
