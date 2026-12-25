@@ -15,7 +15,7 @@
    "id": "ussf-494",
    "mission": "USSF-494",
    "vehicle": "Falcon 9",
-   "net": "2026-12-28T01:48:00Z",
+   "net": "2026-12-30T01:20:00Z",
    "precision": "time",
    "site": "Vandenberg, California",
    "status": "go",
@@ -26,7 +26,7 @@
    "id": "starlink-15-19",
    "mission": "Starlink 15-19",
    "vehicle": "Falcon 9",
-   "net": "2026-12-30T18:21:00Z",
+   "net": "2027-01-02T17:38:00Z",
    "precision": "time",
    "site": "Vandenberg, California",
    "status": "go",
@@ -37,12 +37,12 @@
    "id": "nrol-195",
    "mission": "NROL-195",
    "vehicle": "Falcon 9",
-   "net": "2027-01-03T08:50:00Z",
-   "precision": "time",
+   "net": "2027-01-01T00:00:00Z",
+   "precision": "month",
    "site": "Vandenberg, California",
-   "status": "tbc",
+   "status": "tbd",
    "note": "National Reconnaissance Office.",
-   "src": "rl"
+   "src": "ll2"
   },
   {
    "id": "starship-17",
@@ -245,7 +245,7 @@
    "src": "spacebytes"
   }
  ],
- "as_of": "2026-12-24",
+ "as_of": "2026-12-25",
  "counts": {
   "year": 2026,
   "falcon_9": 132,
@@ -253,7 +253,7 @@
   "starship": 5,
   "total": 140,
   "failures": 0,
-  "as_of": "2026-12-24",
+  "as_of": "2026-12-25",
   "src": "ll2"
  }
 }

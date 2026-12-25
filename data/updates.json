@@ -1,5 +1,26 @@
 [
   {
+    "date": "2026-12-24",
+    "topic": "tesla",
+    "title": "Second private Cybercab delivered",
+    "text": "Tesla’s head of AI confirmed it soon after the first.",
+    "src": "tn-second"
+  },
+  {
+    "date": "2026-12-24",
+    "topic": "other",
+    "title": "Musk: AI passes almost all humans in 2027",
+    "text": "He posted it on Christmas Eve. AI researcher Gary Marcus disputes it.",
+    "src": "bz-super"
+  },
+  {
+    "date": "2026-12-24",
+    "topic": "launch",
+    "title": "Two Falcon launches move back",
+    "text": "USSF-494 is now set for December 29 Central time and Starlink 15-19 for January 2.",
+    "src": "rl"
+  },
+  {
     "date": "2026-12-23",
     "topic": "tesla",
     "title": "First private Cybercab delivered",
