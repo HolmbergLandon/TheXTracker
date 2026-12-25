@@ -59,9 +59,9 @@
    "id": "B24",
    "kind": "booster",
    "stage": "testing",
-   "note": "Tank-tested at pad 39A on December 18. Engines go in next, then a static fire planned for January.",
+   "note": "Tank-tested at pad 39A on December 18. Now getting its engines, before a static fire planned for January.",
    "location": "Gigabay, Florida",
-   "as_of": "2026-12-20",
+   "as_of": "2026-12-23",
    "flights": 0,
    "src": "starshipdesk",
    "url": "https://starshipdesk.com/v/B24/",
@@ -71,9 +71,9 @@
    "id": "S44",
    "kind": "ship",
    "stage": "testing",
-   "note": "Passed cryogenic tests in November. Engine installation reported.",
+   "note": "Passed cryogenic tests in November. Being prepared for its static fire tests.",
    "location": "Mega Bay 2, Starbase",
-   "as_of": "2026-12-17",
+   "as_of": "2026-12-23",
    "flights": 0,
    "src": "starshipdesk",
    "url": "https://starshipdesk.com/v/S44/",
@@ -242,5 +242,5 @@
    "post_url": "https://x.com/SpaceX/status/2030476026157961717"
   }
  ],
- "as_of": "2026-12-23"
+ "as_of": "2026-12-24"
 }

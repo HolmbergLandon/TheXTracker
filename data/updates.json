@@ -1,17 +1,45 @@
 [
   {
     "date": "2026-12-23",
-    "topic": "robotaxi",
-    "title": "Texas robotaxis reach 2,862",
-    "text": "416 more Cybercabs registered since December 22.",
-    "src": "dmv-tesla"
+    "topic": "tesla",
+    "title": "First private Cybercab delivered",
+    "text": "It drove itself to a buyer’s home in Austin, Tesla says.",
+    "src": "electrek-first"
+  },
+  {
+    "date": "2026-12-23",
+    "topic": "spacex",
+    "title": "SpaceX may buy $250B of Nvidia chips",
+    "text": "A New York Times report about 2027. Neither company has confirmed it.",
+    "src": "ab-nvidia"
+  },
+  {
+    "date": "2026-12-23",
+    "topic": "launch",
+    "title": "Starlink launch held at 27 seconds",
+    "text": "An aircraft was in the area. The next try is December 26.",
+    "src": "rl"
+  },
+  {
+    "date": "2026-12-23",
+    "topic": "spacex",
+    "title": "SpaceX stock up 3%",
+    "text": "SPCX closed at $154.91 after the chip report.",
+    "src": "yahoo-spcx-1223"
   },
   {
     "date": "2026-12-23",
     "topic": "tesla",
-    "title": "First private Cybercab delivery due",
-    "text": "An Austin buyer says Tesla planned the handover for December 23.",
-    "src": "teslarati-cybercab"
+    "title": "Optimus: Germany clears a factory deal",
+    "text": "Tesla may buy machine tools and patents from EMAG.",
+    "src": "tn-emag"
+  },
+  {
+    "date": "2026-12-23",
+    "topic": "robotaxi",
+    "title": "Texas robotaxis reach 2,862",
+    "text": "416 more Cybercabs registered since December 22.",
+    "src": "dmv-tesla"
   },
   {
     "date": "2026-12-23",

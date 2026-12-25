@@ -1,10 +1,10 @@
 {
  "schema": 1,
- "updated": "2026-12-23T15:11:00Z",
+ "updated": "2026-12-24T12:07:00Z",
  "headline": {
-  "title": "416 more Cybercabs registered in Texas",
-  "text": "The state now lists 2,862 Tesla robotaxis. Registered does not mean on the road.",
-  "src": "dmv-tesla",
+  "title": "First private Cybercab delivered",
+  "text": "Tesla says it drove itself to a buyer’s home in Austin on December 23.",
+  "src": "electrek-first",
   "theme": "tesla"
  },
  "notes": "Updated by the daily agent."

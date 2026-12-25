@@ -1,5 +1,29 @@
 [
  {
+  "company": "SpaceX",
+  "form": "4",
+  "filed": "2026-12-23",
+  "title": "Gwynne Shotwell sells shares",
+  "summary": "SpaceX’s president sold 123,970 shares on December 21, all from stock options, and gave 652,598 to charity.",
+  "url": "https://www.sec.gov/Archives/edgar/data/1181412/000110465926140710/xslF345X06/tm2632362-2_4seq1.xml"
+ },
+ {
+  "company": "SpaceX",
+  "form": "4",
+  "filed": "2026-12-21",
+  "title": "Elon Musk gives away 10 million shares",
+  "summary": "A gift on December 18 toward Trump Accounts for children. His trust still holds about 832 million Class A shares.",
+  "url": "https://www.sec.gov/Archives/edgar/data/1181412/000110465926139807/xslF345X06/tm2632362-1_4seq1.xml"
+ },
+ {
+  "company": "Tesla",
+  "form": "4",
+  "filed": "2026-12-18",
+  "title": "Finance chief exercises options",
+  "summary": "Vaibhav Taneja bought 7,200 shares at $21.03 under stock options and sold none.",
+  "url": "https://www.sec.gov/Archives/edgar/data/1318605/000110465926139278/xslF345X06/tm2632077-2_4seq1.xml"
+ },
+ {
   "company": "Tesla",
   "form": "8-K",
   "filed": "2026-12-07",
