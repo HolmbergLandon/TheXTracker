@@ -617,5 +617,25 @@
   "name": "Tesla North",
   "url": "https://teslanorth.com/2026/12/23/tesla-emag-germany-optimus-acquisition-approved/",
   "kind": "press"
+ },
+ "tn-second": {
+  "name": "Tesla North",
+  "url": "https://teslanorth.com/2026/12/24/tesla-second-privately-owned-cybercab-ashok-elluswamy/",
+  "kind": "press"
+ },
+ "bz-super": {
+  "name": "Benzinga",
+  "url": "https://www.benzinga.com/markets/tech/26/12/64440321/elon-musk-predicts-digital-super-intelligence-exceed-almost-all-humans",
+  "kind": "press"
+ },
+ "kalkine-tsla-1224": {
+  "name": "Kalkine",
+  "url": "https://kalkine.com/news/consumer/tesla-nasdaqtsla-shares-close-slightly-lower-at-39352-as-stock-holds-near-400-after-december-run",
+  "kind": "press"
+ },
+ "tk-spcx-1224": {
+  "name": "TradingKey, on NewsBreak",
+  "url": "https://www.newsbreak.com/tradingkey-331884976/5090232222814-falcon-9-to-launch-us-space-force-mission-after-christmas-as-spacex-poised-to-extend-gains-and-challenge-previous-175-high",
+  "kind": "press"
  }
 }

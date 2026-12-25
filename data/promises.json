@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-24",
+ "as_of": "2026-12-25",
  "items": [
   {
    "id": "falcon-heavy",
@@ -528,6 +528,28 @@
     "url": "https://twoweeks.lol/predictions/grok-5-release/"
    },
    "as_of": "2026-12-22"
+  },
+  {
+   "id": "superintelligence",
+   "company": "xAI",
+   "title": "AI better than people at everything",
+   "quote": "Digital superintelligence will exceed almost all (maybe all) humans at everything in 2027",
+   "said": "2026-12-24",
+   "target": "2027-12-31",
+   "target_text": "2027",
+   "state": "open",
+   "stage": "planned",
+   "done": null,
+   "text": "In 2024 he said AI would pass the smartest person by 2026.",
+   "said_src": {
+    "name": "Post on X, quoted by Benzinga",
+    "url": "https://www.benzinga.com/markets/tech/26/12/64440321/elon-musk-predicts-digital-super-intelligence-exceed-almost-all-humans"
+   },
+   "src": {
+    "name": "Benzinga",
+    "url": "https://www.benzinga.com/markets/tech/26/12/64440321/elon-musk-predicts-digital-super-intelligence-exceed-almost-all-humans"
+   },
+   "as_of": "2026-12-25"
   },
   {
    "id": "starship-florida",
