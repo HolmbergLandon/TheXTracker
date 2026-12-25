@@ -617,5 +617,15 @@
   "name": "Tesla North",
   "url": "https://teslanorth.com/2026/12/23/tesla-emag-germany-optimus-acquisition-approved/",
   "kind": "press"
+ },
+ "spacex-starship": {
+  "name": "SpaceX",
+  "url": "https://new.spacex.com/vehicles/starship",
+  "kind": "primary"
+ },
+ "spaceq-f16": {
+  "name": "SpaceQ",
+  "url": "https://spaceq.ca/starship-flight-16-first-v3-booster-catch/",
+  "kind": "news"
  }
 }

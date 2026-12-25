@@ -1,0 +1,25 @@
+/* Everything the React version adds: motion, live scenes, light. */
+
+/* Live scenes */
+.live3d{position:absolute;inset:0;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.live3d:active{cursor:grabbing}
+.cartop{position:absolute;inset:0}.cartop picture{transition:opacity .5s}.cartop .live3d{opacity:0;transition:opacity .45s}.cartop.live .live3d{opacity:1}.cartop.live picture{opacity:0}
+.cartop canvas{-webkit-mask:linear-gradient(90deg,transparent 18%,#000 46%),linear-gradient(#000 78%,transparent 99%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent 18%,#000 46%),linear-gradient(#000 78%,transparent 99%);mask-composite:intersect}
+.shot:has(.cartop){background:var(--ground);isolation:isolate}.cartop .live3d{mix-blend-mode:lighten}
+.night.top:has(.cartop)>.wrap{pointer-events:none}.night.top:has(.cartop)>.wrap>*{pointer-events:auto}
+.shot:has(.cartop)::after{display:none}
+.turnhint{position:absolute;right:max(var(--side),calc(50% - 660px));top:24px;display:flex;align-items:center;gap:8px;padding:7px 14px 7px 10px;border-radius:99px;background:rgb(255 255 255/.1);color:#fff;font-size:14px;opacity:0;transition:opacity .5s;pointer-events:none}.turnhint.on{opacity:1}.turnhint svg{width:20px;height:20px}
+@media(max-width:759px){.cartop canvas{-webkit-mask:linear-gradient(#000 78%,transparent 99%);mask:linear-gradient(#000 78%,transparent 99%)}.turnhint{top:auto;bottom:16px;right:16px}.shot:has(.cartop){height:300px}}
+
+/* A scene that stays while the page scrolls through its steps */
+.story{position:relative;height:calc(var(--n)*100vh);height:calc(var(--n)*100svh);background:#05070B;margin-top:var(--space)}.night.top+.story{margin-top:0}
+.story .hold{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}.story .scene{position:absolute;inset:0}.story .wrap{position:relative;height:100%;pointer-events:none}.story .wrap a,.story .wrap button{pointer-events:auto}
+.beats{position:absolute;left:var(--side);top:50%;width:min(440px,42%)}.beat{position:absolute;inset:auto 0;transform:translateY(calc(-50% + 40px));opacity:0;visibility:hidden;transition:opacity .45s,transform .6s var(--ease),visibility 0s .45s}.beat.gone{transform:translateY(calc(-50% - 40px))}.beat.on{opacity:1;visibility:visible;transform:translateY(-50%);transition:opacity .6s .12s,transform .8s var(--ease) .12s,visibility 0s}
+.beat h2{font-size:clamp(34px,3.4vw,52px);letter-spacing:-.04em}.beat .lead{margin-top:26px}.beat .lead>b{font-size:clamp(56px,7vw,104px)}.beat>p{margin-top:16px;color:#C9CFD6;max-width:40ch}.beat .more{display:flex}.beat .src{color:inherit}
+.jumps{position:absolute;right:var(--side);top:50%;transform:translateY(-50%);display:grid;justify-items:center;gap:8px}.jumps>div{display:grid}.jumps>div button{width:44px;height:36px;padding:0;border:0;background:none;display:grid;place-items:center}.jumps>div button::before{content:"";width:8px;height:8px;border-radius:99px;background:rgb(255 255 255/.35);transition:height .3s var(--ease),background .3s}.jumps>div button:hover::before{background:#fff}.jumps [aria-current]::before{height:26px;background:#fff}
+.skipit{min-height:44px;padding:0 10px;border:0;background:none;color:#C9CFD6;font-size:14px}.skipit:hover{color:#fff}
+.story .cap{position:absolute;left:var(--side);right:var(--side);bottom:18px;max-width:none;color:#A3ABB5}.corner{position:absolute;right:var(--side);top:88px;text-align:right}
+.tag3d{position:absolute;left:0;top:0;opacity:0;pointer-events:none;white-space:nowrap;font-size:14px;line-height:1.2;color:#fff;text-shadow:0 0 4px #000,0 0 10px #000}.tag3d b{font-weight:600}.tag3d small{display:block;font-size:13px;color:#FFD98A}.tag3d>*{position:relative}.tag3d.right{margin:-8px 0 0 14px}.tag3d.left{margin:-8px 0 0 -14px}.tag3d.left>*{transform:translateX(-100%);float:left;clear:left}
+@media(max-width:899px){.beats{left:var(--side);right:var(--side);width:auto;top:auto;bottom:150px;height:250px}.beat{inset:0 44px auto 0;transform:translateY(30px)!important}.beat.on{transform:none!important}.beat.gone{transform:translateY(-30px)!important}.beat .lead{margin-top:10px}.beat>p{margin-top:8px;font-size:15px}.jumps{right:0;top:auto;bottom:210px;transform:none}.jumps>div button{height:30px}.story .cap{bottom:78px;font-size:12px;line-height:1.4}.corner{top:70px}.beat .more{min-height:36px}}
+.story .scene::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(5 7 11/.82),rgb(5 7 11/.35) 30%,transparent 52%),linear-gradient(transparent 82%,rgb(5 7 11/.75));pointer-events:none}
+@media(max-width:899px){.story .scene::after{background:linear-gradient(transparent 38%,rgb(5 7 11/.88) 68%)}}
+.veil{position:absolute;inset:0;background:#020306;opacity:0;pointer-events:none}

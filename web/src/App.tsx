@@ -27,7 +27,7 @@ function Dialog({ id, name, open, close, children }: { id: string; name: string;
 
 export function App() {
   const [page, draw] = useState(''), theme = useTheme(), [open, setOpen] = useState(''), group = groupOf(page || route()[0]), list = GROUPS[group] || [], main = useRef<HTMLElement>(null), mac = /Mac|iP(hone|ad)/.test(navigator.platform);
-  useEffect(() => { const p = { draw, prep: (page: string, arg: string) => PREP[page]?.(arg) || '' }; keep(p); start(p); }, []);
+  useEffect(() => { const p = { draw, prep: (page: string, arg: string) => PREP[page]?.(arg) || '' }; keep(p); queueMicrotask(() => start(p)); }, []);
   useEffect(() => { document.title = !page || page === 'home' ? 'TheXTracker' : `${pageName(page)} | TheXTracker`; document.body.classList.toggle('home', page === 'home'); }, [page]);
   useEffect(() => { const key = (e: KeyboardEvent) => { const slash = e.key === '/' && !e.ctrlKey && !e.metaKey && !(e.target as Element).closest('input,textarea,select,dialog'); if (slash || (e.key.toLowerCase() === 'k' && (e.metaKey || e.ctrlKey))) { e.preventDefault(); setOpen(o => o || 'search'); } }; addEventListener('keydown', key); return () => removeEventListener('keydown', key); }, []);
   const View = VIEW[page], shut = (id: string) => () => { (document.getElementById(id) as HTMLDialogElement).close(); };
