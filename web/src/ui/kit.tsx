@@ -36,7 +36,7 @@ export function Figure({ children }: Kids) {
 export function Odometer({ value }: { value: number }) {
   const s = num(value);
   if (still) return <>{s}</>;
-  return <span className="odo"><span className="vh">{s}</span><span aria-hidden="true">{[...s].map((c, i) => { const at = s.length - i; return /\d/.test(c) ? <span className="reel" key={at}><Reel n={+c} fast={at < 3} /></span> : <span key={at}>{c}</span>; })}</span></span>;
+  return <span className="odo"><span className="vh">{s}</span><span aria-hidden="true">{[...s].map((c, i) => { const at = s.length - i; return /\d/.test(c) ? <span className={`reel${at < 4 ? '' : ' snug'}`} key={at}><b className="size">{c}</b><Reel n={+c} fast={at < 3} /></span> : <span key={at}>{c}</span>; })}</span></span>;
 }
 function Reel({ n, fast }: { n: number; fast: boolean }) {
   // The reel only ever turns forward: past 9 it goes on to a second set of digits, then slips back unseen.

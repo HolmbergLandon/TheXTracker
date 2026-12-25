@@ -91,9 +91,9 @@ function Stage({ onReady, spin }: { onReady: () => void; spin: React.RefObject<{
   useEffect(() => { const move = (e: PointerEvent) => { if (e.pointerType === 'mouse') look.current = [e.clientX / innerWidth - .5, e.clientY / innerHeight - .5]; }; addEventListener('pointermove', move, { passive: true }); return () => removeEventListener('pointermove', move); }, []);
   useFrame((s, dt) => {
     if (!car.current) return; dt = Math.min(dt, .25); if (ready.current) up.current += dt;
-    // First the light bar, then the studio.
-    const t = up.current; lamp.value = Math.min(1, Math.max(0, t / .35)) * (t > .12 && t < .2 ? .3 : 1); const k = Math.min(1, Math.max(0, (t - .3) / 1.9)); scene.environmentIntensity = .02 + (1 - (1 - k) ** 3) * 1.05;
-    if (nose.current) nose.current.intensity = 7 * k;
+    // The still picture hands over at half light, then the light bar comes on and the studio brightens.
+    const t = up.current; lamp.value = Math.min(1, Math.max(0, t / .35)) * (t > .12 && t < .2 ? .3 : 1); const k = Math.min(1, Math.max(0, (t - .3) / 1.4)); scene.environmentIntensity = .45 + (1 - (1 - k) ** 3) * .62;
+    if (nose.current) nose.current.intensity = 2 + 5 * k;
     const st = spin.current!, idle = st.touched ? 0 : Math.sin(Math.max(0, t - 2.2) * .28) * .16 - look.current[0] * .1; yaw.current += (st.to + idle - yaw.current) * (1 - Math.exp(-dt * (st.held ? 14 : 3.2)));
     // Seen from the side the car is longer, so it steps back to stay in the picture.
     const side = Math.max(0, (Math.abs(Math.sin(.671 - yaw.current)) - .62) / .38); car.current.rotation.y = yaw.current; car.current.scale.setScalar(1 - .2 * side); car.current.position.set(-.42 * side, 0, -.52 * side);

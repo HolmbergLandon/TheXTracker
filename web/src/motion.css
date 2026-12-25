@@ -44,7 +44,7 @@ header.bar,.dock{background:color-mix(in srgb,var(--ground) 90%,transparent)!imp
 .night.top .stats{animation:fresh .8s .15s var(--ease) both}
 
 /* Numbers that roll */
-.odo{white-space:nowrap}.odo>[aria-hidden]{display:inline-flex}.reel{display:inline-block;height:1em;line-height:1;overflow:hidden;vertical-align:top}.digits{display:block;will-change:transform}.digits>span{display:block;height:1em;line-height:1}.odo>[aria-hidden]>span{line-height:1;height:1em}
+.odo{white-space:nowrap}.odo>[aria-hidden]{display:inline-flex}.reel{display:inline-block;height:1em;line-height:1;overflow:hidden;vertical-align:top}.reel{position:relative}.reel .size{display:block;font:inherit;visibility:hidden}.digits{position:absolute;top:0;left:-.5em;right:-.5em;text-align:center;will-change:transform}.snug{font-variant-numeric:proportional-nums}.digits>span{display:block;height:1em;line-height:1}.odo>[aria-hidden]>span{line-height:1;height:1em}
 .lead>b:has(.odo){line-height:1.02}.odo .reel{-webkit-mask:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
 .clock .tock{font-size:inherit;color:inherit}
 .flip{display:inline-block;overflow:hidden;vertical-align:top}.tock{display:inline-block;animation:tock .38s var(--ease)}@keyframes tock{from{transform:translateY(-60%);opacity:0}}
