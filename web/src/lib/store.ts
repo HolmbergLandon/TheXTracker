@@ -78,6 +78,7 @@ export function useRun(key: any, go = true, ms = 700, still = false) {
 }
 // The best 3D this browser can draw: none, light (phones, few cores) or full.
 export const power = (() => {
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return 'none';
   try { const c = document.createElement('canvas'), g = c.getContext('webgl2'); if (!g) return 'none'; g.getExtension('WEBGL_lose_context')?.loseContext(); } catch { return 'none'; }
   return innerWidth < 760 || (navigator.hardwareConcurrency || 8) < 4 ? 'light' : 'full';
 })();

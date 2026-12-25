@@ -10,7 +10,7 @@ export type Label = { el: HTMLElement; text: HTMLElement; near?: boolean; min?: 
 export type SiteMap = GL & { labels: Label[]; tidy: () => void; recolor: () => void };
 const basePaint = (el: Element): Record<string, any> => { const c = (n: string) => css(n, el), sea = c('--ground'), land = c('--tile'), line = c('--line'); return { bg: { 'background-color': sea }, world: { 'fill-color': mix(land, sea, .55) }, land: { 'fill-color': ['match', ['get', 'c'], 'USA', land, mix(land, sea, .55)] }, urban: { 'fill-color': c('--well') }, lakes: { 'fill-color': sea }, states: { 'line-color': mix(line, c('--mute'), .35) }, roads: { 'line-color': ['case', ['==', ['get', 'm'], 1], mix(line, c('--mute'), .5), line] } }; };
 const roadWidth: any = ['interpolate', ['linear'], ['zoom'], 5, ['case', ['==', ['get', 'm'], 1], .4, 0], 9, ['case', ['==', ['get', 'm'], 1], 1.8, .9], 13, 4];
-export const fitPad = () => innerWidth < 760 ? { top: 16, bottom: 20, left: 18, right: 62 } : { top: 24, bottom: 24, left: 24, right: 48 };
+export const fitPad = () => innerWidth < 760 ? { top: 16, bottom: 20, left: 4, right: 58 } : { top: 24, bottom: 24, left: 24, right: 48 };
 
 // far: start on the whole globe, so the page can fly in from space.
 export async function makeMap(el: HTMLElement, bounds: any, { maxZoom = 13.5, far = false } = {}): Promise<SiteMap | null> {
@@ -37,7 +37,7 @@ export async function makeMap(el: HTMLElement, bounds: any, { maxZoom = 13.5, fa
   map.tidy = () => { if (queued) return; queued = true; requestAnimationFrame(() => {
     queued = false; if (!el.isConnected) return; const taken: DOMRect[] = [], z = map.getZoom();
     [...map.labels].sort((a, b) => (a.near ? 1 : 0) - (b.near ? 1 : 0)).forEach(l => {
-      const off = l.near ? z < 7.4 : l.max && z >= l.max || l.min && z < l.min; if (off || z < 2.6) { l.text.style.visibility = 'hidden'; return; }
+      const off = l.near ? z < 7.4 : l.max && z >= l.max || l.min && z < l.min; if (off || z < 1.8) { l.text.style.visibility = 'hidden'; return; }
       const r = l.text.getBoundingClientRect(), dots = map.labels.filter(x => x !== l && x.el.className.startsWith('spot') && x.el.style.display !== 'none').map(x => x.el.firstElementChild!.getBoundingClientRect()), hit = taken.concat(dots).some(t => r.left < t.right + 4 && r.right > t.left - 4 && r.top < t.bottom && r.bottom > t.top); l.text.style.visibility = hit ? 'hidden' : 'visible'; if (!hit) taken.push(r);
     });
   }); };

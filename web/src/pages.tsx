@@ -28,7 +28,7 @@ const MilesOdo = () => { useTick(200); return <Odometer value={milesNow()} />; }
 const useTick = (ms: number) => { const [, set] = useState(0); useEffect(() => { const id = setInterval(() => set(n => n + 1), ms); return () => clearInterval(id); }, [ms]); };
 
 /* What the company pages end with: latest news, latest filing, promises */
-const filingId = (f: Row) => f.url.split('/').at(-2);
+const filingId = (f: Row) => { const p = f.url.split('/'); return p.at(p.at(-2).startsWith('xsl') ? -3 : -2); };
 const FORMS: Record<string, string> = { '8-K': 'event report', '10-Q': 'quarterly report', '10-K': 'yearly report', 'DEF 14A': 'proxy statement', '424B4': 'prospectus' };
 const filingRow = (f: Row): Item => ({ iso: f.filed, id: filingId(f), title: <><span className="tag">{f.company}</span> <a href={f.url}>{f.title}</a></>, line: f.summary, meta: <span>{f.form}{FORMS[f.form] ? `, ${FORMS[f.form]}` : ''}</span> });
 function Latest({ name }: { name: string }) {
@@ -177,7 +177,7 @@ function PriceChart({ name }: { name: string }) {
     s.textContent = JSON.stringify({ symbols: [[name + '|6M']], width: '100%', height: '100%', locale: 'en', colorTheme: theme, isTransparent: true, chartType: 'area' });
     w.className = 'tradingview-widget-container'; w.style.cssText = 'width:100%;height:100%'; w.innerHTML = '<div class="tradingview-widget-container__widget"></div>'; w.append(s); el.append(w); return () => { el.innerHTML = ''; };
   }, [theme, bad]);
-  return bad ? <div className="tv no"><p className="empty">The live price chart could not load here. <a href={`https://www.tradingview.com/symbols/${name.replace(':', '-')}/`}>Open it on TradingView</a>.</p></div> : <div className="tv" ref={box} />;
+  return bad ? <div className="tv no" key="no"><p className="empty">The live price chart could not load here. <a href={`https://www.tradingview.com/symbols/${name.replace(':', '-')}/`}>Open it on TradingView</a>.</p></div> : <div className="tv" key="live" ref={box} />;
 }
 function Stocks() {
   // A percentage only makes sense between two profits; otherwise the earlier figure is given.
@@ -204,7 +204,7 @@ function Companies() {
 }
 const by4 = <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>;
 function Credits() {
-  const rows: ReactNode[][] = [['Robotaxi outlines', <><a href="https://github.com/EwoutH/robotaxi_stats">EwoutH/robotaxi_stats</a> and <a href="https://robotaxitracker.com">Robotaxi Tracker</a></>, <>{by4} (Robotaxi Tracker)</>], ['Starship status', <a href="https://starshipdesk.com/vehicles/">Starship Desk</a>, ''], ['Launch data', <a href="https://thespacedevs.com/">The Space Devs</a>, ''], ['Earth by day and night', <><a href="https://visibleearth.nasa.gov/">NASA Visible Earth</a>, Blue Marble and Black Marble</>, 'Public domain'], ['Satellite photos', 'Copernicus Sentinel-2, 2026, European Union', 'Free to use with credit'], ['Base map', <><a href="https://www.naturalearthdata.com/">Natural Earth</a>, drawn with MapLibre</>, 'Public domain'], ['Cybercab and Starship in 3D', 'Models made for this site, drawn live with three.js', 'Not Tesla or SpaceX images'], ['Most promise quotes', <><a href="https://twoweeks.lol">twoweeks.lol</a>, shortened</>, by4], ['Typeface', 'Geist, by Vercel', '']];
+  const rows: ReactNode[][] = [['Robotaxi outlines', <><a href="https://github.com/EwoutH/robotaxi_stats">EwoutH/robotaxi_stats</a> and <a href="https://robotaxitracker.com">Robotaxi Tracker</a></>, <>{by4} (Robotaxi Tracker)</>], ['Starship status', <a href="https://starshipdesk.com/vehicles/">Starship Desk</a>, ''], ['Launch data', <a href="https://thespacedevs.com/">The Space Devs</a>, ''], ['Earth by day and night', <><a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a>, made from NASA imagery, resized</>, by4], ['Satellite photos', 'Copernicus Sentinel-2, 2026, European Union', 'Free to use with credit'], ['Base map', <><a href="https://www.naturalearthdata.com/">Natural Earth</a>, drawn with MapLibre</>, 'Public domain'], ['Cybercab and Starship in 3D', 'Models made for this site, drawn live with three.js', 'Not Tesla or SpaceX images'], ['Most promise quotes', <><a href="https://twoweeks.lol">twoweeks.lol</a>, shortened</>, by4], ['Typeface', 'Geist, by Vercel', '']];
   return <><PageTop title="Credits" text="Photos are cropped, toned and compressed. NASA photos do not imply NASA endorses this site." /><section className="wrap close"><Tile cls="list"><Table heads={['Photo', 'By', 'License', 'Changes']} rows={Object.values(IMG).map(p => [<a href={p.url}>{p.alt}</a>, p.credit, p.license, p.changes])} /></Tile></section><Section title="Data and tools"><Tile cls="list"><Table heads={['What', 'From', 'Terms']} rows={rows} /></Tile></Section></>;
 }
 
