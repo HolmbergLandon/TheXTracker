@@ -1,6 +1,6 @@
 // Starship fleet: every ship and booster, tracked now or known from the flight log.
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
-import { D, IMG, STATUS, type Row, day, plural, safe } from '../lib/core';
+import { D, IMG, STATUS, type Row, day, safe } from '../lib/core';
 import { power, ui, useTheme, useUI } from '../lib/store';
 import { post } from '../lib/x';
 import { Arrow, Cite, Credit, From, Foot, PageTop, Photo, Section, Seg, Srcs, Status, Steps, Table, Tile, glide, list, useSeg, type Opt } from '../ui/kit';
@@ -55,14 +55,14 @@ function Finder() {
   const all = allVehicles(), [kind, setKind] = useSeg('kind', KINDS), [text, setText] = useUI<string>('ship', ''), [kept, setKept] = useUI<string>('vehicle'), box = useRef<HTMLDivElement>(null);
   const id = vehicle(kept) ? kept : vehicle('B24') ? 'B24' : D.starship_fleet.vehicles[0].id, tidy = (s: string) => s.trim().toUpperCase().replace(/^(SHIP|BOOSTER)\s*/, (_m, k) => k[0]);
   const sift = (q: string, k: string) => all.filter(v => (k === 'all' || v.kind === k) && (!q || v.id.includes(q))), seen = sift(tidy(text), kind), lanes = [...STAGES, ['earlier', 'Earlier flights']];
-  const show = (v: string, quiet = false) => { setKept(v); if (!quiet) try { history.replaceState(history.state, '', `#starship-${v.toLowerCase()}`); } catch {} };
+  const show = (v: string, quiet = false) => { setKept(v); if (!quiet) try { history.replaceState(history.state, '', `#starship-${v.toLowerCase()}${location.hash.match(/\?.*/)?.[0] || ''}`); } catch {} };
   const type = (s: string) => { setText(s); const q = tidy(s), hits = sift(q, kind), exact = hits.find(v => v.id === q) || (q && hits.length === 1 && hits[0]); if (exact) show(exact.id); };
   const pick = (k: string) => { setKind(k); const hits = sift(tidy(text), k); if (hits.length && !hits.some(v => v.id === id) && !tidy(text)) show(hits[0].id, true); };
   const step = (by: number) => { const a = lanes.flatMap(([s]) => seen.filter(v => (v.logged ? 'earlier' : v.stage) === s)); if (a.length) show(a[(a.findIndex(v => v.id === id) + by + a.length) % a.length].id); };
   return <Section title="Find a ship or booster" id="finder" side={<><input type="search" placeholder="B22, S44, 45" aria-label="Find a ship or booster by number" value={text} onChange={e => type(e.target.value)} onKeyDown={e => { if (e.key === 'Enter' && seen[0]) { show(seen[0].id); glide(box.current, 'nearest'); } }} /><Seg name="Vehicle type" opts={KINDS} value={kind} onChange={pick} /></>}>
     <div className="tile split" id="viewer" aria-live="polite" ref={box}><Viewer key={id} id={id} step={step} /></div>
-    <div className="tile lanes">{lanes.map(([s, t]) => { const a = seen.filter(v => (v.logged ? 'earlier' : v.stage) === s); return a.length ? <div className="lane" key={s}><h3>{t} <span>{a.length}</span></h3><div className="chips">{a.map(v => <button type="button" className="chip" key={v.id} aria-pressed={v.id === id} onClick={() => { show(v.id); glide(box.current, 'nearest'); }}>{v.id}</button>)}</div></div> : null; })}{seen.length ? null : <p className="empty">No ship or booster matches.</p>}</div>
-    <Foot>Earlier flights are vehicles long gone, known only from the flight log below.</Foot></Section>;
+    <div className="tile lanes">{lanes.map(([s, t]) => { const a = seen.filter(v => (v.logged ? 'earlier' : v.stage) === s); return a.length ? <div className="lane" key={s}><h3>{t} <span>{a.length}</span></h3><div className="chips">{a.map(v => <button type="button" className="chip" key={v.id} aria-pressed={v.id === id} onClick={() => { show(v.id); glide(box.current, 'nearest'); }}>{v.id}</button>)}</div></div> : null; })}{seen.length ? null : <div className="empty"><p>No ship or booster matches “{text.trim()}”.</p><button type="button" className="btn alt" onClick={() => { setText(''); setKind('all'); }}>Show all</button></div>}</div>
+    <Foot>Earlier flights are vehicles long gone, known only from their flights.</Foot></Section>;
 }
 
 /* How each flight ended: one square per flight for each half of the rocket, with a mark as well as a colour. Tap one for the details. */
@@ -71,18 +71,19 @@ const Mark = ({ k }: { k: string }) => <i className={`mark ${k}`}><svg viewBox="
 function Fates() {
   const a = flown(), [n, set] = useUI<number>('flight', a.at(-1)!.n), f = a.find(x => x.n === n) || a.at(-1)!;
   const line = (name: string, key: string) => <div className="fate"><h3>{name}</h3><div className="squares">{a.map((x, i) => <button type="button" key={x.n} style={{ animationDelay: `${i * .03}s` }} className={`${STATUS[x[key]][0]} pop`} aria-pressed={x === f} aria-label={`Flight ${x.n}, ${name.toLowerCase().slice(0, -1)} ${FATE[x[key]].toLowerCase()}`} onClick={() => set(x.n)}><Mark k={x[key]} /><span>{x.n}</span></button>)}</div><p className="legend fatekey">{Object.entries(FATE).map(([k, t]) => <span key={k} className={STATUS[k][0]}><Mark k={k} />{a.filter(x => x[key] === k).length} {t.toLowerCase()}</span>)}</p></div>;
-  return <Tile><div className="fates"><div>{line('Boosters', 'booster_result')}{line('Ships', 'ship_result')}</div><div className="flight" aria-live="polite"><div key={f.n} className="fresh"><h3>Flight {f.n}</h3><p>{day(f.date)}</p><dl><dt>Launch</dt><dd><Status s={f.launch} /></dd><dt>Booster <VLink id={f.booster} /></dt><dd><Status s={f.booster_result} /></dd><dt>Ship <VLink id={f.ship} /></dt><dd><Status s={f.ship_result} /></dd></dl><Cite id={f.src} /></div></div></div>
-    <Foot>Source: <Srcs ids={a.map(f => f.src)} />. “Destroyed in flight” means it was lost before it could try to come back. “Lost on return” means it broke up or hit the water too hard on the way down.</Foot></Tile>;
+  const fated = (id: string, k: string) => <span className="fated"><VLink id={id} /><Status s={k} short /></span>;
+  return <Tile cls="flights"><div className="fates"><div>{line('Boosters', 'booster_result')}{line('Ships', 'ship_result')}</div><div className="flight" aria-live="polite"><div key={f.n} className="fresh"><h3>Flight {f.n}</h3><p>{day(f.date)}</p><dl><dt>Launch</dt><dd><Status s={f.launch} /></dd><dt>Booster <VLink id={f.booster} /></dt><dd><Status s={f.booster_result} /></dd><dt>Ship <VLink id={f.ship} /></dt><dd><Status s={f.ship_result} /></dd></dl><Cite id={f.src} /></div></div></div>
+    <Foot>Source: <Srcs ids={a.map(f => f.src)} />. “Destroyed in flight” means it was lost before it could try to come back. “Lost on return” means it broke up or hit the water too hard on the way down.</Foot>
+    <details><summary>Show the table</summary><div className="list"><Table st={2} cls="log" heads={['Flight', 'Date', 'Launch', 'Booster', 'Ship']} rows={[...a].reverse().map(f => [`Flight ${f.n}`, day(f.date), <Status s={f.launch} />, fated(f.booster, f.booster_result), fated(f.ship, f.ship_result)])} /></div></details></Tile>;
 }
 
 export function Starship() {
-  const now = D.starship_fleet.vehicles as Row[], sf = flown(), yr = sf.at(-1)!.date.slice(0, 4), fated = (id: string, k: string) => <span className="fated"><VLink id={id} /><Status s={k} short /></span>;
+  const now = D.starship_fleet.vehicles as Row[];
   return <>
-    <PageTop title="Starship" text="Every ship and booster, from first parts to flown and caught. S is a ship, B is a booster." lead={now.length} label="current vehicles" pic="ship-bay" cells={STAGES.map(([s, t]) => ({ label: t, value: now.filter(v => v.stage === s).length }))} src={<From of={[{ src: 'starshipdesk', as_of: D.starship_fleet.as_of }]} />} />
+    <PageTop title="Starship" text="S is a ship, B is a booster." lead={now.length} label="current vehicles" pic="ship-bay" cells={STAGES.map(([s, t]) => ({ label: t, value: now.filter(v => v.stage === s).length }))} src={<From of={[{ src: 'starshipdesk', as_of: D.starship_fleet.as_of }]} />} />
     {power === 'none' ? null : <Suspense fallback={<div className="flightstage night" />}><Flight /></Suspense>}
     <Section title="How each flight ended" id="flights" note="Tap a flight to see what happened."><Fates /></Section>
     <Finder />
-    <Section title="Flight log" note={`${plural(sf.filter(f => f.date.startsWith(yr)).length, 'flight')} in ${yr}. ${plural(sf.filter(f => f.booster_result === 'caught').length, 'booster')} and ${plural(sf.filter(f => f.ship_result === 'caught').length, 'ship')} caught so far.`}><Tile cls="list"><Table st={2} cls="log" heads={['Flight', 'Date', 'Launch', 'Booster', 'Ship']} rows={[...sf].reverse().map(f => [`Flight ${f.n}`, day(f.date), <Status s={f.launch} />, fated(f.booster, f.booster_result), fated(f.ship, f.ship_result)])} /><Foot>Source: <Srcs ids={sf.map(f => f.src)} />.</Foot></Tile></Section>
   </>;
 }
 export function prepStarship(arg: string) {

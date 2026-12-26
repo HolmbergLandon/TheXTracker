@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { D, IMG, type Row, day, lastOf, monthYear, num, plural, qName, safe, still } from '../lib/core';
 import { ui, useSeen, useUI } from '../lib/store';
 import { post } from '../lib/x';
-import { Button, Cite, Credit, Figure, From, More, PageTop, Photo, Rows, Section, Seg, Srcs, Stats, Status, Tile, TileHead, useSeg, type Cell, type Item, type Opt } from '../ui/kit';
+import { Cite, Credit, Figure, From, More, PageTop, Photo, Rows, Section, Seg, Srcs, Stats, Status, Tile, TileHead, useSeg, type Cell, type Item, type Opt } from '../ui/kit';
 import { newsRow } from './shared';
 import { lateBy, promiseShort } from './promises';
 import { Duel, Path, Ring, Slide, Story } from './xai';
@@ -77,24 +77,24 @@ function Clips() {
 }
 
 export function Optimus() {
-  const o = D.optimus, q = lastOf(D.tesla.quarters, 'automotive_m'), news = D.updates.filter((u: Row) => /\bOptimus\b/.test(u.title + u.text)).slice(0, 4), cell = (m: Row): Cell => ({ label: m.label, value: m.value, note: m.note, long: m.value.length > 10 });
+  const o = D.optimus, q = lastOf(D.tesla.quarters, 'automotive_m'), news = D.updates.filter((u: Row) => /\bOptimus\b/.test(u.title + u.text) && !o.story.some((s: Row) => s.date === u.date)).slice(0, 4), cell = (m: Row): Cell => ({ label: m.label, value: m.value, note: m.note, long: m.value.length > 10 });
   const today = { rows: [{ name: 'Cars', m: q.automotive_m, color: 'c2' }, { name: 'Services', m: q.services_m, color: 'c4' }, { name: 'Energy', m: q.energy_m, color: 'c3' }] }, share = (m: number) => `${Math.round(m / today.rows.reduce((a, r) => a + r.m, 0) * 100)}%`;
   const promise = (p: Row): Item => p.state === 'open' ? promiseShort(p) : { when: [p.target_text, 'target'], title: <a href={`#promises-${p.id}`}>{p.title}</a>, line: p.text, status: <Status s={p.state} word={lateBy(p)} /> };
   const mine = D.promises.items.filter((p: Row) => /\bOptimus\b/.test(p.title)).sort((a: Row, b: Row) => (a.state === 'open' ? 0 : 1) - (b.state === 'open' ? 0 : 1) || (a.target < b.target ? -1 : 1));
   return <>
-    <PageTop title="Optimus" text="Tesla’s humanoid robot. Musk expects it to become the biggest product Tesla has ever made." lead={num(o.goal.weekly)} label={<>robots a week is the goal. The first ones are being built now. <Cite id={o.goal.src} /></>} button={<Button href="#optimus-look">Look at it up close</Button>} art={<div className="bot"><Photo k="optimus" eager /></div>} cap={<><Credit k="optimus" />, background removed.</>} cells={o.glance.map(cell)} src={<From of={o.glance} />} />
-    <Section title="Up close" id="look" note="Tap a part of the robot to zoom in."><Look /></Section>
-    <Section title="Every version" id="versions" note="From a person in a suit to the one meant for mass production."><Versions /></Section>
+    <PageTop title="Optimus" text="Tesla’s humanoid robot. Musk expects it to become the biggest product Tesla has ever made." lead={num(o.goal.weekly)} label={<>robots a week is the goal. The first ones are being built now. <Cite id={o.goal.src} /></>} art={<div className="bot"><Photo k="optimus" eager /></div>} cap={<><Credit k="optimus" />, background removed.</>} cells={o.glance.map(cell)} src={<From of={o.glance} />} />
+    <Section title="Up close" id="look"><Look /></Section>
+    <Section title="Every version" id="versions"><Versions /></Section>
     <Section title="How fast can Tesla build it?" id="build" note="One small robot is one real robot."><Army /></Section>
     <Section title="The road to 20,000 a week" id="road" note="Dates ahead are Tesla’s plans, and they often move."><Path steps={o.steps} /></Section>
-    <Section title="The Texas factory" id="texas" note="Drag across the photo to go from before to now."><Slide v={D.xai.views.find((v: Row) => v.id === 'gigatexas')} /><div className="gap"><Stats cells={o.texas.map(cell)} src={<From of={o.texas} />} /></div></Section>
+    <Section title="The Texas factory" id="texas"><Slide v={D.xai.views.find((v: Row) => v.id === 'gigatexas')} /><div className="gap"><Stats cells={o.texas.map(cell)} src={<From of={o.texas} />} /></div></Section>
     <Section title="Where the money could come from" id="money"><div className="grid two"><Tile cls="split-money"><TileHead title={`Tesla today, ${qName(q.q)}`} /><Ring of={today} fmt={share} /><p className="note">Tesla does not report any income from Optimus yet. Source: <Cite id={q.src} />.</p></Tile><Tile cls="split-money"><TileHead title="What Musk expects one day" /><Ring of={o.future} fmt={m => m + '%'} big="80%" small="from Optimus" /><p className="note">{o.future.text} Source: <Cite id={o.future.src} />.</p></Tile></div></Section>
-    <Section title="Against other robots" id="rivals"><Duel id="botrace" title="Humanoid robots" views={o.compare} /></Section>
+    <Section title="Against other robots" id="rivals"><Duel id="botrace" title="" views={o.compare} /></Section>
     <Section title="What still has to go right" id="hard"><Stats cells={o.hard.map(cell)} src={<From of={o.hard} />} /></Section>
     <Section title="Said and done" id="said"><div className="grid two"><div className="stack"><Tile><TileHead title={o.moved.title} /><ol className="shifts">{o.moved.rows.map((r: Row, i: number) => <li key={i} className={r.state === 'missed' ? 'gone' : ''}><span>{monthYear(r.said)}</span><b>{r.target}</b><Status s={r.state === 'missed' ? 'missed' : 'planned'} word={r.state === 'missed' ? 'Passed' : 'Waiting'} /></li>)}</ol><p className="note">When Musk said it, and when he said it would be shown. Sources: <Srcs ids={o.moved.src} />.</p></Tile><Tile cls="list"><TileHead title="Goals that were missed" /><Rows of={o.missed.map((m: Row) => ({ iso: m.date, title: m.title, line: m.text, meta: <Cite id={m.src} /> }))} /></Tile></div><Tile cls="list"><TileHead title="Promises"><More href="#promises">All promises</More></TileHead><Rows of={mine.map(promise)} /></Tile></div></Section>
-    <Section title="Watch it move" id="video" note="Tesla’s own videos."><Clips /></Section>
+    <Section title="Watch it move" id="video"><Clips /></Section>
     {news.length ? <Section title="News" id="news"><Tile cls="list"><Rows of={news.map(newsRow)} /></Tile></Section> : null}
-    <Section title="How it got here" id="story">{Story(o.story)}</Section>
+    <Section title="How it got here" id="story"><Story of={o.story} keep="allStory" /></Section>
   </>;
 }
 export function prepOptimus(arg: string) {

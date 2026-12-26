@@ -83,7 +83,7 @@ function Stage({ onReady, spin }: { onReady: () => void; spin: React.RefObject<{
   // The camera of the still picture, moved so that the live car stands exactly where the picture had it.
   useEffect(() => {
     const c = camera as THREE.PerspectiveCamera, W = size.width, H = size.height, wide = innerWidth > 759; let w: number, h: number, l: number, t: number;
-    if (wide) { h = Math.min(H, innerWidth * .44); w = h * 2560 / 1110; l = W * 1.025 - w; const deep = innerWidth <= 1180 && document.querySelector('.night.top .n6'); t = H * (deep ? .63 : .75) - .76 * h; }
+    if (wide) { h = Math.min(H, innerWidth * .44); w = h * 2560 / 1110; l = W * 1.025 - w; const deep = innerWidth <= 1180 && document.querySelector('.night.top .n6'); t = H * (deep ? .63 : .67) - .76 * h; }
     else { w = W * 1.06 * 1.6; h = w * 1110 / 2560; l = -W * .03 - w * .375; t = 6 - h * 60 / 1110; }
     c.position.set(6.3, 1.12, -5); c.lookAt(.05, .62, 0); c.near = .5; c.far = 60; c.aspect = w / h; c.fov = 2 * Math.atan(18 / 44 / c.aspect) * 180 / Math.PI;
     c.setViewOffset(w, h, -l - .2 * w, -t + .02 * w, W, H); c.updateProjectionMatrix();

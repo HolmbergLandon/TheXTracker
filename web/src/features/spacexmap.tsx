@@ -3,9 +3,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { D, type Row, day, plural, shortDay, still, tone } from '../lib/core';
 import { ui, useSeen, useUI } from '../lib/store';
-import { Arrow, Button, Cite, Foot, PageTop, Section, Srcs, Status, glide } from '../ui/kit';
+import { Arrow, Cite, Foot, PageTop, Section, Srcs, Status, glide } from '../ui/kit';
 import { launchDate, nextLaunch, ownTime, padCount, padOf, thisYear, upcoming } from './launches';
-import { MonthChart } from './shared';
 import { allPlaces, areaPlaces, parkedAt, placeOf, siteAreas } from './places';
 import { VLink } from './starship';
 
@@ -41,16 +40,15 @@ function Explorer() {
 export function Sites() {
   const areas = siteAreas(), pads = D.launch_sites as Row[], best = [...pads].sort((a, b) => padCount(b.id) - padCount(a.id))[0], tracked = D.starship_fleet.vehicles.filter(placeOf), planned = areas.find(a => a.status === 'planned');
   return <>
-    <PageTop title="SpaceX map" text="Where rockets are built, tested and launched, and where each Starship is now." pic="orbit" lead={tracked.length} label="ships and boosters on the map" button={<Button href="#sites-where">Open the map</Button>} cells={[
+    <PageTop title="SpaceX map" text="Where rockets are built, tested and launched, and where each Starship is now." pic="orbit" lead={tracked.length} label="ships and boosters on the map" cells={[
       { label: 'Active pads', value: pads.filter(p => p.status === 'active').length }, { label: 'Pads being built', value: pads.filter(p => p.status === 'construction').length },
       { label: 'Busiest pad', value: padCount(best.id) ? best.name : 'None yet', note: `${plural(padCount(best.id), 'launch', 'launches')} in ${thisYear()}`, href: `#sites-${best.id}` }, planned && { label: 'Proposed', value: planned.name.replace('Starbase ', ''), note: planned.where, href: `#sites-${planned.id}` }]} />
-    <Section title="Explore the sites" id="where" note="Pick a site to fly in. Pick a building or pad to see what is there."><Explorer /></Section>
-    <Section title="By month" id="months"><MonthChart /></Section>
+    <Section title="Explore the sites" id="where"><Explorer /></Section>
   </>;
 }
 export function prepSites(arg: string) {
   const p = allPlaces().find(x => x.id === arg), a = siteAreas().find(x => x.id === arg);
   if (p) { ui.set('site', p.area); ui.set('place', p.id); } else if (a) { ui.set('site', a.id); ui.set('place', ''); }
-  return p || a || arg === 'where' ? '#where' : arg === 'months' ? '#months' : '';
+  return p || a || arg === 'where' ? '#where' : '';
 }
 export { nextLaunch, still };

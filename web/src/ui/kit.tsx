@@ -1,6 +1,7 @@
 // The parts every page is built from.
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { D, IMG, STATUS, type Row, localDay, nearDay, num, part, safe, shortDay, still, tone } from '../lib/core';
+import { keepInLink } from '../lib/routes';
 import { ui, useSeen, useUI } from '../lib/store';
 
 type Kids = { children?: ReactNode };
@@ -51,9 +52,9 @@ function Reel({ n, fast }: { n: number; fast: boolean }) {
 /* Page header: a night scene edge to edge. The photo sits on the right and melts into black on the left and at the bottom,
    so every photo, whatever its colours, belongs to the same page. It is always dark, in both themes. Without a photo it is a plain row. */
 export type Cell = { label: ReactNode; value: ReactNode; note?: ReactNode; href?: string; long?: boolean };
-type Top = { title: string; text?: ReactNode; lead?: ReactNode; label?: ReactNode; button?: ReactNode; pic?: string; art?: ReactNode; cap?: ReactNode; cells?: (Cell | null | false | undefined)[]; leadRow?: ReactNode; chart?: ReactNode; src?: ReactNode; cls?: string };
-export function PageTop({ title, text, lead, label, button, pic, art, cap, cells = [], leadRow, chart, src, cls = '' }: Top) {
-  const say = <div className="say"><div><h1><Words>{title}</Words></h1>{text ? <p className="sub">{text}</p> : null}</div>{lead != null || leadRow || button ? <div className="lead">{lead != null ? <><b><Figure>{lead}</Figure></b><span>{label}</span></> : leadRow}{button}</div> : null}{chart}</div>;
+type Top = { title: string; text?: ReactNode; lead?: ReactNode; label?: ReactNode; button?: ReactNode; pic?: string; art?: ReactNode; cap?: ReactNode; cells?: (Cell | null | false | undefined)[]; leadRow?: ReactNode; src?: ReactNode; cls?: string };
+export function PageTop({ title, text, lead, label, button, pic, art, cap, cells = [], leadRow, src, cls = '' }: Top) {
+  const say = <div className="say"><div><h1><Words>{title}</Words></h1>{text ? <p className="sub">{text}</p> : null}</div>{lead != null || leadRow || button ? <div className="lead">{lead != null ? <><b><Figure>{lead}</Figure></b><span>{label}</span></> : leadRow}{button}</div> : null}</div>;
   if (!art && !pic) return <section className="wrap top plain">{say}{cells.length ? <Stats cells={cells} src={src} /> : null}</section>;
   return <section className={`night top ${cls}`} data-theme="dark"><figure className="shot">{art || <Photo k={pic!} eager />}</figure><div className="wrap">{say}{cells.length ? <Stats cells={cells} src={src} /> : null}<p className="cap">{cap || <Credit k={pic!} />}</p></div></section>;
 }
@@ -61,13 +62,8 @@ export function PageTop({ title, text, lead, label, button, pic, art, cap, cells
 export const Words = ({ children }: { children: string }) => still ? <>{children}</> : <span className="words">{children.split(' ').map((w, i) => <Fragment key={i}>{i ? ' ' : ''}<span className="word"><span style={{ animationDelay: `${.05 + i * .045}s` }}>{w}</span></span></Fragment>)}</span>;
 export const Button = ({ href, children, ...rest }: { href: string } & Kids & Record<string, any>) => <a className="btn" href={href} {...rest}>{children}</a>;
 
-/* Two small charts for a page header: columns over time and bars by name */
-export function Columns({ rows, name }: { rows: { label: string; n: number; text: string }[]; name: string }) {
-  const m = Math.max(...rows.map(r => r.n || 0));
-  return <div className="cols" role="img" aria-label={`${name}: ${rows.map(r => `${r.label} ${r.text}`).join(', ')}`}>{rows.map((r, i) => <div key={i}><b>{r.text}</b><i className="grow-up" style={{ height: (r.n || 0) / m * 84, animationDelay: `${.25 + i * .06}s` }} /><span>{r.label}</span></div>)}</div>;
-}
+/* One bar with its name and figure */
 export const Bar = ({ label, share, color, children }: { label: ReactNode; share: number; color: string } & Kids) => { const [ref, seen] = useSeen<HTMLDivElement>(0); return <div className="bar" ref={ref}><span>{label}</span><i><s className="slide" style={{ width: `${(seen || still ? share : 0) * 100}%`, background: tone(color) }} /></i><b>{children}</b></div>; };
-export const Bars = ({ rows, color }: { rows: { label: string; n: number }[]; color: string }) => { const m = Math.max(...rows.map(r => r.n)); return <div className="match">{rows.map(r => <Bar key={r.label} label={r.label} share={r.n / m} color={color}>{num(r.n)}</Bar>)}</div>; };
 
 /* Stat row: 3 to 6 cells, with one source line for them all. A cell with a link shows an arrow. */
 export function Stats({ cells, src }: { cells: (Cell | null | false | undefined)[]; src?: ReactNode }) {
@@ -91,7 +87,12 @@ export const Foot = ({ children, cls = '' }: Kids & { cls?: string }) => <p clas
 export type Item = { iso?: string | null; when?: [string, string?] | null; title: ReactNode; line?: ReactNode; meta?: ReactNode; status?: ReactNode; id?: string };
 const DateCell = ({ r }: { r: Item }) => r.when ? <div className="when"><b>{r.when[0]}</b>{r.when[1] ? <span>{r.when[1]}</span> : null}</div>
   : <time className="when" dateTime={r.iso!}><b>{shortDay(r.iso!)}</b><span>{r.iso!.slice(0, 4) === D.meta.updated.slice(0, 4) || r.iso! > D.meta.updated ? part(r.iso!, { weekday: 'short' }) : r.iso!.slice(0, 4)}</span></time>;
-export const Rows = ({ of, empty = 'Nothing listed right now.' }: { of: Item[]; empty?: string }) => of.length ? <ul className="rows">{of.map((r, i) => <li key={r.id || i} className={`row${r.iso || r.when ? '' : ' undated'}`} data-id={r.id}>{r.iso || r.when ? <DateCell r={r} /> : null}<div className="what"><div className="t">{r.title}</div>{r.line ? <p>{r.line}</p> : null}</div><div className="meta">{r.meta}</div><div className="end">{r.status}</div></li>)}</ul> : <p className="empty">{empty}</p>;
+// A row or card with a link opens from anywhere on it. Its other links still work, and so does selecting its text.
+const openRow = (e: React.MouseEvent) => {
+  const t = e.target as Element, a = t.closest('.row,.card')?.querySelector<HTMLAnchorElement>('.t a,h3 a'); if (!a || t.closest('a,button') || getSelection()?.toString()) return;
+  if (e.ctrlKey || e.metaKey) window.open(a.href, '_blank', 'noopener'); else a.click();
+};
+export const Rows = ({ of, empty = 'Nothing listed right now.' }: { of: Item[]; empty?: string }) => of.length ? <ul className="rows" onClick={openRow}>{of.map((r, i) => <li key={r.id || i} className={`row${r.iso || r.when ? '' : ' undated'}`} data-id={r.id}>{r.iso || r.when ? <DateCell r={r} /> : null}<div className="what"><div className="t">{r.title}</div>{r.line ? <p>{r.line}</p> : null}</div><div className="meta">{r.meta}</div><div className="end">{r.status}</div></li>)}</ul> : <p className="empty">{empty}</p>;
 export const Grouped = ({ of, name, shape = r => r }: { of: Item[]; name: (r: Item) => string; shape?: (r: Item, g: string) => Item }) => <>{[...new Set(of.map(name))].map(g => <Fragment key={g}><h3 className="group">{g}</h3><Rows of={of.filter(r => name(r) === g).map(r => shape(r, g))} /></Fragment>)}</>;
 // The first few of a list, then a button for the rest. `keep` remembers the choice.
 export function useFirst<T>(all: T[], n: number, keep: string): [T[], ReactNode] {
@@ -106,7 +107,7 @@ export const Table = ({ heads, rows, st = -1, cls = '' }: { heads: string[]; row
 /* Photo card, progress steps and directory tile */
 const STEPS = ['planned', 'testing', 'ramping', 'live'];
 export const Steps = ({ at, total = 4, label }: { at: number; total?: number; label?: string }) => <div className="steps" role="img" aria-label={label || `Step ${at + 1} of ${total}`}>{[...Array(total)].map((_, i) => <i key={i} className={i <= at ? 'on' : ''} style={{ animationDelay: `${i * .12}s` }} />)}</div>;
-export const Card = (c: { title: ReactNode; line: ReactNode; href?: string; pic?: string; steps?: ReactNode; status?: ReactNode; src?: ReactNode }) => <article className="tile card">{c.pic ? <div className="pic"><Photo k={c.pic} /></div> : null}<div className="body"><h3>{c.href ? <a href={c.href}>{c.title}</a> : c.title}</h3><p>{c.line}</p><div className="base">{c.steps}<div className="pair">{c.status}{c.src}</div>{c.pic ? <p className="src">File photo: <Credit k={c.pic} /></p> : null}</div></div></article>;
+export const Card = (c: { title: ReactNode; line: ReactNode; href?: string; pic?: string; steps?: ReactNode; status?: ReactNode; src?: ReactNode }) => <article className="tile card" onClick={openRow}>{c.pic ? <div className="pic"><Photo k={c.pic} /></div> : null}<div className="body"><h3>{c.href ? <a href={c.href}>{c.title}</a> : c.title}</h3><p>{c.line}</p><div className="base">{c.steps}<div className="pair">{c.status}{c.src}</div>{c.pic ? <p className="src">File photo: <Credit k={c.pic} /></p> : null}</div></div></article>;
 // Photos show only when every card has one and none of them is already on the page.
 export function Rollouts({ of, used = [] }: { of: Row[]; used?: string[] }) {
   const pics = of.every(r => IMG[r.photo] && !used.includes(r.photo));
@@ -126,7 +127,7 @@ export function Seg({ name, opts, value, onChange }: { name: string; opts: Opt[]
   return <div className="seg" role="group" aria-label={name} ref={box}><i className="thumb" aria-hidden="true" ref={thumb} />{opts.map(([v, t, n]) => <button type="button" key={v} aria-pressed={v === value} onClick={() => onChange(v)}>{t}{n != null ? <span>{n}</span> : null}</button>)}</div>;
 }
 // The choice lives with the page's history entry. A kept choice that is no longer on offer falls back to the first.
-export function useSeg(key: string, opts: Opt[], first = opts[0]?.[0]): [string, (v: string) => void] { const [v, set] = useUI<string>(key, first); return [opts.some(o => o[0] === v) ? v : first, set]; }
+export function useSeg(key: string, opts: Opt[], first = opts[0]?.[0]): [string, (v: string) => void] { const [v, set] = useUI<string>(key, first); return [opts.some(o => o[0] === v) ? v : first, n => { set(n); keepInLink(key, n === first ? '' : n); }]; }
 
 /* Bring one item into view and mark it */
 export function land(el: Element | null | undefined, mark = true) {

@@ -1,7 +1,7 @@
 // Each history entry keeps its own scroll position and choices, so Back returns to the page exactly as it was left.
 import { flushSync } from 'react-dom';
 import { still } from './core';
-import { route } from './routes';
+import { linked, route } from './routes';
 import { ui } from './store';
 import { land } from '../ui/kit';
 
@@ -20,7 +20,7 @@ export function start({ prep, draw }: Pick<Page, 'prep' | 'draw'>) {
     here = known ?? `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`; if (known == null) try { history.replaceState({ k: here }, ''); } catch {}
     const go = () => {
       // A link to another item on the same page keeps what the visitor had open there.
-      ui.put(back ? back.ui : same && arg ? { ...ui.all() } : {}); const sel = prep(page, back ? '' : arg); now = page;
+      ui.put(back ? back.ui : same && arg ? { ...ui.all(), ...linked() } : linked()); const sel = prep(page, back ? '' : arg); if (!back) Object.entries(linked()).forEach(([k, v]) => ui.set(k, v)); now = page;
       flushSync(() => draw(page)); if (same) flushSync(ui.tell);
       if (back) scrollTo(0, back.y); else { const t = sel && document.querySelector(sel); if (t) land(t, marks(t)); else scrollTo(0, 0); }
       if (!first) document.getElementById('main')!.focus({ preventScroll: true }); savePlace();

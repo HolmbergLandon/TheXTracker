@@ -96,7 +96,7 @@ function Plot({ id, v, a, hot, setHot, run, table }: { id: string; v: View; a: R
         if (v.kind === 'area') p.forEach(([r, j]) => { stack[j] += r[s.key]; });
         const pos = ([r, j]: [Row, number]) => [x(r), y(v.kind === 'area' ? stack[j] : r[s.key])], line = p.flatMap((q, j) => { const [px, py] = pos(q); return [...(v.step && j ? [[px, pos(p[j - 1])[1]]] : []), [px, py]].map(f1); }), end = pos(p.at(-1)!);
         if (v.kind === 'area' || s.fill) paths.push(<polygon key={s.key + 'f'} points={line.concat(p.map(([r, j]) => f1([x(r), y(under[j])])).reverse()).join(' ')} fill={`url(#${id}-${s.key}-fade)`} />);
-        paths.push(<polyline key={s.key} points={line.join(' ')} className={`glow${s.dash ? ' dash' : ''}`} style={{ stroke: tone(s.color), color: tone(s.color) }} />);
+        paths.push(<polyline key={s.key} points={line.join(' ')} className={s.dash ? 'dash' : ''} style={{ stroke: tone(s.color) }} />);
         if (v.plain) paths.push(<circle key={s.key + 'c'} cx={end[0]} cy={end[1]} r={5} style={{ fill: tone(s.color) }} />);
         else if (!v.total || s === v.series.at(-1)) ends.push({ at: end, s, name: v.live ? '' : v.series.length > 1 && !v.total ? `${s.name} ${v.fmt(p.at(-1)![0][s.key])}` : v.fmt(p.at(-1)![0][s.key]) });
       });
@@ -108,8 +108,8 @@ function Plot({ id, v, a, hot, setHot, run, table }: { id: string; v: View; a: R
         if (days > 45) { const every = days < 130 || W > 900 ? 1 : W > 520 ? 2 : 3; d.setDate(1); for (let i = 0; ; i++) { const m = new Date(d.getFullYear(), d.getMonth() + i, 1); if (+m > t1) break; if (m.getMonth() % every === 0) marks.push([+m, m.toLocaleDateString('en-US', { month: 'short' }) + (m.getMonth() ? '' : ` ${m.getFullYear()}`)]); } }
         else for (d.setDate(d.getDate() + 1); +d < t1; d.setDate(d.getDate() + (W < 520 ? 10 : 5))) marks.push([+d, d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })]);
         let free = L - 1;
-        ticks = <>{marks.filter(([q]) => q >= t0 && xt(q) < W - 78).map(([q, name]) => { if (xt(q) < free) return null; free = xt(q) + name.length * 7 + 12; return <g key={q}><line className="base" x1={xt(q)} x2={xt(q)} y1={y(min)} y2={y(min) + 5} />{Text(xt(q), H - 6, name, '', xt(q) < L + 20 ? 'start' : 'middle')}</g>; })}{Text(W, H - 6, shortDay(a[n - 1].date), 'on', 'end')}</>;
-      } else { const c = small ? 3 : 5; ticks = [...Array(c)].map((_, j) => { const r = a[Math.round(j * (n - 1) / (c - 1))]; return Text(j ? j === c - 1 ? W : x(r) : L, H - 6, shortDay(r.date), '', j ? j === c - 1 ? 'end' : 'middle' : 'start', j); }); }
+        ticks = <>{marks.filter(([q]) => q >= t0 && xt(q) < W - 78).map(([q, name]) => { const wide = name.length * 7, left = xt(q) < L + 20 ? xt(q) : xt(q) - wide / 2; if (left < free) return null; free = left + wide + 10; return <g key={q}><line className="base" x1={xt(q)} x2={xt(q)} y1={y(min)} y2={y(min) + 5} />{Text(xt(q), H - 6, name, '', xt(q) < L + 20 ? 'start' : 'middle')}</g>; })}{Text(W, H - 6, shortDay(a[n - 1].date), 'on', 'end')}</>;
+      } else { const c = small ? 3 : 5; ticks = [...Array(c)].map((_, j) => { const r = a[Math.round(j * (n - 1) / (c - 1))]; if (j && j < c - 1 && (x(r) > W - 78 || x(r) < L + 60)) return null; return Text(j ? j === c - 1 ? W : x(r) : L, H - 6, shortDay(r.date), '', j ? j === c - 1 ? 'end' : 'middle' : 'start', j); }); }
       let acc = 0;
       body = <>
         <defs><clipPath id={`${id}-clip`}><rect x={0} y={-20} width={L + (W - L + 10) * k} height={H + 40} /></clipPath>{v.series.map(s => <linearGradient key={s.key} id={`${id}-${s.key}-fade`} x1="0" x2="0" y1="0" y2="1"><stop offset="0" style={{ stopColor: tone(s.color) }} stopOpacity={.42} /><stop offset="1" style={{ stopColor: tone(s.color) }} stopOpacity={.04} /></linearGradient>)}</defs>

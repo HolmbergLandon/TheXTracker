@@ -1,11 +1,11 @@
 // Launch schedule, calendar and countdown.
 // One rule for every launch list and countdown: the visitor's own date and time first, UTC second. Only the launch-day calendar is in UTC, because the launch history is, and it says so.
 import { useLayoutEffect, useRef, type ReactNode } from 'react';
-import { D, type Row, day, localDay, monthYear, nearDay, num, pad2, part, plural, shortDay, still, tone } from '../lib/core';
+import { D, type Row, day, localDay, monthYear, nearDay, num, pad2, part, plural, shortDay, still, } from '../lib/core';
 import { ui, useNow, useRun, useSeen, useSize, useUI } from '../lib/store';
-import { Arrow, Button, Figure, Foot, type Item, More, PageTop, Rows, Section, Seg, Srcs, Status, From, Tile, useFirst, useSeg } from '../ui/kit';
+import { Arrow, Button, Figure, Foot, type Item, PageTop, Rows, Section, Seg, Srcs, Status, From, Tile, useFirst, useSeg } from '../ui/kit';
 import { barPath, niceStep } from '../ui/Chart';
-import { PaceChart } from './shared';
+import { MonthChart } from './shared';
 
 export const thisYear = () => String(D.launches.counts.year);
 export const padCount = (id: string) => D.launch_history.rows.filter((r: any) => r[2] === id && r[0].startsWith(thisYear())).length;
@@ -51,11 +51,10 @@ function Calendar({ year }: { year: string }) {
   const by = launchesOn(), days = Object.keys(by).filter(d => d.startsWith(year)), wide = W >= 1000;
   useLayoutEffect(() => { if (!focus.current) return; const b = box.current!.querySelector<HTMLButtonElement>(focus.current); focus.current = ''; (b?.disabled ? b.parentElement!.querySelector<HTMLButtonElement>('button:not(:disabled)') : b)?.focus({ preventScroll: true }); });
   if (!days.length) return <div className="tile night" data-theme="dark" id="calendar" ref={box}><p className="empty">No launches yet in {year}.</p></div>;
-  const on = kept?.startsWith(year) ? kept : days.at(-1)!, month = keptMonth?.startsWith(year) ? keptMonth : on.slice(0, 7), n = days.reduce((a, d) => a + by[d].length, 0), at = days.indexOf(on);
+  const on = kept?.startsWith(year) ? kept : days.at(-1)!, month = keptMonth?.startsWith(year) ? keptMonth : on.slice(0, 7), at = days.indexOf(on);
   const set = (d: string, sel: string) => { focus.current = sel; setMonth(d.slice(0, 7)); setDay(d); };
   const cell = (d: string) => { const a = by[d]; return a ? <button key={d} data-tip={`${shortDay(d)}: ${a.map(r => r[4]).join(', ')}`} type="button" className={`d x${Math.min(3, a.length)}`} data-day={d} aria-pressed={d === on} aria-label={`${day(d)}, ${plural(a.length, 'launch', 'launches')}`} onClick={() => set(d, `[data-day="${d}"]`)}><span>{+d.slice(8)}</span></button> : <i key={d} className="d"><span>{+d.slice(8)}</span></i>; };
   const iso = (m: number, d: number) => `${year}-${pad2(m + 1)}-${pad2(d)}`, len = (m: number) => new Date(+year, m + 1, 0).getDate(), first = (m: number) => new Date(+year, m, 1).getDay();
-  const months = [...Array(12)].map((_, m) => days.filter(d => +d.slice(5, 7) === m + 1).reduce((a, d) => a + by[d].length, 0)), top = months.indexOf(Math.max(...months));
   const gap = days.slice(1).reduce((g, d, i) => Math.max(g, Math.round((+localDay(d) - +localDay(days[i])) / 864e5) - 1), 0);
   let grid: ReactNode;
   if (wide) grid = <div className="yeargrid"><div className="weekdays" aria-hidden="true">{['', 'Mon', '', 'Wed', '', 'Fri', ''].map((w, i) => <span key={i}>{w}</span>)}</div><div>
@@ -66,7 +65,7 @@ function Calendar({ year }: { year: string }) {
     grid = <><div className="mhead"><button type="button" className="icon" data-month="-1" disabled={!m} aria-label="Previous month" onClick={() => turn(-1)}><Arrow /></button><b>{part(iso(m, 1), { month: 'long', year: 'numeric' })}</b><button type="button" className="icon" data-month="1" disabled={!(m < 11 && `${year}-${pad2(m + 2)}` <= D.launch_history.as_of.slice(0, 7))} aria-label="Next month" onClick={() => turn(1)}><Arrow /></button></div><div className="month">{['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((w, i) => <em key={i}>{w}</em>)}{[...Array(first(m))].map((_, i) => <u key={i} />)}{[...Array(len(m))].map((_, d) => cell(iso(m, d + 1)))}</div></>;
   }
   return <div className="tile night" data-theme="dark" id="calendar" ref={box}>{W ? <div className={`cal${wide ? ' wide' : ''}`}><div>
-    <div className="sum"><div><b><Figure>{num(n)}</Figure></b><span>{n === 1 ? 'launch' : 'launches'} in {year}</span></div><div><b><Figure>{num(days.length)}</Figure></b><span>days with one</span></div><div><b>{part(iso(top, 1), { month: wide ? 'long' : 'short' })}</b><span>busiest month, {months[top]}</span></div><div><b>{plural(gap, 'day')}</b><span>longest wait</span></div></div>{grid}
+    <div className="sum"><div><b><Figure>{num(days.length)}</Figure></b><span>days with a launch</span></div><div><b>{plural(gap, 'day')}</b><span>longest gap</span></div></div>{grid}
     <div className="legend"><span>None</span><i className="d" /><i className="x1" /><i className="x2" /><i className="x3" /><span>3 or more in a day</span></div></div>
     <div className="on" aria-live="polite"><div className="onhead"><h3>{part(on, { weekday: 'long', month: 'long', day: 'numeric' })}</h3></div><ul key={on} className="fresh">{by[on].map((r, i) => { const p = D.launch_sites.find((s: Row) => s.id === r[2]); return <li key={i}><div className="t">{r[4]}</div><p>{r[1]} from <a href={`#sites-${p.id}`}>{p.name}</a></p><Status s={r[3]} /></li>; })}</ul><div className="step"><button type="button" className="icon" data-go="-1" disabled={at <= 0} aria-label="Previous launch day" onClick={() => set(days[at - 1], '[data-go="-1"]')}><Arrow /></button><button type="button" className="icon" data-go="1" disabled={at >= days.length - 1} aria-label="Next launch day" onClick={() => set(days[at + 1], '[data-go="1"]')}><Arrow /></button></div></div></div> : null}
     <Foot>Days are in UTC. Source: <Srcs ids={[D.launch_history.src]} />.</Foot></div>;
@@ -95,7 +94,7 @@ function Years({ how }: { how: string }) {
     if (how === 'total') {
       const x = (m: number) => L + m / 12 * (W - L - R), taken: number[] = []; names.forEach(y => { lines[y] = run(y).map((n, m) => n == null ? null : [x(m), yy(n)]).filter(Boolean) as number[][]; });
       const e = lines[on].at(-1)!;
-      body = <>{MON.map((m, i) => W > 700 || i % 2 === 0 ? text(x(i + .5), H - 6, m.slice(0, 3), '', 'middle', m) : null)}{names.filter(y => y !== on).concat(on).map(y => <polyline key={y} points={lines[y].map(q => q.map(z => z.toFixed(1)).join()).join(' ')} pathLength={1} className={y === on ? 'glow' : ''} style={{ stroke: hue(y), color: hue(y), strokeWidth: y === on ? 5 : 2, strokeDasharray: 1, strokeDashoffset: 1 - Math.max(0, Math.min(1, k * 1.6 - names.indexOf(y) / names.length * .6)) }} opacity={y === on ? 1 : .8} />)}
+      body = <>{MON.map((m, i) => W > 700 || i % 2 === 0 ? text(x(i + .5), H - 6, m.slice(0, 3), '', 'middle', m) : null)}{names.filter(y => y !== on).concat(on).map(y => <polyline key={y} points={lines[y].map(q => q.map(z => z.toFixed(1)).join()).join(' ')} pathLength={1} style={{ stroke: hue(y), strokeWidth: y === on ? 5 : 2, strokeDasharray: 1, strokeDashoffset: 1 - Math.max(0, Math.min(1, k * 1.6 - names.indexOf(y) / names.length * .6)) }} opacity={y === on ? 1 : .8} />)}
         {t > .85 ? [on, ...names.filter(y => y !== on).reverse()].map(y => { const e = lines[y].at(-1)!, ty = Math.max(T + 4, e[1]); if (taken.some(q => Math.abs(q - ty) < 15)) return null; taken.push(ty); return text(e[0] + 8, ty + 4, W < 560 ? y : `${y}: ${sum(y)}`, y === on ? 'on' : '', 'start', 'l' + y, { fill: hue(y) }); }) : null}{t > .85 ? <circle cx={e[0]} cy={e[1]} r={6} style={{ fill: hue(on) }} /> : null}</>;
     } else {
       const step = (W - L - 8) / 12, bw = Math.min(64, step * .62);
@@ -126,10 +125,10 @@ export function Launches() {
       leadRow={n ? <><Clock l={n} /><span>until {n.mission} lifts off</span></> : null} button={n ? <Button href={calLink(n)} target="_blank" rel="noopener">Add to calendar</Button> : null}
       cells={[n && { label: 'Lifts off', value: hm(new Date(n.net)), note: <>{zone('short', new Date(n.net))}, {part(ownDay(n), { weekday: 'short', month: 'short', day: 'numeric' })}{utcTime(n) ? <><br />{utcTime(n)}</> : null}</> }, n && { label: 'From', value: pad?.name || n.site, note: n.site, href: `#sites-${pad?.id}` }, { label: `Launches in ${y}`, value: num(c.total), note: `${num(c.falcon_9)} Falcon 9, ${num(c.falcon_heavy)} Falcon Heavy, ${num(c.starship)} Starship` }, { label: `Failures in ${y}`, value: num(c.failures) }]} src={<From of={[c]} />} />
     <Section title="Up next" note={timeNote()} side={<Seg name="Rocket" opts={rockets} value={rocket} onChange={setRocket} />}><UpNext rocket={rocket} /></Section>
+    <Section title="Just flown" note="All succeeded unless marked."><JustFlown /></Section>
     <Section title="Launch days" id="launch-days" note="Pick a day to see what flew." side={<Seg name="Year" opts={years} value={year} onChange={setYear} />}><Calendar year={year} /></Section>
-    <Section title="Every year" id="years" note="SpaceX launches from January to December, since the first one in 2006." side={<Seg name="Show" opts={hows} value={how} onChange={setHow} />}><Years how={how} /></Section>
-    <Section title="Pace" side={<More href="#sites-months">By month and pad</More>}><PaceChart /></Section>
-    <Section title="Just flown" note="Every one a success unless marked."><JustFlown /></Section>
+    <Section title="Every year" id="years" side={<Seg name="Show" opts={hows} value={how} onChange={setHow} />}><Years how={how} /></Section>
+    <Section title="Where they flew from" id="months"><MonthChart /></Section>
   </>;
 }
 // Opens what a link asks for before the page is drawn, and says where it is.
@@ -138,6 +137,6 @@ export function prepLaunches(arg: string) {
   if (hit) { ui.set('year', hit.slice(0, 4)); ui.set('day', hit); ui.set('month', hit.slice(0, 7)); return '#launch-days'; }
   if (upcoming().findIndex(l => l.id === arg) >= NEXT) ui.set('allNext', true);
   if (D.launches.recent.findIndex((l: Row) => l.id === arg) >= PAST) ui.set('allPast', true);
-  return arg === 'years' ? '#years' : `[data-id="${CSS.escape(arg)}"]`;
+  return ['years', 'months'].includes(arg) ? '#' + arg : `[data-id="${CSS.escape(arg)}"]`;
 }
 export { monthYear };

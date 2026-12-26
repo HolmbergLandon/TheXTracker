@@ -55,12 +55,6 @@ export const minuteView = (): View => {
 };
 export const quarterView = (tab: string, title: string, key: string, q: Row[], fmt: (v: any) => string, color: string, note?: string): View => ({ tab, title, note, kind: 'bars', fmt, series: [{ key, name: tab, color }], down: q.some(r => r[key] < 0), rows: q.map(r => ({ ...r, label: qName(r.q) })) });
 export const segmentView = (q: Row[], series: Series[], src: string[], note: string): View => ({ title: 'Revenue by segment', note, kind: 'bars', fmt: usd, src, series, rows: q.map(r => ({ ...r, label: qName(r.q) })) });
-export function PaceChart() {
-  const y = String(D.launches.counts.year), p = String(+y - 1), cum = (yr: string) => { const m: Record<string, number> = {}; let n = 0; D.launch_history.rows.forEach((r: any) => { if (r[0].startsWith(yr)) m[r[0].slice(5)] = ++n; }); return m; }, a = cum(y), b = cum(p), out: Row[] = []; let ca = 0, cb = 0;
-  const upTo = D.launch_history.as_of.startsWith(y) ? D.launch_history.as_of.slice(5) : '12-31';
-  for (let i = 0; i < 365; i++) { const d = new Date(2025, 0, 1 + i), k = `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; ca = a[k] ?? ca; cb = b[k] ?? cb; const f = `2025-${k}`; out.push({ date: f, label: shortDay(f), a: k <= upTo ? ca : null, b: cb }); }
-  return <Chart id="pace" views={[{ title: `Launches so far, ${y} against ${p}`, note: 'Falcon 9, Falcon Heavy and Starship.', kind: 'lines', fmt: num, src: D.launch_history.src, rows: out, tableRows: out.filter((r, i) => i === 364 || out[i + 1].date.endsWith('-01')), series: [{ key: 'b', name: p, color: 'c2' }, { key: 'a', name: y, color: 'c1' }] }]} />;
-}
 export function MonthChart() {
   const y = String(D.launches.counts.year), last = D.launch_history.as_of.startsWith(y) ? +D.launch_history.as_of.slice(5, 7) : 12, out: Row[] = [...Array(last)].map((_, i) => ({ label: new Date(2025, i, 1).toLocaleDateString('en-US', { month: 'short' }), west: 0, cape: 0, base: 0 }));
   D.launch_history.rows.filter((r: any) => r[0].startsWith(y)).forEach((r: any) => { out[+r[0].slice(5, 7) - 1][r[2].startsWith('starbase') ? 'base' : /Vandenberg/.test(D.launch_sites.find((s: Row) => s.id === r[2])?.site) ? 'west' : 'cape']++; });

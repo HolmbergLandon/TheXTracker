@@ -21,7 +21,7 @@ function SinceDay() {
     const flew = D.launch_history.rows.filter((r: any) => r[0] >= d).length, f = D.robotaxi.fleet_history, then = f.findLast((r: Row) => r.date <= d), grew = then ? f.at(-1).total - then.total : null, area = D.coverage_history.features.filter((x: Row) => x.properties.added >= d).length;
     out = [[num(flew), flew === 1 ? 'SpaceX launch' : 'SpaceX launches'], [num(Math.round(milesNow() - milesOn(d))), 'miles driven by robotaxis'], grew != null ? [num(grew), 'more robotaxis registered in Texas'] : [num(f.at(-1).total), 'robotaxis registered in Texas so far'], [num(area), 'robotaxi areas opened or expanded']];
   }
-  return <article className="tile"><h3><label htmlFor="play-day">Since a day you pick</label></h3><input id="play-day" type="date" min={min} max={max} value={d} onChange={e => set(e.target.value)} /><ul className="ticks fresh" key={d} aria-live="polite">{ok ? out.map(([n, w]) => <li key={w}><b>{n}</b><span>{w}</span></li>) : <li><span>Pick a day between {day(min)} and today.</span></li>}</ul><p className="note">Your birthday, a trip, any day since {day(min)}.</p></article>;
+  return <article className="tile"><h3><label htmlFor="play-day">Since a day you pick</label></h3><input id="play-day" type="date" min={min} max={max} value={d} onChange={e => set(e.target.value)} /><ul className="ticks fresh" key={d} aria-live="polite">{ok ? out.map(([n, w]) => <li key={w}><b>{n}</b><span>{w}</span></li>) : <li><span>Pick a day between {day(min)} and today.</span></li>}</ul><p className="note">Any day since {day(min)}.</p></article>;
 }
 function Driving() {
   const [m, set] = useUI<number>('playMiles', 13500), min = 1000, max = 40000;

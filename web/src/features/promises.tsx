@@ -2,7 +2,7 @@
 import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
 import { D, STATUS, type Row, day, localDay, monthYear, plural, safe, slug, usDay } from '../lib/core';
 import { ui, useSize, useUI } from '../lib/store';
-import { Bars, Foot, type Item, More, PageTop, Section, Seg, Status, Tile, TileHead, glide, land, useSeg, type Opt } from '../ui/kit';
+import { Foot, type Item, More, PageTop, Section, Seg, Status, Tile, TileHead, glide, land, useSeg, type Opt } from '../ui/kit';
 
 export const settled = (): Row[] => D.promises.items.filter((p: Row) => p.state !== 'open'), open = (): Row[] => D.promises.items.filter((p: Row) => p.state === 'open');
 export const bySoonest = (a: Row[]) => [...a].sort((x, y) => (x.target || '9') < (y.target || '9') ? -1 : 1);
@@ -36,17 +36,17 @@ let guesses: Record<string, string> = {}; try { guesses = JSON.parse(localStorag
 const keep = () => { try { localStorage.setItem('guesses', JSON.stringify(guesses)); } catch {} };
 let deck: Row[] | null = null, shown: string | undefined;
 const GUESS = [['on-time', 'On time'], ['late', 'Late'], ['missed', 'Never']];
-export function GuessCard() {
+export function GuessCard({ titled }: { titled?: boolean }) {
   const all = settled(); deck ??= all.map(p => [Math.random(), p] as [number, Row]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
   const left = () => deck!.filter(p => !guesses[p.id]), [id, setId] = useState(() => all.find(p => p.id === shown)?.id || left()[0]?.id), [moved, setMoved] = useState(0), box = useRef<HTMLDivElement>(null);
   useEffect(() => { shown = id; if (moved) box.current?.querySelector<HTMLElement>('[data-next],[data-g],[data-again]')?.focus({ preventScroll: true }); }, [id, moved]);
   const go = (n?: Row) => { setId(n?.id); setMoved(m => m + 1); }, done = all.filter(p => guesses[p.id]), right = done.filter(p => guesses[p.id] === p.state).length, score = done.length ? `${right} right out of ${done.length}` : `${all.length} predictions`;
   const p = all.find(x => x.id === id); let body: ReactNode;
-  if (!p) body = <div className="tile split guess done"><div><h3>Did it happen?</h3><div className="big"><b>{score}</b><span>You have done all {all.length}</span></div><button type="button" className="btn" data-again onClick={() => { guesses = {}; deck = null; keep(); deck = all.map(q => [Math.random(), q] as [number, Row]).sort((a, b) => a[0] - b[0]).map(x => x[1]); go(deck[0]); }}>Start again</button></div></div>;
+  if (!p) body = <div className="tile split guess done"><div>{titled ? null : <h3>Did it happen?</h3>}<div className="big"><b>{score}</b><span>You have done all {all.length}</span></div><button type="button" className="btn" data-again onClick={() => { guesses = {}; deck = null; keep(); deck = all.map(q => [Math.random(), q] as [number, Row]).sort((a, b) => a[0] - b[0]).map(x => x[1]); go(deck[0]); }}>Start again</button></div></div>;
   else {
     const g = guesses[p.id];
-    body = <div className="tile split guess"><div className="ask"><h3>Did it happen?</h3><div key={p.id} className="deal"><p className="topic">{p.title}</p><blockquote>“{p.quote}”</blockquote></div><p>Elon Musk, {day(p.said)}. Target: <strong>{p.target_text}</strong>.</p><p className="src">{p.company}. <Out s={p.said_src} /></p></div>
-      <div className="answer" aria-live="polite">{g ? <><p className="src">{g === p.state ? 'You got it' : `You said ${GUESS.find(x => x[0] === g)![1].toLowerCase()}`}</p><div className={`verdict stamp ${STATUS[p.state][0]}`}>{lateBy(p)}</div><p>{p.text}</p><SpanBar p={p} /><p className="src"><Out s={p.src} />, {day(p.as_of)}</p></> : <><h4>What happened?</h4>{GUESS.map(([v, t]) => <button type="button" className="btn alt" data-g={v} key={v} onClick={() => { guesses[p.id] = v; keep(); setMoved(m => m + 1); }}>{t}</button>)}</>}
+    body = <div className="tile split guess"><div className="ask">{titled ? null : <h3>Did it happen?</h3>}<div key={p.id} className="deal"><p className="topic">{p.title}</p><blockquote>“{p.quote}”</blockquote></div><p>Elon Musk, {day(p.said)}. Target: <strong>{p.target_text}</strong>.</p><p className="src">{p.company}. <Out s={p.said_src} /></p></div>
+      <div className="answer" aria-live="polite">{g ? <><p className="src">{g === p.state ? 'You got it' : `You said ${GUESS.find(x => x[0] === g)![1].toLowerCase()}`}</p><div className={`verdict stamp ${STATUS[p.state][0]}`}>{lateBy(p)}</div><p>{p.text}</p><SpanBar p={p} /><p className="src"><Out s={p.src} />, {day(p.as_of)}</p></> : <><h4>Your guess</h4>{GUESS.map(([v, t]) => <button type="button" className="btn alt" data-g={v} key={v} onClick={() => { guesses[p.id] = v; keep(); setMoved(m => m + 1); }}>{t}</button>)}</>}
         <div className="score"><span>{score}</span>{g ? <button type="button" className="btn" data-next onClick={() => go(left()[0])}>{left().length ? 'Next' : 'See your score'}</button> : left().length > 1 ? <button type="button" className="btn alt" onClick={() => { deck!.push(deck!.splice(deck!.indexOf(p), 1)[0]); go(left()[0]); }}>Skip</button> : null}</div></div></div>;
   }
   return <div id="guess" ref={box}>{body}</div>;
@@ -99,12 +99,12 @@ function Timeline({ tab }: { tab: string }) {
     {past ? <Foot>Newest first. A chosen set, not every prediction, so the counts are not a success rate. “Late” means it happened after the target. “Did not happen” means not by the target and not since, or dropped. Most quotes and dates come from <a href="https://twoweeks.lol">twoweeks.lol</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), shortened.</Foot> : null}</>;
 }
 export function Promises() {
-  const a = settled(), n = (s: string) => a.filter(p => p.state === s).length, o = open(), next = dueNext()[0], by = [...new Set(o.map(p => p.company))].map(c => ({ label: c, n: o.filter(p => p.company === c).length })).sort((x, y) => y.n - x.n);
+  const a = settled(), n = (s: string) => a.filter(p => p.state === s).length, o = open(), next = dueNext()[0];
   const tabs: Opt[] = [['coming', 'Coming', o.length], ['past', 'Past', a.length]], [tab, setTab] = useSeg('promises', tabs);
   return <>
-    <PageTop title="Promises" text="What Elon Musk and his companies say is coming, and how past predictions turned out." lead={o.length} label="still open" chart={<Bars rows={by} color="ink" />} pic="catch" cells={[{ label: 'On time', value: n('on-time'), note: `of ${a.length} settled` }, { label: 'Late', value: n('late'), note: `of ${a.length} settled` }, { label: 'Did not happen', value: n('missed'), note: `of ${a.length} settled` }, next && { label: 'Due next', value: isLate(next) ? 'Past due' : plural(daysTo(next.target), 'day'), note: next.title, href: `#promises-${next.id}` }]} />
+    <PageTop title="Promises" text="What Elon Musk says is coming, and what came of it." lead={o.length} label="still open" pic="catch" cells={[{ label: 'On time', value: n('on-time'), note: `of ${a.length} settled` }, { label: 'Late', value: n('late'), note: `of ${a.length} settled` }, { label: 'Did not happen', value: n('missed'), note: `of ${a.length} settled` }, next && { label: 'Due next', value: isLate(next) ? 'Past due' : plural(daysTo(next.target), 'day'), note: next.title, href: `#promises-${next.id}` }]} />
     <Section title="Timeline" id="promise-list" side={<Seg name="Coming or past" opts={tabs} value={tab} onChange={setTab} />}><Fragment key={tab}><Timeline tab={tab} /></Fragment></Section>
-    <Section title="Up now" id="quiz"><PromiseDuo /></Section>
+    <Section title="Did it happen?" id="quiz"><GuessCard titled /></Section>
   </>;
 }
 export function prepPromises(arg: string) {
