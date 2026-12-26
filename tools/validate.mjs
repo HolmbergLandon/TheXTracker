@@ -120,6 +120,8 @@ function checkMore() {
   M.miles > 0 || err('robotaxi_miles', 'miles must be above zero'); src('robotaxi_miles', M.src); past('robotaxi_miles', M.read_at?.slice(0, 10)); M.pace || M.tesla_pace || err('robotaxi_miles', 'needs pace or tesla_pace');
   for (const k of ['pace', 'tesla_pace']) if (M[k]) spans.forEach(u => M[k][u] >= 0 || err('robotaxi_miles.' + k, `${u} is missing`));
   M.history.forEach((h, i) => { if (i && (h[0] <= M.history[i - 1][0] || h[1] < M.history[i - 1][1])) err('robotaxi_miles.history', `entry ${i} goes backwards`); });
+  M.tesla_days?.length > 1 || err('robotaxi_miles.tesla_days', 'needs at least two totals'); M.tesla_days?.forEach((h, i, all) => { if (i && (h[0] <= all[i - 1][0] || h[1] < all[i - 1][1])) err('robotaxi_miles.tesla_days', `entry ${i} goes backwards`); });
+  D.miles_past.paces.forEach(([d, n, id]) => { past('miles_past.paces', d); src('miles_past.paces ' + d, id); n > 0 || err('miles_past.paces', `${d} needs miles a day`); });
   src('tesla_cities', T.src); past('tesla_cities', T.as_of); T.available.forEach(c => D.robotaxi.cities.some(r => r.name.endsWith(c.name) && r.status !== 'announced') || err('tesla_cities', `${c.name} is available but not running in robotaxi.json`));
   const Z = D.scale; for (const k of ['satellites', 'launches']) { past('scale.' + k, Z[k].as_of); src('scale.' + k, Z[k].src); }
   if (!(Z.satellites.starlink > 0 && Z.satellites.starlink <= Z.satellites.active)) err('scale.satellites', 'starlink must be part of active');

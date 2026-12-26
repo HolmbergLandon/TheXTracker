@@ -44,6 +44,28 @@ export const milesView = (): View => {
     fact: <><strong>Half of all miles</strong> came in the last {plural(halfAgo(a), 'day')}.</>, note: `Counted miles run to ${shortDay(end)} and cover cars with no safety monitor. After that, Tesla’s counter estimates the total, and Tesla corrects it from time to time.`,
     series: [{ key: 'c', name: 'Confirmed count', color: 'cab', fill: true }, { key: 'e', name: 'Tesla’s estimate', color: 'ink', dash: true }] };
 };
+// Miles per minute, day by day. Tesla publishes one total a day, so the all-day average is the change between two totals over the minutes between them.
+// Before our own readings, it is the pace that was reported on that date.
+const dayRates = (): Row[] => [...D.miles_past.paces.map(([date, d, src]: any) => ({ date, avg: d / 1440, src })),
+  ...D.robotaxi_miles.tesla_days.slice(1).map(([t, m]: any, i: number) => { const [t0, m0] = D.robotaxi_miles.tesla_days[i]; return { date: usDay(t), avg: (m - m0) / ((+new Date(t) - +new Date(t0)) / 6e4), src: D.robotaxi_miles.src }; })];
+// The part of a day between sunrise and sunset in central Texas, where most of the miles are.
+function daylight(d: Date) {
+  const n = (+d - +new Date(d.getFullYear(), 0, 0)) / 864e5, rad = Math.PI / 180, lat = 30.3 * rad, sun = -23.44 * rad * Math.cos(2 * Math.PI * (n + 10) / 365);
+  return Math.acos((Math.sin(-.833 * rad) - Math.sin(lat) * Math.sin(sun)) / (Math.cos(lat) * Math.cos(sun))) / Math.PI;
+}
+// Tesla does not publish miles by the hour. Its safety report does say how many counted miles were after dark, so the rest, held against the
+// daylight in the weeks they were driven, gives how much faster miles add up in daytime than over a whole day.
+function daytime() {
+  const s = D.safety_report, share = 1 - s.conditions.after_dark / s.total; let lit = 0;
+  s.cities.forEach((c: Row) => c.weeks.forEach(([w, m]: any, i: number) => { const mid = localDay(w); mid.setDate(mid.getDate() + 3); lit += (m - (i ? c.weeks[i - 1][1] : 0)) * daylight(mid); }));
+  return { share, times: share / (lit / s.total) };
+}
+export const minuteView = (): View => {
+  const { share, times } = daytime(), all: Row[] = dayRates().map(r => ({ ...r, label: shortDay(r.date), day: r.avg * times })), rows = all.slice(-7);
+  return { title: 'Miles per minute, by day', kind: 'bars', group: true, fmt: v => v == null ? 'n/a' : num(Math.round(v)), rows, tableRows: all, src: [...new Set([...rows.map(r => r.src), D.safety_report.src])],
+    series: [{ key: 'day', name: 'Daytime, our estimate', color: 'c2' }, { key: 'avg', name: 'All-day average', color: 'c1' }],
+    note: `Tesla does not publish miles by the hour. ${Math.round(share * 100)}% of its counted miles to ${shortDay(D.safety_report.as_of)} were before dark, which puts daytime at about ${times.toFixed(1)} times the all-day average. Each day runs to 11 AM Central; dates before ${shortDay(usDay(D.robotaxi_miles.tesla_days[1][0]))} show the pace reported then.` };
+};
 export const quarterView = (tab: string, title: string, key: string, q: Row[], fmt: (v: any) => string, color: string, note?: string): View => ({ tab, title, note, kind: 'bars', fmt, series: [{ key, name: tab, color }], down: q.some(r => r[key] < 0), rows: q.map(r => ({ ...r, label: qName(r.q) })) });
 export const segmentView = (q: Row[], series: Series[], src: string[], note: string): View => ({ title: 'Revenue by segment', note, kind: 'bars', fmt: usd, src, series, rows: q.map(r => ({ ...r, label: qName(r.q) })) });
 export function PaceChart() {

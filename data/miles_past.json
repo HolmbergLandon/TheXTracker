@@ -1,5 +1,5 @@
 {
- "note": "Readings of Tesla's live mileage counter that were reported before our own daily readings began on December 23, 2026. Fixed; the daily update does not change this file.",
+ "note": "Readings of Tesla's live mileage counter that were reported before our own daily readings began on December 23, 2026. Fixed; the daily update does not change this file. paces: miles a day at the pace the counter ran on that date, from the weekly figures reported (1,624,856 and 2,573,338).",
  "readings": [
   ["2026-11-24", 6020733, "tn-1124"],
   ["2026-12-02", 10202157, "robotaxistats"],
@@ -9,5 +9,9 @@
   ["2026-12-16", 15001642, "tn-1216"],
   ["2026-12-19", 15982069, "tn-1220"],
   ["2026-12-20", 16402129, "tn-1220"]
+ ],
+ "paces": [
+  ["2026-12-02", 232122, "evxl-pace"],
+  ["2026-12-14", 367620, "evxl-pace"]
  ]
 }
