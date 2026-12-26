@@ -1,5 +1,26 @@
 [
   {
+    "date": "2026-12-26",
+    "topic": "tesla",
+    "title": "Japan drops its steering wheel rule",
+    "text": "It opens a path for cars like the Cybercab. Tesla has no date there.",
+    "src": "evxl-japan"
+  },
+  {
+    "date": "2026-12-24",
+    "topic": "other",
+    "title": "Grok 4.8 switches to a bigger model",
+    "text": "Musk plans at least a beta shortly after Christmas.",
+    "src": "forklog-grok48"
+  },
+  {
+    "date": "2026-12-24",
+    "topic": "launch",
+    "title": "Musk: only Falcon lifted more than Starship",
+    "text": "His claim for 2026 payload to orbit, from three Starship flights.",
+    "src": "bz-payload"
+  },
+  {
     "date": "2026-12-24",
     "topic": "tesla",
     "title": "Second private Cybercab delivered",
@@ -68,6 +89,13 @@
     "title": "Booster 25 moves to the test site",
     "text": "It arrived for its first cold-propellant test. No test recorded yet.",
     "src": "starshipdesk-b25"
+  },
+  {
+    "date": "2026-12-22",
+    "topic": "tesla",
+    "title": "Assisted driving starts in Germany",
+    "text": "The 14th European country. The EU-wide decision is expected in January.",
+    "src": "nata-germany"
   },
   {
     "date": "2026-12-22",

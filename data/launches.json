@@ -4,7 +4,7 @@
    "id": "starlink-15-21",
    "mission": "Starlink 15-21",
    "vehicle": "Falcon 9",
-   "net": "2026-12-26T19:18:00Z",
+   "net": "2026-12-26T20:00:00Z",
    "precision": "time",
    "site": "Vandenberg, California",
    "status": "go",
@@ -245,7 +245,7 @@
    "src": "spacebytes"
   }
  ],
- "as_of": "2026-12-25",
+ "as_of": "2026-12-26",
  "counts": {
   "year": 2026,
   "falcon_9": 132,
@@ -253,7 +253,7 @@
   "starship": 5,
   "total": 140,
   "failures": 0,
-  "as_of": "2026-12-25",
+  "as_of": "2026-12-26",
   "src": "ll2"
  }
 }

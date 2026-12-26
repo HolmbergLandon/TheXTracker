@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-25",
+ "as_of": "2026-12-26",
  "items": [
   {
    "id": "falcon-heavy",
@@ -584,13 +584,13 @@
    "state": "open",
    "stage": "review",
    "done": null,
-   "text": "EU countries voted yes on December 15. The Commission still has to publish it.",
+   "text": "EU countries voted yes in December. The Commission is expected to adopt it in January.",
    "said_src": null,
    "src": {
-    "name": "Electrek",
-    "url": "https://electrek.co/2026/12/15/tesla-assisted-driving-fsd-eu-approval-vote/"
+    "name": "Not a Tesla App",
+    "url": "https://www.notateslaapp.com/news/5237/tesla-fsd-launches-in-germany-ahead-of-eu-wide-rollout"
    },
-   "as_of": "2026-12-15"
+   "as_of": "2026-12-22"
   },
   {
    "id": "refuel",

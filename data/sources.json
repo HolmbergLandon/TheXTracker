@@ -259,7 +259,11 @@
   "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/tsla-20260930.htm",
   "kind": "primary"
  },
- "evxl-pace": {"name": "EVXL", "url": "https://evxl.co/2026/12/15/tesla-robotaxi-counter-58-percent-367000-miles-a-day-estimate/", "kind": "press"},
+ "evxl-pace": {
+  "name": "EVXL",
+  "url": "https://evxl.co/2026/12/15/tesla-robotaxi-counter-58-percent-367000-miles-a-day-estimate/",
+  "kind": "press"
+ },
  "tn-1124": {
   "name": "Tesla North",
   "url": "https://teslanorth.com/2026/11/24/tesla-robotaxi-surpasses-6-million-miles-on-its-live-counter/",
@@ -647,6 +651,26 @@
  "tk-spcx-1224": {
   "name": "TradingKey, on NewsBreak",
   "url": "https://www.newsbreak.com/tradingkey-331884976/5090232222814-falcon-9-to-launch-us-space-force-mission-after-christmas-as-spacex-poised-to-extend-gains-and-challenge-previous-175-high",
+  "kind": "press"
+ },
+ "forklog-grok48": {
+  "name": "ForkLog",
+  "url": "https://forklog.com/en/musk-revises-grok-4-8-plans-announces-beta-version/",
+  "kind": "press"
+ },
+ "nata-germany": {
+  "name": "Not a Tesla App",
+  "url": "https://www.notateslaapp.com/news/5237/tesla-fsd-launches-in-germany-ahead-of-eu-wide-rollout",
+  "kind": "press"
+ },
+ "evxl-japan": {
+  "name": "EVXL",
+  "url": "https://evxl.co/2026/12/26/japan-drops-steering-wheel-rule-driverless-cars-tesla-cybercab",
+  "kind": "press"
+ },
+ "bz-payload": {
+  "name": "Benzinga",
+  "url": "https://www.benzinga.com/news/space/26/12/64427957/elon-musk-says-starship-beat-every-rocket-except-falcon-in-2026-payload-race-despite-just-three-early-production-flights",
   "kind": "press"
  }
 }

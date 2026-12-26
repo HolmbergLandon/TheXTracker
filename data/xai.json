@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-23",
+ "as_of": "2026-12-26",
  "quarters": [
   {
    "q": "2025-Q2",
@@ -297,25 +297,19 @@
    "unit": "T",
    "text": "Trillions of parameters, a rough measure of a model’s size. Circles are to scale.",
    "src": [
-    "tn-grok48"
+    "forklog-grok48"
    ],
    "rows": [
     {
-     "n": 1.7,
-     "name": "Grok 4.8",
-     "note": "due this week",
-     "done": false
-    },
-    {
      "n": 1.8,
-     "name": "Grok 4.9",
-     "note": "January 2027",
+     "name": "Grok 4.8",
+     "note": "beta due soon",
      "done": false
     },
     {
      "n": 3.6,
      "name": "The next one",
-     "note": "training from Dec 24",
+     "note": "in training",
      "done": false
     }
    ]
@@ -426,15 +420,15 @@
  "next": [
   {
    "name": "Grok 4.8",
-   "when": "This week",
-   "text": "On December 17 Musk said it “releases next week”. 1.7 trillion parameters.",
-   "src": "tn-grok48"
+   "when": "Soon",
+   "text": "Now a larger model, 1.8 trillion parameters. Musk plans at least a beta shortly after Christmas.",
+   "src": "forklog-grok48"
   },
   {
    "name": "Grok 4.9",
-   "when": "January 2027",
-   "text": "Three or four weeks after December 17, Musk said.",
-   "src": "tn-grok48"
+   "when": "No new date",
+   "text": "The model first planned as 4.9 is now coming out as Grok 4.8.",
+   "src": "forklog-grok48"
   },
   {
    "name": "Grok 5",
