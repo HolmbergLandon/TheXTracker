@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-26",
+ "as_of": "2026-12-27",
  "src": "ll2",
  "boosters": [
   {
@@ -106,9 +106,9 @@
   },
   {
    "id": "B1095",
-   "flights": 9,
-   "landings": 9,
-   "last_flight": "2026-12-07"
+   "flights": 10,
+   "landings": 10,
+   "last_flight": "2026-12-26"
   },
   {
    "id": "B1096",

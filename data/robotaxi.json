@@ -9,9 +9,9 @@
     "Cybercab",
     "Model Y"
    ],
-   "note": "Some faster roads limited since the December 15 crash.",
-   "as_of": "2026-12-21",
-   "src": "rr23",
+   "note": "Round Rock and Pflugerville blocked since the December 15 crash.",
+   "as_of": "2026-12-23",
+   "src": "yahoo-roundrock",
    "lon": -97.743,
    "lat": 30.267
   },
@@ -286,6 +286,14 @@
    "unlabeled": 0,
    "total": 2862,
    "src": "dmv-tesla"
+  },
+  {
+   "date": "2026-12-27",
+   "cybercab": 2128,
+   "model_y": 734,
+   "unlabeled": 0,
+   "total": 2862,
+   "src": "dmv-tesla"
   }
  ],
  "fleet_note": "Registered with the Texas DMV, which is not the same as carrying riders.",
@@ -296,7 +304,7 @@
    "value": 2862,
    "unit": "vehicles",
    "display": "2,862",
-   "as_of": "2026-12-26",
+   "as_of": "2026-12-27",
    "src": "dmv-tesla",
    "note": null
   },
@@ -306,7 +314,7 @@
    "value": 2128,
    "unit": "vehicles",
    "display": "2,128",
-   "as_of": "2026-12-26",
+   "as_of": "2026-12-27",
    "src": "dmv-tesla",
    "note": "Worked out from the VIN prefix."
   },

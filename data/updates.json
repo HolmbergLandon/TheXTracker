@@ -1,6 +1,20 @@
 [
   {
     "date": "2026-12-26",
+    "topic": "launch",
+    "title": "Falcon 9 flies Starlink again",
+    "text": "27 satellites from California, the first Starlink-only launch in 57 days.",
+    "src": "tn-1521"
+  },
+  {
+    "date": "2026-12-26",
+    "topic": "spacex",
+    "title": "Musk promises shares to more children",
+    "text": "Two SpaceX shares for each Trump Account claimed after December 21.",
+    "src": "biggo-pledge"
+  },
+  {
+    "date": "2026-12-26",
     "topic": "tesla",
     "title": "Japan drops its steering wheel rule",
     "text": "It opens a path for cars like the Cybercab. Tesla has no date there.",

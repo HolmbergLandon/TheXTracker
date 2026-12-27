@@ -672,5 +672,20 @@
   "name": "Benzinga",
   "url": "https://www.benzinga.com/news/space/26/12/64427957/elon-musk-says-starship-beat-every-rocket-except-falcon-in-2026-payload-race-despite-just-three-early-production-flights",
   "kind": "press"
+ },
+ "tn-1521": {
+  "name": "Tesla North",
+  "url": "https://teslanorth.com/2026/12/26/spacex-falcon-9-starlink-launch-resumes-december-26/",
+  "kind": "press"
+ },
+ "biggo-pledge": {
+  "name": "BigGo Finance",
+  "url": "https://finance.biggo.com/news/c73de4e2-4727-4352-bd27-a5f153163714",
+  "kind": "press"
+ },
+ "yahoo-roundrock": {
+  "name": "Yahoo Finance",
+  "url": "https://finance.yahoo.com/markets/stocks/articles/musk-calls-cybercab-something-special-153428026.html",
+  "kind": "press"
  }
 }
