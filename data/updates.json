@@ -1,5 +1,26 @@
 [
   {
+    "date": "2026-12-27",
+    "topic": "robotaxi",
+    "title": "Cybercabs gather north of Dallas",
+    "text": "Dozens are parked in Plano. Tesla has not announced rides there.",
+    "src": "tn-plano"
+  },
+  {
+    "date": "2026-12-27",
+    "topic": "other",
+    "title": "Musk shares early Grok test scores",
+    "text": "An unreleased model ranked sixth. Google’s Gemini 4 Neon beat it by 2.6 points.",
+    "src": "tokenpost-grok"
+  },
+  {
+    "date": "2026-12-26",
+    "topic": "tesla",
+    "title": "Tesla prepares to sell power to UK homes",
+    "text": "It has until March 11 to start. No prices yet.",
+    "src": "driveca-uk"
+  },
+  {
     "date": "2026-12-26",
     "topic": "launch",
     "title": "Falcon 9 flies Starlink again",

@@ -687,5 +687,20 @@
   "name": "Yahoo Finance",
   "url": "https://finance.yahoo.com/markets/stocks/articles/musk-calls-cybercab-something-special-153428026.html",
   "kind": "press"
+ },
+ "tn-plano": {
+  "name": "Tesla North",
+  "url": "https://teslanorth.com/2026/12/27/tesla-cybercabs-plano-texas-robotaxi-dallas",
+  "kind": "press"
+ },
+ "tokenpost-grok": {
+  "name": "TokenPost",
+  "url": "https://www.tokenpost.com/news/technology/82621",
+  "kind": "press"
+ },
+ "driveca-uk": {
+  "name": "Drive Tesla",
+  "url": "https://driveteslacanada.ca/energy/tesla-uk-household-electricity-launch/",
+  "kind": "press"
  }
 }
