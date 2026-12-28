@@ -44,14 +44,16 @@ export const milesView = (): View => {
     fact: <><strong>Half of all miles</strong> came in the last {plural(halfAgo(a), 'day')}.</>, note: `Counted miles run to ${shortDay(end)} and cover cars with no safety monitor. After that, Tesla’s counter estimates the total, and Tesla corrects it from time to time.`,
     series: [{ key: 'c', name: 'Confirmed count', color: 'cab', fill: true }, { key: 'e', name: 'Tesla’s estimate', color: 'ink', dash: true }] };
 };
-// Miles per minute, day by day. Tesla publishes one total a day, so the all-day average is the change between two totals over the minutes between them.
-// Before our own readings, it is the pace that was reported on that date.
-const dayRates = (): Row[] => [...D.miles_past.paces.map(([date, d, src]: any) => ({ date, avg: d / 1440, src })),
-  ...D.robotaxi_miles.tesla_days.slice(1).map(([t, m]: any, i: number) => { const [t0, m0] = D.robotaxi_miles.tesla_days[i]; return { date: usDay(t), avg: (m - m0) / ((+new Date(t) - +new Date(t0)) / 6e4), src: D.robotaxi_miles.src }; })];
-export const minuteView = (): View => {
-  const all: Row[] = dayRates().map(r => ({ ...r, label: shortDay(r.date) })), rows = all.slice(-7);
-  return { title: 'Average miles per minute, by day', kind: 'bars', fmt: v => v == null ? 'n/a' : num(Math.round(v)), rows, tableRows: all, src: [...new Set(rows.map(r => r.src))], series: [{ key: 'avg', name: 'Miles per minute', color: 'c2' }],
-    note: `Averaged over the whole day and night, from Tesla’s own estimate. Each day runs to 11 AM Central; dates before ${shortDay(usDay(D.robotaxi_miles.tesla_days[1][0]))} show the pace reported then.` };
+// Miles per minute. The pace Tesla publishes with each daily total is its average over the last 7 days; the paces reported before our own readings are the same figure.
+// The second view is the change between one daily total and the next, which swings with the day of the week.
+export const minuteViews = (): View[] => {
+  const M = D.robotaxi_miles, base = { kind: 'bars' as const, fmt: (v: any) => v == null ? 'n/a' : num(Math.round(v)) };
+  const view = (all: Row[], v: Pick<View, 'tab' | 'title' | 'note' | 'series'>): View => { const a = all.map(r => ({ ...r, label: shortDay(r.date) })), rows = a.slice(-7); return { ...base, ...v, rows, tableRows: a, src: [...new Set(rows.map((r: Row) => r.src))] }; };
+  return [
+    view([...D.miles_past.paces.map(([date, d, src]: any) => ({ date, n: d / 1440, src })), ...M.tesla_avg.map(([t, d]: any) => ({ date: usDay(t), n: d / 1440, src: M.src }))],
+      { tab: '7-day average', title: 'Average miles per minute', series: [{ key: 'n', name: '7-day average', color: 'c2' }], note: 'Each bar averages the 7 days before it, day and night, from Tesla’s own estimate.' }),
+    view(M.tesla_days.slice(1).map(([t, m]: any, i: number) => { const [t0, m0] = M.tesla_days[i]; return { date: usDay(t), n: (m - m0) / ((+new Date(t) - +new Date(t0)) / 6e4), src: M.src }; }),
+      { tab: 'Each day', title: 'Average miles per minute', series: [{ key: 'n', name: 'Each day', color: 'c1' }], note: 'One day at a time, to 11 AM Central, from Tesla’s own estimate. Single days swing, so the 7-day average shows the trend better.' })];
 };
 export const quarterView = (tab: string, title: string, key: string, q: Row[], fmt: (v: any) => string, color: string, note?: string): View => ({ tab, title, note, kind: 'bars', fmt, series: [{ key, name: tab, color }], down: q.some(r => r[key] < 0), rows: q.map(r => ({ ...r, label: qName(r.q) })) });
 export const segmentView = (q: Row[], series: Series[], src: string[], note: string): View => ({ title: 'Revenue by segment', note, kind: 'bars', fmt: usd, src, series, rows: q.map(r => ({ ...r, label: qName(r.q) })) });

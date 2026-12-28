@@ -42,7 +42,7 @@ export const STATUS: Record<string, [string, string]> = {
 };
 
 /* Tesla's mile counter, carried forward at the current pace. It stops after 36 hours without a new reading. */
-export const pace = () => D.robotaxi_miles.pace || D.robotaxi_miles.tesla_pace;
+export const pace = () => D.robotaxi_miles.pace;
 export const milesAt = () => { const t = +new Date(D.robotaxi_miles.read_at); return Math.min(t + 36 * 36e5, Math.max(t, Date.now())); };
 export const milesNow = () => Math.floor(D.robotaxi_miles.miles + (milesAt() - +new Date(D.robotaxi_miles.read_at)) / 864e5 * pace().day);
 

@@ -8,7 +8,7 @@ import { Bar, Button, Card, type Cell, Cite, Credit, Door, type DoorOf, Facts, F
 import { Countdown, Launches, launchRow, prepLaunches, thisYear, timeNote, upcoming, useNextLaunch } from './features/launches';
 import { Starship, prepStarship } from './features/starship';
 import { PromiseDuo, Promises, bySoonest, open, prepPromises, promiseShort } from './features/promises';
-import { TOPIC, VersusCharts, milesView, minuteView, newsOf, newsRow, quarterView, segmentView } from './features/shared';
+import { TOPIC, VersusCharts, milesView, minuteViews, newsOf, newsRow, quarterView, segmentView } from './features/shared';
 import { Play } from './features/play';
 import { ScaleTile, scaleOpts } from './features/scale';
 import { Xai, prepXai } from './features/xai';
@@ -140,9 +140,9 @@ function SafetyChart() {
 function Robotaxi() {
   const r = D.robotaxi, s = D.safety_report, phone = useMedia('(max-width:759px)'), [first] = useState(phone);
   const per = (u: string): Cell => { const n = pace()[u]; return { label: `Per ${u}`, value: `+${n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : num(n)}` }; };
-  const miles = <Section title="Autonomous miles" id="miles" key="miles"><Chart id="miles" views={[milesView()]} cls="tall night" /><div className="gap"><Chart id="minute" views={[minuteView()]} /></div></Section>, where = <Coverage key="where" />;
+  const miles = <Section title="Autonomous miles" id="miles" key="miles"><Chart id="miles" views={[milesView()]} cls="tall night" /><div className="gap"><Chart id="minute" views={minuteViews()} /></div></Section>, where = <Coverage key="where" />;
   return <>
-    <PageTop title="Robotaxi" text={`Tesla’s own ride service. ${driverless().length} areas run with nobody at the wheel.`} lead={<MilesOdo />} label="miles driven autonomously" button={<Button href="#robotaxi-where">Find your city</Button>} art={<CarTop />} cap={<>Estimate from <Cite id="tesla-robotaxi" asOf={usDay(D.robotaxi_miles.read_at)} />, {D.robotaxi_miles.pace ? 'at the pace of its last full day' : 'at Tesla’s stated pace'}. {RENDER_NOTE}</>} cells={['minute', 'hour', 'day', 'week', 'month', 'year'].map(per)} />
+    <PageTop title="Robotaxi" text={`Tesla’s own ride service. ${driverless().length} areas run with nobody at the wheel.`} lead={<MilesOdo />} label="miles driven autonomously" button={<Button href="#robotaxi-where">Find your city</Button>} art={<CarTop />} cap={<>Estimate from <Cite id="tesla-robotaxi" asOf={usDay(D.robotaxi_miles.read_at)} />, at its average pace over the last 7 days. {RENDER_NOTE}</>} cells={['minute', 'hour', 'day', 'week', 'month', 'year'].map(per)} />
     {/* On a phone the city finder comes first, because that is what people open the page for. */}
     {first ? [where, miles] : [miles, where]}
     <Section title="Fleet"><FleetChart /></Section>

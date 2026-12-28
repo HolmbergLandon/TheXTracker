@@ -117,8 +117,9 @@ function checkMore() {
     if (p.state === 'missed') { if (p.done) err(w, 'missed items have no done date'); if (p.target > today) err(w, 'the target has not passed yet'); } else { past(w, p.done); if (p.done > p.target !== (p.state === 'late')) err(w, `done ${p.done} and target ${p.target} do not match "${p.state}"`); }
   });
   const M = D.robotaxi_miles, spans = ['minute', 'hour', 'day', 'week', 'month', 'year'], T = D.tesla_cities, S = D.safety_report;
-  M.miles > 0 || err('robotaxi_miles', 'miles must be above zero'); src('robotaxi_miles', M.src); past('robotaxi_miles', M.read_at?.slice(0, 10)); M.pace || M.tesla_pace || err('robotaxi_miles', 'needs pace or tesla_pace');
-  for (const k of ['pace', 'tesla_pace']) if (M[k]) spans.forEach(u => M[k][u] >= 0 || err('robotaxi_miles.' + k, `${u} is missing`));
+  M.miles > 0 || err('robotaxi_miles', 'miles must be above zero'); src('robotaxi_miles', M.src); past('robotaxi_miles', M.read_at?.slice(0, 10)); M.pace || err('robotaxi_miles', 'needs pace');
+  if (M.pace) spans.forEach(u => M.pace[u] >= 0 || err('robotaxi_miles.pace', `${u} is missing`));
+  M.tesla_avg?.length || err('robotaxi_miles.tesla_avg', 'needs at least one average'); if (M.tesla_avg?.length && Math.abs(M.pace?.day - M.tesla_avg.at(-1)[1]) > 1) err('robotaxi_miles.pace', 'must be the 7-day average, the last entry of tesla_avg');
   M.history.forEach((h, i) => { if (i && (h[0] <= M.history[i - 1][0] || h[1] < M.history[i - 1][1])) err('robotaxi_miles.history', `entry ${i} goes backwards`); });
   M.tesla_days?.length > 1 || err('robotaxi_miles.tesla_days', 'needs at least two totals'); M.tesla_days?.forEach((h, i, all) => { if (i && (h[0] <= all[i - 1][0] || h[1] < all[i - 1][1])) err('robotaxi_miles.tesla_days', `entry ${i} goes backwards`); });
   D.miles_past.paces.forEach(([d, n, id]) => { past('miles_past.paces', d); src('miles_past.paces ' + d, id); n > 0 || err('miles_past.paces', `${d} needs miles a day`); });

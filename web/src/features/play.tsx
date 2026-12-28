@@ -25,6 +25,6 @@ function SinceDay() {
 }
 function Driving() {
   const [m, set] = useUI<number>('playMiles', 13500), min = 1000, max = 40000;
-  return <article className="tile"><h3><label htmlFor="play-miles">Your driving against the fleet</label></h3><p className="set"><b>{num(m)}</b> miles a year</p><input id="play-miles" type="range" min={min} max={max} step={500} value={m} style={{ '--at': `${(m - min) / (max - min) * 100}%` } as any} onChange={e => set(+e.target.value)} /><div className="lead"><b>{spell(m / (pace().day / 86400))}</b><span>is all the robotaxi fleet needs to drive your year. Every day it does {num(Math.round(pace().day / m))} of them.</span></div><p className="note">All robotaxis together, at their pace of the last 24 hours.</p></article>;
+  return <article className="tile"><h3><label htmlFor="play-miles">Your driving against the fleet</label></h3><p className="set"><b>{num(m)}</b> miles a year</p><input id="play-miles" type="range" min={min} max={max} step={500} value={m} style={{ '--at': `${(m - min) / (max - min) * 100}%` } as any} onChange={e => set(+e.target.value)} /><div className="lead"><b>{spell(m / (pace().day / 86400))}</b><span>is all the robotaxi fleet needs to drive your year. Every day it does {num(Math.round(pace().day / m))} of them.</span></div><p className="note">All robotaxis together, at their average pace over the last 7 days.</p></article>;
 }
 export const Play = () => <div className="grid three play"><Since /><SinceDay /><Driving /></div>;

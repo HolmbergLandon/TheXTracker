@@ -43,7 +43,7 @@ const LiveMiles = () => { useNow(200); return <Odometer value={milesNow()} />; }
 function Readout({ v, a, hot, bare }: { v: View; a: Row[]; hot: number | null; bare?: boolean }) {
   const i = hot ?? lastRow(v, a), r = a[i], n = totalOf(v, r), p = i && v.kind === 'bars' && !v.flat && !v.group ? totalOf(v, a[i - 1]) : null;
   if (bare) return <p data-period="">{hot == null ? `${a[0].label.split(':')[0]} to now` : <><Period v={v} r={r} />, <b>{v.fmt(n)}</b></>}</p>;
-  let change = ''; if (p != null && n != null) change = p > 0 && n > 0 ? `, ${n >= p ? 'up' : 'down'} ${Math.abs((n - p) / p * 100).toFixed(0)}% on ${a[i - 1].label}` : `, from ${v.fmt(p)} in ${a[i - 1].label}`;
+  let change = ''; if (p != null && n != null) change = p > 0 && n > 0 ? (Math.abs(n - p) / p < .005 ? `, about the same as ${a[i - 1].label}` : `, ${n >= p ? 'up' : 'down'} ${Math.abs((n - p) / p * 100).toFixed(0)}% on ${a[i - 1].label}`) : `, from ${v.fmt(p)} in ${a[i - 1].label}`;
   return <div><b>{v.group ? r.label : v.live && hot == null ? <LiveMiles /> : v.fmt(n)}</b><p data-period="">{v.group ? '' : <><Period v={v} r={r} />{change}</>}</p></div>;
 }
 
