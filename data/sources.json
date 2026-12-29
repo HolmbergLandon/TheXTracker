@@ -718,5 +718,29 @@
   "name": "Vista Partners",
   "url": "https://vistapglobal.com/wall-street-slips-as-u-s-strike-on-cuba-and-chip-stock-weakness-cap-a-quiet-monday-daily-market-summary-for-december-28-2026-amc-ant-crox-dis-dltr-eprx-gm-hstxf-modd-mrna-nvda-ser/",
   "kind": "press"
+ },
+ "wiki-claude": {
+  "name": "Wikipedia, Claude",
+  "url": "https://en.wikipedia.org/wiki/Claude_(AI)"
+ },
+ "wiki-gemini": {
+  "name": "Wikipedia, Gemini",
+  "url": "https://en.wikipedia.org/wiki/Gemini_(language_model)"
+ },
+ "wiki-deepseek": {
+  "name": "Wikipedia, DeepSeek",
+  "url": "https://en.wikipedia.org/wiki/DeepSeek"
+ },
+ "deepseek-notes": {
+  "name": "DeepSeek release notes",
+  "url": "https://api-docs.deepseek.com/updates"
+ },
+ "claude-notes": {
+  "name": "Anthropic release notes",
+  "url": "https://platform.claude.com/docs/en/release-notes/overview"
+ },
+ "gpt-timeline": {
+  "name": "GPT release timeline",
+  "url": "https://hidekazu-konishi.com/entry/openai_gpt_model_release_timeline.html"
  }
 }

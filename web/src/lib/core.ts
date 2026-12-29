@@ -3,7 +3,7 @@ export type Row = Record<string, any>;
 export const D: Record<string, any> = {};
 export const IMG: Record<string, any> = {};
 export const HOME: Record<string, any> = {};
-const FILES = ['meta', 'sources', 'updates', 'stocks', 'tesla', 'spacex', 'robotaxi', 'launches', 'filings', 'companies', 'starship_fleet', 'falcon_fleet', 'launch_sites', 'spacex_sites', 'launch_history', 'launch_years', 'robotaxi_coverage', 'coverage_history', 'robotaxi_miles', 'miles_past', 'scale', 'xai', 'ai_rank', 'optimus', 'safety_report', 'tesla_cities', 'promises'];
+const FILES = ['meta', 'sources', 'updates', 'stocks', 'tesla', 'spacex', 'robotaxi', 'launches', 'filings', 'companies', 'starship_fleet', 'falcon_fleet', 'launch_sites', 'spacex_sites', 'launch_history', 'launch_years', 'robotaxi_coverage', 'coverage_history', 'robotaxi_miles', 'miles_past', 'scale', 'xai', 'ai_rank', 'ai_models', 'optimus', 'safety_report', 'tesla_cities', 'promises'];
 const get = async (p: string) => { const r = await fetch(p, { cache: 'no-cache' }); if (!r.ok) throw new Error(p); return r.json(); };
 export const load = () => Promise.all([get('img/photos.json').then(p => Object.assign(IMG, p)), get('img/home.json').then(p => Object.assign(HOME, p)), ...FILES.map(async f => { D[f] = await get(`data/${f}.json`); })]);
 

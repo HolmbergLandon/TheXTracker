@@ -5,6 +5,7 @@ import { ui, useNow, useSeen, useUI } from '../lib/store';
 import { Chart, type View } from '../ui/Chart';
 import { Cite, Figure, Foot, From, PageTop, Rows, Section, Seg, Srcs, Stats, Status, Tile, TileHead, useFirst, useSeg, type Opt } from '../ui/kit';
 import { Rank } from './rank';
+import { Timeline } from './timeline';
 
 const viewFile = (v: Row, n: number) => `img/sat/${v.id}-${n}.webp`;
 // One colour for each company on this page.
@@ -83,6 +84,7 @@ export function Xai() {
     <Section title="Colossus 2, chip by chip" id="growth"><Growth /></Section>
     <Section title="Colossus" id="colossus"><Tile><div className="lead"><b><Figure>{fmtK(all)}</Figure></b><span>Nvidia chips in the plan, across {x.colossus.length} sites around Memphis.</span></div><div className="halls">{x.colossus.map((c: Row) => <div key={c.name}><p><b>{c.name}</b><span>{c.where}</span></p><i><s className={c.status === 'active' ? '' : 'soon'} style={{ width: `${c.gpus / top * 100}%` }} /></i><b className="n">{fmtK(c.gpus)}</b><Status s={c.status} />{c.text ? <small>{c.text}</small> : null}</div>)}</div><Foot>Counts are what SpaceX and Musk have said, not what is switched on. Sources: <Srcs ids={x.colossus.map((c: Row) => c.src)} />.</Foot></Tile></Section>
     <Rank />
+    <Timeline />
     <Section title="Grok" id="grok"><div className="grid eight"><Tile><Models /></Tile><Tile cls="list"><TileHead title="Next" /><Rows of={x.next.map((n: Row) => ({ when: [n.when, ''], title: n.name, line: n.text, meta: <Cite id={n.src} /> }))} /></Tile></div><div className="gap"><Stats cells={x.users.map((u: Row) => ({ label: u.label, value: u.value + u.unit, note: u.note }))} src={<From of={x.users} />} /></div></Section>
     <Section title="Against the rest" id="race-both"><div className="grid two"><Duel id="race" title="Largest AI data centers" views={siteViews(x.sites)} /><Duel id="versus" title="Price and users" views={rivalViews(x.rivals)} /></div></Section>
     <Section title="Terafab" id="terafab" note="A chip factory by SpaceX and Tesla, for robots, cars and computers in orbit."><Size /><div className="gap"><Stats cells={t.facts} src={<>Sources: <Srcs ids={t.src} />.</>} /></div><Path steps={t.steps} /></Section>

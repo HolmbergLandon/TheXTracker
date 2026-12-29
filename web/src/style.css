@@ -454,3 +454,7 @@ input[type=range]{appearance:none;-webkit-appearance:none;width:100%;min-height:
 /* The city tour: whose turn it is, and a way to skip ahead. */
 .turn{display:flex;align-items:center;gap:14px}.turn .btn{min-height:44px}
 @media(max-width:759px){.growth:has(.turn) p{flex-basis:100%;min-height:42px}.growth .turn{flex:1;justify-content:space-between}.growth:has(.turn) .ages{flex-basis:100%}}
+/* Every AI release: one mark for each model, by date and score. */
+[data-fig=models] .plot{height:520px}[data-fig=models] .read{min-height:76px}[data-fig=models] .read strong{color:var(--ink);font-weight:600}[data-fig=models] .legend .labmark{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px}
+.model{fill:var(--c);stroke:var(--tile);stroke-width:1.5}.model.open{fill:var(--tile);stroke:var(--c);stroke-width:2}.model.far{opacity:.22}.best{fill:none;stroke-width:2;opacity:.55}
+@media(max-width:759px){[data-fig=models] .plot{height:420px}[data-fig=models] .seg button{padding-inline:10px}}

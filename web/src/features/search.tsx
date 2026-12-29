@@ -13,7 +13,7 @@ let index: Entry[], vocabulary: Map<string, number>;
 const tidy = (s: any) => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim().replace(/\bft\b/g, 'fort').replace(/\btwitter\b/g, 'x');
 const tight = (s: any) => tidy(s).replace(/ /g, '');
 const ABOUT: Record<string, [string, string, string[]]> = {
-  xai: ['Grok, Colossus, Terafab and the numbers', 'ai artificial intelligence chips data center gpu memphis cursor chip factory fab super intelligence benchmark ranking smartest score', ['xai', 'grok', 'terafab', 'colossus', 'spacexsi', 'spacexai', 'grok 5']],
+  xai: ['Grok, Colossus, Terafab and the numbers', 'ai artificial intelligence chips data center gpu memphis cursor chip factory fab super intelligence benchmark ranking smartest score model releases timeline claude anthropic openai gpt chatgpt google gemini deepseek', ['xai', 'grok', 'terafab', 'colossus', 'spacexsi', 'spacexai', 'grok 5']],
   tesla: ['Deliveries, revenue, profit, energy', 'earnings results sales income', ['tesla', 'tesla earnings', 'earnings', 'deliveries']],
   optimus: ['Tesla’s humanoid robot: versions, factories, price', 'robot robots humanoid tesla bot android hand academy', ['optimus', 'robot', 'tesla bot', 'humanoid']],
   robotaxi: ['Coverage map, fleet, miles, safety', 'cybercab crash crashes cities cars', ['robotaxi', 'robotaxis', 'cybercab', 'map', 'coverage', 'self driving']],

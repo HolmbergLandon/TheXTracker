@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 const dir = new URL('../data/', import.meta.url), bad = [], D = {};
 const err = (w, m) => bad.push(`${w}: ${m}`);
-for (const f of ['meta', 'sources', 'updates', 'stocks', 'tesla', 'spacex', 'robotaxi', 'launches', 'filings', 'companies', 'starship_fleet', 'falcon_fleet', 'launch_sites', 'spacex_sites', 'launch_history', 'launch_years', 'robotaxi_coverage', 'coverage_history', 'robotaxi_miles', 'miles_past', 'scale', 'xai', 'ai_rank', 'optimus', 'safety_report', 'tesla_cities', 'promises', '../img/photos.json']) {
+for (const f of ['meta', 'sources', 'updates', 'stocks', 'tesla', 'spacex', 'robotaxi', 'launches', 'filings', 'companies', 'starship_fleet', 'falcon_fleet', 'launch_sites', 'spacex_sites', 'launch_history', 'launch_years', 'robotaxi_coverage', 'coverage_history', 'robotaxi_miles', 'miles_past', 'scale', 'xai', 'ai_rank', 'ai_models', 'optimus', 'safety_report', 'tesla_cities', 'promises', '../img/photos.json']) {
   try { D[f.replace(/^.*\/|\.\w+$/g, '')] = JSON.parse(readFileSync(new URL(/\.\w+$/.test(f) ? f : f + '.json', dir), 'utf8')); } catch (e) { err(f, e.message); }
 }
 if (!bad.length) {
@@ -71,6 +71,10 @@ function checkMore() {
   K.models.forEach((m, i) => { const w = 'ai_rank ' + m.name; past(w, m.date); if (!m.who || !m.name) err(w, 'needs who and name'); if (!(m.score > 100 && m.score < 300)) err(w, 'score looks wrong'); if (i && m.date < K.models[i - 1].date) err(w, 'dates are out of order'); });
   if (new Set(K.models.map(m => m.who + m.name + m.date)).size !== K.models.length) err('ai_rank', 'the same model is listed twice');
   for (const w of ['SpaceX', 'OpenAI', 'Anthropic', 'Google']) if (!K.models.some(m => m.who === w)) err('ai_rank', `${w} is missing`);
+  const AM = D.ai_models, LABS = ['SpaceX', 'OpenAI', 'Anthropic', 'Google', 'DeepSeek']; past('ai_models', AM.as_of); past('ai_models.checked', AM.checked); src('ai_models', AM.src);
+  AM.models.forEach((m, i) => { const w = 'ai_models ' + m.name; past(w, m.date); LABS.includes(m.who) || err(w, 'unknown company'); m.name?.trim() || err(w, 'needs a name'); if (m.score !== null && !(m.score >= 100 && m.score < 300)) err(w, 'score must be null or a number from 100 to 300'); if (m.score === null || m.src) src(w, m.src); if (i && m.date < AM.models[i - 1].date) err(w, 'dates are out of order'); });
+  uniq('ai_models', AM.models.map(m => m.name)); LABS.forEach(w => AM.models.some(m => m.who === w) || err('ai_models', `${w} is missing`));
+  K.models.forEach(m => { if (LABS.includes(m.who) && !AM.models.some(z => z.who === m.who && z.score === m.score)) err('ai_models', `${m.name} (${m.score}) is in ai_rank.json but not here`); });
   const A = D.xai; past('xai', A.as_of);
   A.quarters.forEach(q => { ['compute_gw', 'capex_m', 'operating_m'].forEach(k => q[k] === null || Number.isFinite(q[k]) || err('xai ' + q.q, `${k} must be a number or null`)); src('xai ' + q.q, q.src); });
   [...A.users, ...A.customers].forEach(x => { past('xai ' + (x.label || x.name), x.as_of); src('xai', x.src); });
