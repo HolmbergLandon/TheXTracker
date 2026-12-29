@@ -1,13 +1,13 @@
 {
- "as_of": "2026-12-27",
+ "as_of": "2026-12-28",
  "src": "epoch-eci",
  "tests": 50,
  "arena": {
-  "as_of": "2026-12-22",
+  "as_of": "2026-12-23",
   "src": "arena-data",
   "name": "Grok 4.7",
-  "place": 41,
-  "of": 80,
+  "place": 44,
+  "of": 81,
   "leader": "Claude Fable 5.2"
  },
  "models": [

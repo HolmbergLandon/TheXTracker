@@ -419,7 +419,8 @@
  },
  "tn-grok48": {
   "name": "Tesla North",
-  "url": "https://teslanorth.com/2026/12/17/musk-grok-4-8-grok-4-9-release-timeline/"
+  "url": "https://teslanorth.com/2026/12/28/musk-grok-4-8-beta-limited-spacex-tesla-partners/",
+  "kind": "press"
  },
  "tn-lease": {
   "name": "Tesla North",
@@ -701,6 +702,21 @@
  "driveca-uk": {
   "name": "Drive Tesla",
   "url": "https://driveteslacanada.ca/energy/tesla-uk-household-electricity-launch/",
+  "kind": "press"
+ },
+ "whtc-doors": {
+  "name": "Reuters via WHTC",
+  "url": "https://whtc.com/2026/12/29/us-regulator-expands-tesla-door-handle-probe-to-3-7-million-vehicles/",
+  "kind": "press"
+ },
+ "tn-chicago": {
+  "name": "Tesla North",
+  "url": "https://teslanorth.com/2026/12/28/tesla-cybercab-chicago-lot-illinois-autonomous-vehicle-bill",
+  "kind": "press"
+ },
+ "vistap-1228": {
+  "name": "Vista Partners",
+  "url": "https://vistapglobal.com/wall-street-slips-as-u-s-strike-on-cuba-and-chip-stock-weakness-cap-a-quiet-monday-daily-market-summary-for-december-28-2026-amc-ant-crox-dis-dltr-eprx-gm-hstxf-modd-mrna-nvda-ser/",
   "kind": "press"
  }
 }

@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-26",
+ "as_of": "2026-12-29",
  "quarters": [
   {
    "q": "2025-Q2",
@@ -98,7 +98,7 @@
   ]
  },
  "sites": {
-  "as_of": "2026-12-22",
+  "as_of": "2026-12-28",
   "src": "epoch-rank",
   "rows": [
    {
@@ -420,9 +420,9 @@
  "next": [
   {
    "name": "Grok 4.8",
-   "when": "Soon",
-   "text": "Now a larger model, 1.8 trillion parameters. Musk plans at least a beta shortly after Christmas.",
-   "src": "forklog-grok48"
+   "when": "In private testing",
+   "text": "Only SpaceX, Tesla and trusted partners have the beta. Musk gave no public date.",
+   "src": "tn-grok48"
   },
   {
    "name": "Grok 4.9",

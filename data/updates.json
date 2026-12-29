@@ -1,5 +1,26 @@
 [
   {
+    "date": "2026-12-28",
+    "topic": "tesla",
+    "title": "US widens Tesla door handle probe",
+    "text": "About 3.7 million cars. 29 of 34 complaints say people were trapped inside.",
+    "src": "whtc-doors"
+  },
+  {
+    "date": "2026-12-28",
+    "topic": "other",
+    "title": "Grok 4.8 beta stays in-house",
+    "text": "Musk says only SpaceX, Tesla and trusted partners are testing it. No public date.",
+    "src": "tn-grok48"
+  },
+  {
+    "date": "2026-12-28",
+    "topic": "robotaxi",
+    "title": "Cybercabs parked in Chicago",
+    "text": "A video shows at least 15. Illinois has not passed a driverless car law.",
+    "src": "tn-chicago"
+  },
+  {
     "date": "2026-12-27",
     "topic": "robotaxi",
     "title": "Cybercabs gather north of Dallas",

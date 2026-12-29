@@ -234,7 +234,7 @@
    "src": "spacebytes"
   }
  ],
- "as_of": "2026-12-28",
+ "as_of": "2026-12-29",
  "counts": {
   "year": 2026,
   "falcon_9": 133,
@@ -242,7 +242,7 @@
   "starship": 5,
   "total": 141,
   "failures": 0,
-  "as_of": "2026-12-28",
+  "as_of": "2026-12-29",
   "src": "ll2"
  }
 }

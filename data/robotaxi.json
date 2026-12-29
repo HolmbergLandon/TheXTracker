@@ -302,6 +302,14 @@
    "unlabeled": 0,
    "total": 2862,
    "src": "dmv-tesla"
+  },
+  {
+   "date": "2026-12-29",
+   "cybercab": 2128,
+   "model_y": 734,
+   "unlabeled": 0,
+   "total": 2862,
+   "src": "dmv-tesla"
   }
  ],
  "fleet_note": "Registered with the Texas DMV, which is not the same as carrying riders.",
@@ -312,7 +320,7 @@
    "value": 2862,
    "unit": "vehicles",
    "display": "2,862",
-   "as_of": "2026-12-28",
+   "as_of": "2026-12-29",
    "src": "dmv-tesla",
    "note": null
   },
@@ -322,7 +330,7 @@
    "value": 2128,
    "unit": "vehicles",
    "display": "2,128",
-   "as_of": "2026-12-28",
+   "as_of": "2026-12-29",
    "src": "dmv-tesla",
    "note": "Worked out from the VIN prefix."
   },
