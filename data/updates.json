@@ -1,5 +1,33 @@
 [
   {
+    "date": "2026-12-30",
+    "topic": "tesla",
+    "title": "Tesla Shanghai builds 1 million in a year",
+    "text": "The plant’s first year at that level, Tesla says.",
+    "src": "cnev-shanghai"
+  },
+  {
+    "date": "2026-12-29",
+    "topic": "robotaxi",
+    "title": "Robotaxi counter passes 20 million miles",
+    "text": "It is Tesla’s estimate, not a measured count.",
+    "src": "tn-20m"
+  },
+  {
+    "date": "2026-12-29",
+    "topic": "spacex",
+    "title": "Weather delays a Space Force launch",
+    "text": "USSF-494 is now set for Sunday, January 3. Starlink 15-19 has no new day yet.",
+    "src": "ll2"
+  },
+  {
+    "date": "2026-12-28",
+    "topic": "spacex",
+    "title": "SpaceX plans a satellite network at the Moon",
+    "text": "605 satellites called Lunarlink. The FCC has not approved it.",
+    "src": "qz-lunarlink"
+  },
+  {
     "date": "2026-12-28",
     "topic": "tesla",
     "title": "US widens Tesla door handle probe",

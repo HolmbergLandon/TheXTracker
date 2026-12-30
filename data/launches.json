@@ -4,23 +4,34 @@
    "id": "ussf-494",
    "mission": "USSF-494",
    "vehicle": "Falcon 9",
-   "net": "2026-12-30T01:20:00Z",
+   "net": "2027-01-04T00:11:00Z",
    "precision": "time",
    "site": "Vandenberg, California",
    "status": "go",
    "note": "Classified U.S. Space Force mission.",
-   "src": "rl"
+   "src": "ll2"
+  },
+  {
+   "id": "nrol-159",
+   "mission": "NROL-159",
+   "vehicle": "Falcon 9",
+   "net": "2027-01-12T18:20:00Z",
+   "precision": "time",
+   "site": "Vandenberg, California",
+   "status": "go",
+   "note": "Satellites for the National Reconnaissance Office.",
+   "src": "ll2"
   },
   {
    "id": "starlink-15-19",
    "mission": "Starlink 15-19",
    "vehicle": "Falcon 9",
-   "net": "2027-01-02T17:38:00Z",
-   "precision": "time",
+   "net": "2027-01-01T00:00:00Z",
+   "precision": "month",
    "site": "Vandenberg, California",
-   "status": "go",
+   "status": "tbd",
    "note": "27 Starlink satellites.",
-   "src": "rl"
+   "src": "ll2"
   },
   {
    "id": "nrol-195",
@@ -45,17 +56,6 @@
    "src": "rl"
   },
   {
-   "id": "griffin-1",
-   "mission": "Griffin Mission One",
-   "vehicle": "Falcon Heavy",
-   "net": "2027-01-01T00:00:00Z",
-   "precision": "month",
-   "site": "Kennedy Space Center, Florida",
-   "status": "tbd",
-   "note": "Astrobotic lunar lander carrying the FLIP rover.",
-   "src": "rl"
-  },
-  {
    "id": "ax-5",
    "mission": "Axiom Mission 5",
    "vehicle": "Falcon 9",
@@ -75,6 +75,28 @@
    "site": "Cape Canaveral, Florida",
    "status": "tbd",
    "note": "Amazon broadband satellites.",
+   "src": "rl"
+  },
+  {
+   "id": "leo-lf-06",
+   "mission": "Amazon Leo LF-06",
+   "vehicle": "Falcon 9",
+   "net": "2027-01-01T00:00:00Z",
+   "precision": "month",
+   "site": "Cape Canaveral, Florida",
+   "status": "tbd",
+   "note": "Amazon broadband satellites.",
+   "src": "ll2"
+  },
+  {
+   "id": "griffin-1",
+   "mission": "Griffin Mission One",
+   "vehicle": "Falcon Heavy",
+   "net": "2027-02-01T00:00:00Z",
+   "precision": "month",
+   "site": "Kennedy Space Center, Florida",
+   "status": "tbd",
+   "note": "Astrobotic lunar lander carrying the FLIP rover.",
    "src": "rl"
   },
   {
@@ -234,7 +256,7 @@
    "src": "spacebytes"
   }
  ],
- "as_of": "2026-12-29",
+ "as_of": "2026-12-30",
  "counts": {
   "year": 2026,
   "falcon_9": 133,
@@ -242,7 +264,7 @@
   "starship": 5,
   "total": 141,
   "failures": 0,
-  "as_of": "2026-12-29",
+  "as_of": "2026-12-30",
   "src": "ll2"
  }
 }

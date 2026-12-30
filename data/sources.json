@@ -742,5 +742,25 @@
  "gpt-timeline": {
   "name": "GPT release timeline",
   "url": "https://hidekazu-konishi.com/entry/openai_gpt_model_release_timeline.html"
+ },
+ "qz-lunarlink": {
+  "name": "Quartz",
+  "url": "https://qz.com/spacex-fcc-lunarlink-moon-satellite-network-122926",
+  "kind": "press"
+ },
+ "cnev-shanghai": {
+  "name": "CnEVPost",
+  "url": "https://cnevpost.com/2026/12/30/tesla-giga-shanghai-rolls-off-1-millionth-vehicle-2026/",
+  "kind": "press"
+ },
+ "tn-20m": {
+  "name": "Tesla North",
+  "url": "https://teslanorth.com/2026/12/30/tesla-robotaxi-counter-20-million-estimated-miles",
+  "kind": "press"
+ },
+ "twsr-1229": {
+  "name": "The Wall Street Republic",
+  "url": "https://thewallstreetrepublic.substack.com/p/google-discloses-a-holiday-hacker",
+  "kind": "press"
  }
 }
