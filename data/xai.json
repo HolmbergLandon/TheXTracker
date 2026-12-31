@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-29",
+ "as_of": "2026-12-31",
  "quarters": [
   {
    "q": "2025-Q2",
@@ -419,22 +419,22 @@
  ],
  "next": [
   {
+   "name": "Grok 5",
+   "when": "In private beta",
+   "text": "Musk opened it to a small group on December 30. He gave no public date.",
+   "src": "bn-grok5"
+  },
+  {
    "name": "Grok 4.8",
    "when": "In private testing",
-   "text": "Only SpaceX, Tesla and trusted partners have the beta. Musk gave no public date.",
-   "src": "tn-grok48"
+   "text": "May be the model Musk now calls Grok 5. He has not confirmed that.",
+   "src": "bn-grok5"
   },
   {
    "name": "Grok 4.9",
    "when": "No new date",
    "text": "The model first planned as 4.9 is now coming out as Grok 4.8.",
    "src": "forklog-grok48"
-  },
-  {
-   "name": "Grok 5",
-   "when": "No date",
-   "text": "First promised for the end of 2025. On August 4 Musk said before the end of 2026.",
-   "src": "grokmag-5"
   }
  ],
  "colossus": [

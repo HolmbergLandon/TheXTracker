@@ -2,6 +2,14 @@
  {
   "company": "SpaceX",
   "form": "4",
+  "filed": "2026-12-30",
+  "title": "Elon Musk gives away 4.1 million shares",
+  "summary": "A gift on December 29 toward Trump Accounts for children. His trust still holds about 828 million Class A shares.",
+  "url": "https://www.sec.gov/Archives/edgar/data/1181412/000110465926141783/xslF345X06/tm2632913-1_4seq1.xml"
+ },
+ {
+  "company": "SpaceX",
+  "form": "4",
   "filed": "2026-12-23",
   "title": "Gwynne Shotwell sells shares",
   "summary": "SpaceX’s president sold 123,970 shares on December 21, all from stock options, and gave 652,598 to charity.",

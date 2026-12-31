@@ -762,5 +762,30 @@
   "name": "The Wall Street Republic",
   "url": "https://thewallstreetrepublic.substack.com/p/google-discloses-a-holiday-hacker",
   "kind": "press"
+ },
+ "bn-grok5": {
+  "name": "Basenor",
+  "url": "https://www.basenor.com/blogs/news/musk-opens-grok-5-beta-to-select-users-after-tesla-spacex-benchmarks",
+  "kind": "press"
+ },
+ "yf-claude": {
+  "name": "Yahoo Finance",
+  "url": "https://finance.yahoo.com/technology/article/musk-reveals-long-term-tesla-deal-with-anthropic-after-report-spacex-secretly-used-its-ai-to-train-grok-185059921.html",
+  "kind": "press"
+ },
+ "electrek-limits": {
+  "name": "Electrek",
+  "url": "https://electrek.co/2026/12/30/tesla-cybercab-mkbhd-no-highways-28-degrees",
+  "kind": "press"
+ },
+ "tn-14m": {
+  "name": "Tesla North",
+  "url": "https://teslanorth.com/2026/12/31/musk-spacex-shares-trump-accounts-4-11-million-sec-filing",
+  "kind": "press"
+ },
+ "vistap-1230": {
+  "name": "Vista Partners",
+  "url": "https://vistapglobal.com/stocks-slide-as-fed-minutes-point-to-more-2027-rate-hikes-while-cybersecurity-shares-surge-ant-bug-crwd-eprx-hstxf-modd-nvda-okta-panw-spcx-tsla-vix-zs/",
+  "kind": "press"
  }
 }

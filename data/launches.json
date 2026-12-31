@@ -1,14 +1,36 @@
 {
  "upcoming": [
   {
+   "id": "leo-lf-05",
+   "mission": "Amazon Leo LF-05",
+   "vehicle": "Falcon 9",
+   "net": "2027-01-07T23:49:00Z",
+   "precision": "time",
+   "site": "Cape Canaveral, Florida",
+   "status": "tbc",
+   "note": "Amazon broadband satellites.",
+   "src": "ll2"
+  },
+  {
    "id": "ussf-494",
    "mission": "USSF-494",
    "vehicle": "Falcon 9",
-   "net": "2027-01-04T00:11:00Z",
+   "net": "2027-01-08T23:02:00Z",
    "precision": "time",
    "site": "Vandenberg, California",
    "status": "go",
    "note": "Classified U.S. Space Force mission.",
+   "src": "ll2"
+  },
+  {
+   "id": "ussf-r10",
+   "mission": "USSF R-10",
+   "vehicle": "Falcon 9",
+   "net": "2027-01-10T02:45:00Z",
+   "precision": "time",
+   "site": "Vandenberg, California",
+   "status": "tbc",
+   "note": "Classified U.S. Space Force mission. Final name to come.",
    "src": "ll2"
   },
   {
@@ -64,17 +86,6 @@
    "site": "Cape Canaveral, Florida",
    "status": "tbd",
    "note": "Crew Dragon to the space station, four crew.",
-   "src": "rl"
-  },
-  {
-   "id": "leo-lf-05",
-   "mission": "Amazon Leo LF-05",
-   "vehicle": "Falcon 9",
-   "net": "2027-01-01T00:00:00Z",
-   "precision": "month",
-   "site": "Cape Canaveral, Florida",
-   "status": "tbd",
-   "note": "Amazon broadband satellites.",
    "src": "rl"
   },
   {
@@ -256,7 +267,7 @@
    "src": "spacebytes"
   }
  ],
- "as_of": "2026-12-30",
+ "as_of": "2026-12-31",
  "counts": {
   "year": 2026,
   "falcon_9": 133,
@@ -264,7 +275,7 @@
   "starship": 5,
   "total": 141,
   "failures": 0,
-  "as_of": "2026-12-30",
+  "as_of": "2026-12-31",
   "src": "ll2"
  }
 }

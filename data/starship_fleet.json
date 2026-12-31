@@ -47,9 +47,9 @@
    "id": "S40",
    "kind": "ship",
    "stage": "recovered",
-   "note": "Splashed down on Flight 13, then recovered for study.",
+   "note": "Splashed down on Flight 13 and was recovered. Now being taken apart.",
    "location": "Gigabay, Starbase",
-   "as_of": "2026-12-16",
+   "as_of": "2026-12-29",
    "flights": 1,
    "src": "starshipdesk",
    "url": "https://starshipdesk.com/v/S40/",
@@ -106,10 +106,10 @@
   {
    "id": "B25",
    "kind": "booster",
-   "stage": "stacked",
-   "note": "Moved to the test site on December 23. No tests recorded yet.",
+   "stage": "testing",
+   "note": "First cryogenic test on December 30. No static fire yet.",
    "location": "Massey’s test site, Starbase",
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-30",
    "flights": 0,
    "src": "starshipdesk",
    "url": "https://starshipdesk.com/v/B25/",
@@ -119,9 +119,9 @@
    "id": "S47",
    "kind": "ship",
    "stage": "building",
-   "note": "Sections being joined.",
+   "note": "Sections being joined. One moved into Mega Bay 1 on December 30.",
    "location": "Mega Bay 2, Starbase",
-   "as_of": "2026-12-20",
+   "as_of": "2026-12-30",
    "flights": 0,
    "src": "starshipdesk",
    "url": "https://starshipdesk.com/v/S47/",
@@ -142,9 +142,9 @@
    "id": "S48",
    "kind": "ship",
    "stage": "building",
-   "note": "Parts seen. Last sighting is old.",
+   "note": "Nose and payload section seen on December 24.",
    "location": "Starfactory, Starbase",
-   "as_of": "2026-04-11",
+   "as_of": "2026-12-24",
    "flights": 0,
    "src": "starshipdesk",
    "url": "https://starshipdesk.com/v/S48/"
@@ -192,6 +192,17 @@
    "flights": 0,
    "src": "starshipdesk",
    "url": "https://starshipdesk.com/v/S52/"
+  },
+  {
+   "id": "S53",
+   "kind": "ship",
+   "stage": "building",
+   "note": "Nose section seen in December.",
+   "location": "Starfactory, Starbase",
+   "as_of": "2026-12-29",
+   "flights": 0,
+   "src": "starshipdesk",
+   "url": "https://starshipdesk.com/v/S53/"
   },
   {
    "id": "B22",
@@ -242,5 +253,5 @@
    "post_url": "https://x.com/SpaceX/status/2030476026157961717"
   }
  ],
- "as_of": "2026-12-29"
+ "as_of": "2026-12-31"
 }

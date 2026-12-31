@@ -1,6 +1,41 @@
 [
   {
     "date": "2026-12-30",
+    "topic": "other",
+    "title": "Grok 5 beta opens to a few testers",
+    "text": "Musk says it leads on some Tesla and SpaceX tests. No outside check, no public date.",
+    "src": "bn-grok5"
+  },
+  {
+    "date": "2026-12-30",
+    "topic": "other",
+    "title": "SpaceX and Anthropic clash over Claude",
+    "text": "NYT says Claude helped train Grok. Musk disputes the report and says it is settled.",
+    "src": "yf-claude"
+  },
+  {
+    "date": "2026-12-30",
+    "topic": "robotaxi",
+    "title": "Cybercab limits described by an owner",
+    "text": "No highways, 50 mph at most, no heavy rain and nothing below 28°F.",
+    "src": "electrek-limits"
+  },
+  {
+    "date": "2026-12-30",
+    "topic": "spacex",
+    "title": "Musk gives away more SpaceX shares",
+    "text": "4.1 million for children’s Trump Accounts, about 14 million in December.",
+    "src": "tn-14m"
+  },
+  {
+    "date": "2026-12-30",
+    "topic": "spacex",
+    "title": "Booster 25 starts its cold tests",
+    "text": "It was seen frosted over at the Massey’s test site near Starbase.",
+    "src": "starshipdesk"
+  },
+  {
+    "date": "2026-12-30",
     "topic": "tesla",
     "title": "Tesla Shanghai builds 1 million in a year",
     "text": "The plant’s first year at that level, Tesla says.",
@@ -17,7 +52,7 @@
     "date": "2026-12-29",
     "topic": "spacex",
     "title": "Weather delays a Space Force launch",
-    "text": "USSF-494 is now set for Sunday, January 3. Starlink 15-19 has no new day yet.",
+    "text": "USSF-494 is now set for Friday, January 8. Starlink 15-19 has no new day yet.",
     "src": "ll2"
   },
   {
