@@ -787,5 +787,30 @@
   "name": "Vista Partners",
   "url": "https://vistapglobal.com/stocks-slide-as-fed-minutes-point-to-more-2027-rate-hikes-while-cybersecurity-shares-surge-ant-bug-crwd-eprx-hstxf-modd-nvda-okta-panw-spcx-tsla-vix-zs/",
   "kind": "press"
+ },
+ "yf-optimus3": {
+  "name": "Yahoo Finance",
+  "url": "https://finance.yahoo.com/technology/article/tesla-debuts-optimus-v3-in-action-190518232.html",
+  "kind": "press"
+ },
+ "grok5-post": {
+  "name": "SpaceX AI",
+  "url": "https://x.ai/news/grok-5",
+  "kind": "primary"
+ },
+ "tnw-grok5": {
+  "name": "The Next Web",
+  "url": "https://thenextweb.com/news/grok-5-beta-spacex-fourth-artificial-analysis-claude-gpt",
+  "kind": "press"
+ },
+ "teslant-2026": {
+  "name": "TeslAnt",
+  "url": "https://teslant.com/en/news/tesla-shares-2026-down-13-percent-first-losing-year-since-2022-vw-bmw-byd-over-30-percent-2026-12",
+  "kind": "press"
+ },
+ "vistap-1231": {
+  "name": "Vista Partners",
+  "url": "https://vistapglobal.com/wall-street-ends-2026-with-a-four-day-slide-as-oil-copper-soar-and-the-10-year-yield-rises-above-5-again-december-31-2026-ant-eprx-fcx-googl-hbm-hstxf-modd-panw-pltr-ser-spcx-wm/",
+  "kind": "press"
  }
 }

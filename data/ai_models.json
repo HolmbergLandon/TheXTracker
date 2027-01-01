@@ -1,6 +1,6 @@
 {
- "as_of": "2026-12-31",
- "checked": "2026-12-31",
+ "as_of": "2027-01-01",
+ "checked": "2027-01-01",
  "src": "epoch-eci",
  "models": [
   {"who": "Anthropic", "name": "Claude 1", "score": null, "date": "2023-03-14", "src": "wiki-claude"},
@@ -160,6 +160,7 @@
   {"who": "Google", "name": "Gemini Helium", "score": 167.0, "date": "2026-12-18"},
   {"who": "Anthropic", "name": "Claude Sonnet 5.6", "score": 169.65, "date": "2026-12-21"},
   {"who": "Anthropic", "name": "Claude Opus 5.6", "score": 176.46, "date": "2026-12-21"},
-  {"who": "OpenAI", "name": "GPT-Ada", "score": 177.67, "date": "2026-12-21", "limited": true}
+  {"who": "OpenAI", "name": "GPT-Ada", "score": 177.67, "date": "2026-12-21", "limited": true},
+  {"who": "SpaceX", "name": "Grok 5", "score": null, "date": "2026-12-31", "limited": true, "src": "grok5-post"}
  ]
 }

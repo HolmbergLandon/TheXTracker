@@ -119,9 +119,9 @@
    "id": "S47",
    "kind": "ship",
    "stage": "building",
-   "note": "Sections being joined. One moved into Mega Bay 1 on December 30.",
+   "note": "Sections being joined. Its fuel tubes left the factory on December 31.",
    "location": "Mega Bay 2, Starbase",
-   "as_of": "2026-12-30",
+   "as_of": "2026-12-31",
    "flights": 0,
    "src": "starshipdesk",
    "url": "https://starshipdesk.com/v/S47/",
@@ -253,5 +253,5 @@
    "post_url": "https://x.com/SpaceX/status/2030476026157961717"
   }
  ],
- "as_of": "2026-12-31"
+ "as_of": "2027-01-01"
 }

@@ -1,5 +1,41 @@
 [
   {
+    "date": "2027-01-01",
+    "topic": "robotaxi",
+    "title": "219 more Cybercabs registered in Texas",
+    "text": "The total is now 3,081. Cybercabs make up 2,347 of them.",
+    "src": "dmv-tesla"
+  },
+  {
+    "date": "2026-12-31",
+    "topic": "tesla",
+    "title": "Tesla shows Optimus Generation 3",
+    "text": "It plays soccer and carries a couch. Tesla says nobody was steering it.",
+    "src": "yf-optimus3",
+    "post_url": "https://x.com/Tesla/status/2138675713834365309"
+  },
+  {
+    "date": "2026-12-31",
+    "topic": "other",
+    "title": "Grok 5 launches as a beta",
+    "text": "By request only. It scored 60 on an outside index, fourth place. Grok 4.7 had 34.",
+    "src": "tnw-grok5"
+  },
+  {
+    "date": "2026-12-31",
+    "topic": "spacex",
+    "title": "SpaceX ends 2026 with 141 launches",
+    "text": "All reached their goal. The year before had 170.",
+    "src": "ll2"
+  },
+  {
+    "date": "2026-12-31",
+    "topic": "tesla",
+    "title": "Tesla stock ends 2026 down 13 percent",
+    "text": "Its last close was $389.99, in its first losing year since 2022.",
+    "src": "teslant-2026"
+  },
+  {
     "date": "2026-12-30",
     "topic": "other",
     "title": "Grok 5 beta opens to a few testers",

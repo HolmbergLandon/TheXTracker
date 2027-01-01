@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-31",
+ "as_of": "2027-01-01",
  "items": [
   {
    "id": "falcon-heavy",
@@ -518,16 +518,16 @@
    "state": "open",
    "stage": "testing",
    "done": null,
-   "text": "In beta with a small group since December 30, with no public date. The first target was the end of 2025.",
+   "text": "A beta opened December 31, by request only. No date for everyone else. The first target was the end of 2025.",
    "said_src": {
     "name": "Video",
     "url": "https://www.youtube.com/watch?v=rz7B8fgY06c&t=488s"
    },
    "src": {
-    "name": "Basenor",
-    "url": "https://www.basenor.com/blogs/news/musk-opens-grok-5-beta-to-select-users-after-tesla-spacex-benchmarks"
+    "name": "The Next Web",
+    "url": "https://thenextweb.com/news/grok-5-beta-spacex-fourth-artificial-analysis-claude-gpt"
    },
-   "as_of": "2026-12-31"
+   "as_of": "2027-01-01"
   },
   {
    "id": "superintelligence",

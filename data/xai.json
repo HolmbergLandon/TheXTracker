@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-31",
+ "as_of": "2027-01-01",
  "quarters": [
   {
    "q": "2025-Q2",
@@ -297,14 +297,15 @@
    "unit": "T",
    "text": "Trillions of parameters, a rough measure of a model’s size. Circles are to scale.",
    "src": [
-    "forklog-grok48"
+    "grok5-post",
+    "tn-grok48"
    ],
    "rows": [
     {
      "n": 1.8,
-     "name": "Grok 4.8",
-     "note": "beta due soon",
-     "done": false
+     "name": "Grok 5",
+     "note": "in beta",
+     "done": true
     },
     {
      "n": 3.6,
@@ -413,28 +414,28 @@
   {
    "name": "Grok 4.7",
    "date": "2026-09-21",
-   "text": "The newest model released.",
+   "text": "The newest model open to everyone.",
    "src": "rhino-grok"
+  },
+  {
+   "name": "Grok 5",
+   "date": "2026-12-31",
+   "text": "A beta, by request only. 1.8 trillion parameters, the model Musk first called 4.8.",
+   "src": "grok5-post"
   }
  ],
  "next": [
   {
-   "name": "Grok 5",
-   "when": "In private beta",
-   "text": "Musk opened it to a small group on December 30. He gave no public date.",
-   "src": "bn-grok5"
+   "name": "Grok 5 for everyone",
+   "when": "No date",
+   "text": "Only chosen testers have it so far.",
+   "src": "tnw-grok5"
   },
   {
-   "name": "Grok 4.8",
-   "when": "In private testing",
-   "text": "May be the model Musk now calls Grok 5. He has not confirmed that.",
-   "src": "bn-grok5"
-  },
-  {
-   "name": "Grok 4.9",
-   "when": "No new date",
-   "text": "The model first planned as 4.9 is now coming out as Grok 4.8.",
-   "src": "forklog-grok48"
+   "name": "A larger model",
+   "when": "In training",
+   "text": "3.6 trillion parameters. Training began on December 24 and should take about 20 days.",
+   "src": "tn-grok48"
   }
  ],
  "colossus": [

@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-24",
+ "as_of": "2027-01-01",
  "goal": {
   "weekly": 20000,
   "src": "tsla-q3-call"
@@ -7,10 +7,10 @@
  "glance": [
   {
    "label": "Where it stands",
-   "value": "Ramping up",
-   "note": "first robots built in Fremont",
-   "src": "tsla-q3-deck",
-   "as_of": "2026-10-21"
+   "value": "Gen 3 shown",
+   "note": "first video on December 31",
+   "src": "yf-optimus3",
+   "as_of": "2026-12-31"
   },
   {
    "label": "First line",
@@ -286,15 +286,15 @@
   },
   {
    "id": "gen3",
-   "tab": "Next",
+   "tab": "2026",
    "name": "Generation 3",
-   "date": null,
+   "date": "2026-12-31",
    "look": "dark",
-   "text": "The version meant for mass production. Tesla has not shown it, and Musk has moved the date several times.",
+   "text": "First shown in a video on December 31, playing soccer, sorting groceries and carrying a couch. Tesla says nobody was steering it.",
    "facts": [
     [
-     "Shown",
-     "not yet"
+     "Steered by",
+     "nobody, Tesla says"
     ],
     [
      "Arm and hand motors",
@@ -306,8 +306,8 @@
     ]
    ],
    "src": [
-    "packetnebula-v3",
-    "tn-gen3"
+    "yf-optimus3",
+    "packetnebula-v3"
    ]
   }
  ],
@@ -369,6 +369,13 @@
    "title": "Fremont line ready",
    "text": "Installed and being tuned. Designed for 1 million a year.",
    "src": "dt-optimus-line",
+   "done": true
+  },
+  {
+   "when": "Dec 31, 2026",
+   "title": "Generation 3 shown",
+   "text": "About nine months after the first plan.",
+   "src": "yf-optimus3",
    "done": true
   },
   {
@@ -522,7 +529,7 @@
   "src": "tn-agm"
  },
  "moved": {
-  "title": "Generation 3, first showing",
+  "title": "Generation 3, shown December 31, 2026",
   "rows": [
    {
     "said": "2025-10-22",
@@ -533,16 +540,11 @@
     "said": "2026-04-22",
     "target": "Middle of 2026",
     "state": "missed"
-   },
-   {
-    "said": "2026-11-18",
-    "target": "“In a month or two”",
-    "state": "open"
    }
   ],
   "src": [
    "packetnebula-v3",
-   "tn-gen3"
+   "yf-optimus3"
   ]
  },
  "missed": [
@@ -591,6 +593,14 @@
  ],
  "videos": [
   {
+   "id": "gen3",
+   "tab": "Generation 3",
+   "title": "The first look",
+   "date": "2026-12-31",
+   "text": "Soccer, groceries and a couch. All without remote control, Tesla says.",
+   "post_url": "https://x.com/Tesla/status/2138675713834365309"
+  },
+  {
    "id": "walk",
    "tab": "Walking",
    "title": "Finding its own way",
@@ -608,6 +618,12 @@
   }
  ],
  "story": [
+  {
+   "date": "2026-12-31",
+   "title": "Generation 3 appears",
+   "text": "Tesla’s video shows it playing soccer, sorting groceries and carrying a couch.",
+   "src": "yf-optimus3"
+  },
   {
    "date": "2026-12-23",
    "title": "Germany clears a deal for factory tools",

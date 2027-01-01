@@ -1,10 +1,10 @@
 {
  "schema": 1,
- "updated": "2026-12-31T12:07:00Z",
+ "updated": "2027-01-01T12:08:00Z",
  "headline": {
-  "title": "Grok 5 beta opens to a few testers",
-  "text": "Musk says it leads on some Tesla and SpaceX tests. There is no outside check or public date yet.",
-  "src": "bn-grok5",
+  "title": "Tesla shows Optimus Generation 3",
+  "text": "The new robot plays soccer and carries a couch in its first video. Tesla says nobody was steering it.",
+  "src": "yf-optimus3",
   "theme": "general"
  },
  "notes": "Updated by the daily agent."
