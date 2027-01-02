@@ -1,10 +1,24 @@
 [
   {
+    "date": "2027-01-02",
+    "topic": "other",
+    "title": "Grok to allow building rival AI models",
+    "text": "SpaceX says it will drop a rule against it. No start date yet.",
+    "src": "biggo-grokterms"
+  },
+  {
     "date": "2027-01-01",
     "topic": "robotaxi",
     "title": "219 more Cybercabs registered in Texas",
     "text": "The total is now 3,081. Cybercabs make up 2,347 of them.",
     "src": "dmv-tesla"
+  },
+  {
+    "date": "2026-12-31",
+    "topic": "robotaxi",
+    "title": "Robotaxis block streets on New Year’s Eve",
+    "text": "Cars stopped in Austin, Fort Worth and Miami. Tesla has not said why.",
+    "src": "tnw-nye"
   },
   {
     "date": "2026-12-31",

@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "updated": "2027-01-01T12:08:00Z",
+ "updated": "2027-01-02T12:06:00Z",
  "headline": {
-  "title": "Tesla shows Optimus Generation 3",
-  "text": "The new robot plays soccer and carries a couch in its first video. Tesla says nobody was steering it.",
-  "src": "yf-optimus3",
-  "theme": "general"
+  "title": "Robotaxis block streets on New Year’s Eve",
+  "text": "Cars stopped in Austin, Fort Worth and Miami, riders say. Tesla has not said why.",
+  "src": "tnw-nye",
+  "theme": "tesla"
  },
  "notes": "Updated by the daily agent."
 }

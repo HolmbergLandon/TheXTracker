@@ -205,6 +205,28 @@
    "url": "https://starshipdesk.com/v/S53/"
   },
   {
+   "id": "S54",
+   "kind": "ship",
+   "stage": "building",
+   "note": "Parts seen in December.",
+   "location": "Starfactory, Starbase",
+   "as_of": "2026-12-29",
+   "flights": 0,
+   "src": "starshipdesk",
+   "url": "https://starshipdesk.com/v/S54/"
+  },
+  {
+   "id": "S55",
+   "kind": "ship",
+   "stage": "building",
+   "note": "Parts seen in December.",
+   "location": "Starfactory, Starbase",
+   "as_of": "2026-12-29",
+   "flights": 0,
+   "src": "starshipdesk",
+   "url": "https://starshipdesk.com/v/S55/"
+  },
+  {
    "id": "B22",
    "kind": "booster",
    "stage": "expended",
@@ -253,5 +275,5 @@
    "post_url": "https://x.com/SpaceX/status/2030476026157961717"
   }
  ],
- "as_of": "2027-01-01"
+ "as_of": "2027-01-02"
 }

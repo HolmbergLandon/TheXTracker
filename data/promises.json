@@ -1,5 +1,5 @@
 {
- "as_of": "2027-01-01",
+ "as_of": "2027-01-02",
  "items": [
   {
    "id": "falcon-heavy",
@@ -471,19 +471,19 @@
    "said": "2026-04-22",
    "target": "2026-12-31",
    "target_text": "End of 2026",
-   "state": "open",
+   "state": "missed",
    "stage": "ramping",
    "done": null,
-   "text": "Running in three states so far: Texas, Florida and California, where a safety driver is on board.",
+   "text": "Three at the deadline: Texas, Florida and California, where a safety driver is on board.",
    "said_src": {
     "name": "Earnings call",
     "url": "https://stockanalysis.com/stocks/tsla/transcripts/547944-q1-2026/"
    },
    "src": {
-    "name": "AVWhere",
-    "url": "https://avwhere.com/operators/tesla/"
+    "name": "Tesla North",
+    "url": "https://teslanorth.com/2027/01/01/tesla-robotaxi-fleet-texas-3000-cybercabs"
    },
-   "as_of": "2026-12-23"
+   "as_of": "2027-01-02"
   },
   {
    "id": "blindsight",

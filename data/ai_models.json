@@ -1,6 +1,6 @@
 {
- "as_of": "2027-01-01",
- "checked": "2027-01-01",
+ "as_of": "2027-01-02",
+ "checked": "2027-01-02",
  "src": "epoch-eci",
  "models": [
   {"who": "Anthropic", "name": "Claude 1", "score": null, "date": "2023-03-14", "src": "wiki-claude"},

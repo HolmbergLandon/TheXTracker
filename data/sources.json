@@ -812,5 +812,15 @@
   "name": "Vista Partners",
   "url": "https://vistapglobal.com/wall-street-ends-2026-with-a-four-day-slide-as-oil-copper-soar-and-the-10-year-yield-rises-above-5-again-december-31-2026-ant-eprx-fcx-googl-hbm-hstxf-modd-panw-pltr-ser-spcx-wm/",
   "kind": "press"
+ },
+ "tnw-nye": {
+  "name": "Tesla Newswire",
+  "url": "https://teslanewswire.com/articles/tesla-robotaxi-cybercabs-stopped-streets-austin-miami-fort-worth-new-years-eve",
+  "kind": "press"
+ },
+ "biggo-grokterms": {
+  "name": "BigGo Finance",
+  "url": "https://finance.biggo.com/news/e9e6db68-c65e-42ee-8b96-46990671f8bd",
+  "kind": "press"
  }
 }
